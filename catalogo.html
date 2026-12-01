@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Juegos - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 15px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; transition: all 0.3s ease; display: block; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+        .user-card-menu { display: flex; align-items: center; gap: 15px; padding: 10px; border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; width: 100%; box-sizing: border-box; }
+        .user-card-menu:hover { background-color: #1a1a1a; border-color: #333; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transform: translateX(5px); }
+        .user-avatar-menu { width: 50px; height: 50px; background-color: #000; border-radius: 50%; border: 2px solid #0055ff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+        .circle-btn { width: 140px; height: 140px; background-color: #990000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid #0D0D0D; transition: all 0.3s ease; text-decoration: none; color: white; margin: 0 auto; margin-top: 10px;}
+        .circle-btn:hover { background-color: #E50914; transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+
+        .catalogo-main {
+            flex-grow: 1;
+            min-width: 0;
+            padding: 40px 50px;
+            box-sizing: border-box;
+            background-color: transparent;
+            overflow-y: auto;
+        }
+
+        .destacados-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+            gap: 20px; 
+            width: 100%; 
+            margin: 0 auto; 
+            padding-bottom: 50px;
+        }
+
+        .game-card { background-color: #151515; border-radius: 12px; overflow: hidden; text-decoration: none; border: 1px solid #222; transition: all 0.3s ease; display: flex; flex-direction: column; position: relative; }
+        .game-card:hover { transform: translateY(-8px); border-color: #555; box-shadow: 0 15px 30px rgba(0,0,0,0.8); }
+        .game-image { aspect-ratio: 3/4; width: 100%; height: auto; background-color: #0a0a0a; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #222; position: relative; }
+        .game-image img { width: 100%; height: 100%; object-fit: cover; }
+        .game-info { padding: 15px; background-color: #111; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;}
+        .game-info h3 { margin: 0; color: white; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+
+        .review-badge { position: absolute; top: 10px; right: 10px; background-color: rgba(10, 10, 10, 0.88); border: 1px solid #333; border-radius: 8px; padding: 4px 10px; font-size: 15px; font-weight: 900; font-style: italic; z-index: 5; backdrop-filter: blur(4px); }
+        .btn-quick-view { position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); background-color: rgba(229, 9, 20, 0.9); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 12px; cursor: pointer; transition: all 0.3s ease; opacity: 0; white-space: nowrap; backdrop-filter: blur(4px); z-index: 10; }
+        .game-card:hover .btn-quick-view { bottom: 15px; opacity: 1; }
+        .btn-quick-view:hover { background-color: #ff1e27; box-shadow: 0 0 15px rgba(229, 9, 20, 0.6); transform: translateX(-50%) scale(1.05); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; padding: 16px; box-sizing: border-box; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-content-qv { background-color: #121212; border: 1px solid #2a2a2a; border-radius: 16px; padding: 30px; width: 600px; max-width: 92%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9); position: relative; transform: translateY(-20px); transition: transform 0.3s ease; display: flex; gap: 25px; align-items: center; box-sizing: border-box; }
+        .modal-overlay.show .modal-content-qv { transform: translateY(0); }
+        .close-btn-qv { position: absolute; top: 15px; right: 20px; color: #888; font-size: 28px; cursor: pointer; font-weight: bold; transition: color 0.2s; line-height: 1; }
+        .close-btn-qv:hover { color: #E50914; }
+        .qv-cover { width: 180px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); object-fit: cover; aspect-ratio: 3/4; flex-shrink: 0; }
+        .qv-info { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
+        .qv-title { margin: 0 0 5px 0; font-size: 24px; color: white; line-height: 1.2; }
+        .qv-tags { color: #E50914; font-size: 13px; font-weight: bold; margin-bottom: 12px; }
+        .qv-platforms { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+
+        .search-section { background-color: #121212; border: 1px solid #222; border-radius: 16px; padding: 25px; margin-bottom: 40px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); box-sizing: border-box; }
+        .search-container { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
+        .search-input { flex: 1 1 240px; padding: 10px 18px; border-radius: 22px; border: 1px solid #333; background-color: #0a0a0a; color: white; font-size: 14px; outline: none; transition: all 0.25s; height: 42px; box-sizing: border-box; }
+        .search-input:focus { border-color: #E50914; box-shadow: 0 0 12px rgba(229, 9, 20, 0.25); }
+        .select-input { 
+            appearance: none;
+            -webkit-appearance: none;
+            padding: 0 34px 0 16px; 
+            height: 42px;
+            border-radius: 22px; 
+            border: 1px solid #333; 
+            background-color: #0a0a0a; 
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            color: #e5e5e5; 
+            font-size: 13px; 
+            font-weight: 600;
+            outline: none; 
+            cursor: pointer; 
+            transition: all 0.25s; 
+            width: auto;
+            min-width: unset;
+            box-sizing: border-box;
+        }
+        .select-input:hover { border-color: #555; background-color: #141414; color: white; }
+        .select-input:focus { border-color: #E50914; box-shadow: 0 0 12px rgba(229, 9, 20, 0.25); }
+
+        .genres-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .btn-toggle-genres {
+            background-color: #171717;
+            color: #e5e5e5;
+            border: 1px solid #333;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+        .btn-toggle-genres:hover {
+            border-color: #E50914;
+            color: #ffffff;
+            background-color: #1f1415;
+        }
+        .genre-active-pill {
+            font-size: 12px;
+            color: #bbb;
+            background-color: #181818;
+            border: 1px solid #2b2b2b;
+            padding: 5px 12px;
+            border-radius: 16px;
+        }
+        .genre-active-pill strong { color: #E50914; }
+
+        .filters-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-height: 500px;
+            opacity: 1;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+        }
+        .filters-container.collapsed {
+            max-height: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .filter-btn { background-color: transparent; color: #aaa; border: 1px solid #444; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; transition: all 0.2s; }
+        .filter-btn:hover { background-color: #222; color: white; }
+        .filter-btn.active { background-color: #E50914; color: white; border-color: #E50914; box-shadow: 0 0 10px rgba(229, 9, 20, 0.4); }
+
+        .topbar-catalogo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; }
+        .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .topbar-header-row { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; }
+        .topbar-title-group { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+        .topbar-title { color: white; margin: 0; font-size: 36px; text-transform: uppercase; letter-spacing: 2px; }
+        .topbar-count { color: #E50914; font-size: 15px; font-weight: bold; background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.35); padding: 4px 12px; border-radius: 20px; }
+        .topbar-subtitle { color: #888; margin: 5px 0 0 0; font-size: 15px; }
+        .topbar-logo { height: 50px; display: block; }
+        .drawer-top-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+        @media screen and (max-width: 768px) {
+            .catalogo-main {
+                padding: 16px 14px 32px 14px;
+            }
+            .topbar-catalogo {
+                margin-bottom: 18px;
+                gap: 10px;
+            }
+            .topbar-left {
+                width: 100%;
+                gap: 10px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .topbar-header-row {
+                align-items: center;
+            }
+            .topbar-logo {
+                height: 32px;
+            }
+            .topbar-title-group {
+                gap: 8px;
+                align-items: center;
+            }
+            .topbar-title {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            .topbar-count {
+                font-size: 12px;
+                padding: 3px 10px;
+            }
+            .topbar-subtitle {
+                font-size: 13px;
+                margin-top: 2px;
+            }
+
+            .search-section {
+                padding: 14px;
+                border-radius: 14px;
+                margin-bottom: 18px;
+            }
+            .search-container {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                margin-bottom: 10px;
+            }
+            .search-input {
+                grid-column: 1 / -1;
+                flex: none;
+                width: 100%;
+                height: 40px;
+                font-size: 13.5px;
+                padding: 8px 14px;
+            }
+            #filtro-plataforma {
+                grid-column: 1 / -1;
+                width: 100%;
+                height: 38px;
+                font-size: 12.5px;
+                padding: 0 28px 0 12px;
+            }
+            #filtro-anio,
+            #ordenar-por {
+                width: 100%;
+                height: 38px;
+                font-size: 12px;
+                padding: 0 24px 0 11px;
+                background-position: right 9px center;
+                text-overflow: ellipsis;
+            }
+            .genres-toolbar {
+                margin-bottom: 6px;
+            }
+            .btn-toggle-genres {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            .filters-container {
+                gap: 7px;
+            }
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 11.5px;
+                border-radius: 16px;
+            }
+
+            .destacados-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+                padding-bottom: 28px;
+            }
+            .game-card {
+                border-radius: 10px;
+            }
+            .game-card:hover {
+                transform: none;
+            }
+            .btn-quick-view {
+                display: none;
+            }
+            .review-badge {
+                top: 7px;
+                right: 7px;
+                padding: 3px 7px;
+                font-size: 12px;
+                border-radius: 6px;
+            }
+            .game-info {
+                padding: 10px 10px 12px 10px;
+            }
+            .game-info h3 {
+                font-size: 13px;
+                line-height: 1.25;
+            }
+
+            .modal-content-qv {
+                flex-direction: column;
+                padding: 20px 16px;
+                gap: 14px;
+                align-items: center;
+                text-align: center;
+            }
+            .qv-cover {
+                width: 135px;
+            }
+            .qv-title {
+                font-size: 19px;
+            }
+            .qv-platforms {
+                justify-content: center;
+            }
+            .qv-info > div:last-child {
+                text-align: center !important;
+                width: 100%;
+            }
+            .qv-info > div:last-child .btn-menu {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; display: block; background-color: #0D0D0D; font-family: Arial, sans-serif;">
+    
+    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
+
+    <div style="display: flex; width: 100%; min-height: 100vh; align-items: stretch;">
+
+        <aside id="sv-drawer" class="sv-drawer" aria-label="Menú principal" style="width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 30px; box-sizing: border-box; z-index: 10;">
+            
+            <div class="drawer-top-bar">
+                <a href="./miperfil.html" class="user-card-menu" style="padding: 6px 8px;">
+                    <div class="user-avatar-menu">
+                        <span id="sidebar-avatar-emoji" style="color: white; font-size: 18px; font-weight: bold;">SV</span>
+                        <img id="sidebar-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <div>
+                        <span style="margin: 0; font-size: 12px; color: #888; text-decoration: underline; display: block; padding-bottom: 2px;">Perfil</span>
+                        <p id="sidebar-name" style="margin: 0; font-weight: bold; font-size: 16px; color: white;">Cargando...</p>
+                    </div>
+                </a>
+                <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+                <div class="btn-menu" style="background-color: #E50914; color: white; box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); cursor: default;">Catálogo</div>
+                <a href="./guardados.html" class="btn-menu">Mi Lista</a>
+                <a href="./comunidad.html" class="btn-menu">Comunidad</a>
+                <a href="./admin.html" id="link-admin-menu" class="btn-menu" style="display: none; border: 1px solid #ff4d56;">Panel Admin</a>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #333; width: 100%; margin: 10px 0;">
+            
+            <a href="./misresenas.html" class="circle-btn">
+                <span style="font-weight: bold; font-size: 18px; line-height: 1.3; text-align: center;">Mis<br>Reseñas</span>
+            </a>
+
+            <button id="btn-logout-action" class="btn-logout" style="margin-top: auto;">Cerrar Sesión</button>
+        </aside>
+
+        <main class="catalogo-main">
+            
+            <div class="topbar-catalogo">
+                <div class="topbar-left">
+                    <div class="topbar-header-row">
+                        <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
+                            <span aria-hidden="true">☰</span>
+                            <span>Menú</span>
+                        </button>
+                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo">
+                    </div>
+                    <div>
+                        <div class="topbar-title-group">
+                            <h1 class="topbar-title">Catálogo</h1>
+                            <span id="contador-catalogo" class="topbar-count">Cargando...</span>
+                        </div>
+                        <p class="topbar-subtitle">Lista completa de juegos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="buscador-input" class="search-input" placeholder="🔍 Buscar por nombre del juego...">
+                    <select id="filtro-plataforma" class="select-input">
+                        <option value="Todas">Plataforma: Todas</option>
+                    </select>
+                    <select id="filtro-anio" class="select-input">
+                        <option value="Todos">Año: Todos</option>
+                    </select>
+                    <select id="ordenar-por" class="select-input">
+                        <option value="default">Orden: Por defecto</option>
+                        <option value="rating-desc">Mejor calificados</option>
+                        <option value="year-desc">Año: Más recientes</option>
+                        <option value="year-asc">Año: Más antiguos</option>
+                        <option value="alpha-asc">Nombre: A - Z</option>
+                        <option value="alpha-desc">Nombre: Z - A</option>
+                    </select>
+                </div>
+
+                <div class="genres-toolbar">
+                    <button type="button" id="btn-toggle-genres" class="btn-toggle-genres" aria-expanded="true" aria-controls="filtros-container">
+                        <span id="toggle-genres-icon" aria-hidden="true">▾</span>
+                        <span id="toggle-genres-text">Ocultar géneros</span>
+                    </button>
+                    <span id="genero-activo-indicador" class="genre-active-pill" style="display: none;">Género: <strong id="genero-activo-nombre">Todos</strong></span>
+                </div>
+
+                <div class="filters-container" id="filtros-container">
+                    <button class="filter-btn active" data-genre="Todos">Todos</button>
+                    <button class="filter-btn" data-genre="Acción">Acción</button>
+                    <button class="filter-btn" data-genre="Aventura">Aventura</button>
+                    <button class="filter-btn" data-genre="RPG">RPG</button>
+                    <button class="filter-btn" data-genre="Hack and slash">Hack and slash</button>
+                    <button class="filter-btn" data-genre="Sandbox">Sandbox</button>
+                    <button class="filter-btn" data-genre="Survival Horror">Survival Horror</button>
+                    <button class="filter-btn" data-genre="Superhero">Superhero</button>
+                    <button class="filter-btn" data-genre="Plataformas">Plataformas</button>
+                    <button class="filter-btn" data-genre="Conducción">Conducción</button>
+                    <button class="filter-btn" data-genre="Terror">Terror</button>
+                    <button class="filter-btn" data-genre="shoot 'em up ">shoot 'em up </button>
+                    <button class="filter-btn" data-genre="Arcade">Arcade</button>
+                    <button class="filter-btn" data-genre="Casual">Casual</button>
+                    <button class="filter-btn" data-genre="Party">Party</button>
+                    <button class="filter-btn" data-genre="Deportes">Deportes</button>
+                    <button class="filter-btn" data-genre="Pelicula interactiva">Pelicula interactiva</button>
+                    <button class="filter-btn" data-genre="Puzzle">Puzzle</button>  
+                    <button class="filter-btn" data-genre="MMORPG">MMORPG</button>
+                    <button class="filter-btn" data-genre="Multiplayer">Multiplayer</button>
+                    <button class="filter-btn" data-genre="Simulación">Simulación</button>
+                    <button class="filter-btn" data-genre="Soulslike">Soulslike</button>
+                    <button class="filter-btn" data-genre="FPS">FPS</button>
+                    <button class="filter-btn" data-genre="TPS">TPS</button>
+                    <button class="filter-btn" data-genre="TRPG">TRPG</button>
+                    <button class="filter-btn" data-genre="Supervivencia">Supervivencia</button>
+                    <button class="filter-btn" data-genre="Crafting">Crafting</button>
+                    <button class="filter-btn" data-genre="VR">VR</button>
+                    <button class="filter-btn" data-genre="JRPG">JRPG</button>
+                    <button class="filter-btn" data-genre="Combate por turnos">Combate por turnos</button>
+                    <button class="filter-btn" data-genre="Colección">Colección</button>
+                    <button class="filter-btn" data-genre="Tactico">Tactico</button>
+                    <button class="filter-btn" data-genre="Twin-stick shooter">Twin-stick shooter</button>
+                    <button class="filter-btn" data-genre="Looter">Looter</button>
+                    <button class="filter-btn" data-genre="Construcción">Construcción</button>
+                    <button class="filter-btn" data-genre="Ritmo">Ritmo</button>
+                    <button class="filter-btn" data-genre="Beat 'em up">Beat 'em up </button>
+                    <button class="filter-btn" data-genre="Aventura narrativa">Aventura narrativa</button>
+                    <button class="filter-btn" data-genre="Toma de decisiones">Toma de decisiones</button>
+                    <button class="filter-btn" data-genre="Peleas">Peleas</button>
+                    <button class="filter-btn" data-genre="Sigilo">Sigilo</button>
+                    <button class="filter-btn" data-genre="Roguelike">Roguelike</button>
+                    <button class="filter-btn" data-genre="Metroidvania">Metroidvania</button>
+                    <button class="filter-btn" data-genre="Parkour">Parkour</button>
+                    <button class="filter-btn" data-genre="Estrategia">Estrategia</button>
+                    <button class="filter-btn" data-genre="Extraction shooter">Extraction shooter</button>
+                    <button class="filter-btn" data-genre="Side scroller">Side scroller</button>
+                </div>
+            </div>
+
+            <div class="destacados-grid" id="grid-catalogo">
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-card"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content-qv">
+            <span class="close-btn-qv" id="close-qv">×</span>
+            <img id="qv-img" class="qv-cover" src="" alt="Portada">
+            <div class="qv-info">
+                <h2 id="qv-title" class="qv-title">Título</h2>
+                <span id="qv-year" style="color: #666; font-size: 16px; margin-bottom: 10px; display: block;">(Año)</span>
+                <p id="qv-genres" class="qv-tags">Géneros</p>
+                <div id="qv-platforms" class="qv-platforms"></div>
+                <div style="margin-top: auto; text-align: right;">
+                    <a href="#" id="qv-link" class="btn-menu" style="display:inline-block; padding: 12px 25px; margin: 0;">Ver Detalles Completos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./datos.js"></script>
+
+    <script>
+        function configurarOffcanvas() {
+            const drawer = document.getElementById('sv-drawer');
+            const backdrop = document.getElementById('sv-offcanvas-backdrop');
+            const btnToggle = document.getElementById('sv-offcanvas-toggle');
+            const btnClose = document.getElementById('sv-offcanvas-close');
+            if (!drawer || !backdrop || !btnToggle) return;
+
+            function abrir() {
+                drawer.classList.add('sv-open');
+                backdrop.classList.add('show');
+                document.body.classList.add('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function cerrar() {
+                drawer.classList.remove('sv-open');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            btnToggle.addEventListener('click', () => {
+                if (drawer.classList.contains('sv-open')) {
+                    cerrar();
+                } else {
+                    abrir();
+                }
+            });
+
+            if (btnClose) btnClose.addEventListener('click', cerrar);
+            backdrop.addEventListener('click', cerrar);
+
+            drawer.querySelectorAll('a').forEach(enlace => {
+                enlace.addEventListener('click', cerrar);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) {
+                    cerrar();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) {
+                    cerrar();
+                }
+            });
+        }
+
+        function configurarToggleGeneros() {
+            const btnToggle = document.getElementById('btn-toggle-genres');
+            const container = document.getElementById('filtros-container');
+            const icon = document.getElementById('toggle-genres-icon');
+            const label = document.getElementById('toggle-genres-text');
+            if (!btnToggle || !container) return;
+
+            function aplicarEstado(oculto) {
+                container.classList.toggle('collapsed', oculto);
+                btnToggle.setAttribute('aria-expanded', String(!oculto));
+                if (icon) icon.textContent = oculto ? '▸' : '▾';
+                if (label) label.textContent = oculto ? 'Mostrar géneros' : 'Ocultar géneros';
+                localStorage.setItem('sv_catalogo_generos_ocultos', oculto ? '1' : '0');
+            }
+
+            const guardado = localStorage.getItem('sv_catalogo_generos_ocultos') === '1';
+            aplicarEstado(guardado);
+
+            btnToggle.addEventListener('click', () => {
+                const estaOculto = container.classList.contains('collapsed');
+                aplicarEstado(!estaOculto);
+            });
+        }
+
+        function actualizarIndicadorGenero(genero) {
+            const indicador = document.getElementById('genero-activo-indicador');
+            const nombreEl = document.getElementById('genero-activo-nombre');
+            if (!indicador || !nombreEl) return;
+
+            if (genero && genero.trim().toLowerCase() !== 'todos') {
+                nombreEl.textContent = genero.trim();
+                indicador.style.display = 'inline-flex';
+            } else {
+                indicador.style.display = 'none';
+            }
+        }
+
+        function mostrarToast(mensaje, { duracion = 3000, redirigirA = null } = {}) {
+            let contenedor = document.getElementById('sv-toast-container');
+            if (!contenedor) {
+                contenedor = document.createElement('div');
+                contenedor.id = 'sv-toast-container';
+                contenedor.className = 'sv-toast-container';
+                contenedor.setAttribute('aria-live', 'polite');
+                contenedor.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(contenedor);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'sv-toast';
+            toast.setAttribute('role', 'status');
+
+            const dot = document.createElement('span');
+            dot.className = 'sv-toast-dot';
+
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+
+            toast.appendChild(dot);
+            toast.appendChild(texto);
+            contenedor.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+
+                setTimeout(() => {
+                    toast.remove();
+                    if (redirigirA) {
+                        window.location.href = redirigirA;
+                    }
+                }, 250);
+            }, duracion);
+        }
+
+        function renderizarSkeletonCatalogo(cantidad = 8) {
+            const gridCatalogo = document.getElementById('grid-catalogo');
+            if (!gridCatalogo) return;
+            gridCatalogo.innerHTML = Array.from({ length: cantidad }, () => `
+                <div class="sv-skeleton-card" aria-hidden="true">
+                    <div class="sv-skeleton sv-skeleton-img"></div>
+                    <div class="sv-skeleton-body">
+                        <div class="sv-skeleton sv-skeleton-line"></div>
+                        <div class="sv-skeleton sv-skeleton-line short"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let calificacionesUsuario = {};
+        let catalogoCompleto = [];
+
+        function claveJuego(j) {
+            return String(j.id || j.juego_id || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
+        async function cargarCatalogoCombinado() {
+            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
+                ? [...catalogoJuegos]
+                : [];
+            const idsBase = new Set(base.map(j => claveJuego(j)).filter(Boolean));
+            const agregadosBD = [];
+
+            try {
+                const res = await fetch('./api.php?accion=obtener_catalogo');
+                const data = await res.json();
+                const listaBD = Array.isArray(data.juegos) ? data.juegos : (Array.isArray(data) ? data : []);
+
+                listaBD.forEach(juegoBD => {
+                    const clave = claveJuego(juegoBD);
+                    if (clave && !idsBase.has(clave)) {
+                        agregadosBD.push(juegoBD);
+                        idsBase.add(clave);
+                    }
+                });
+            } catch (e) {
+                console.error('Error cargando juegos de BD:', e);
+            }
+
+            return [...base, ...agregadosBD];
+        }
+
+        function obtenerDatosRangoMate(promedio) {
+            if (promedio >= 4.8) return { letra: "S+", estilo: "color: #ffd700; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;" };
+            if (promedio >= 4.5) return { letra: "S", estilo: "color: #a855f7;" };
+            if (promedio >= 4.2) return { letra: "A+", estilo: "color: #3b82f6;" };
+            if (promedio >= 3.8) return { letra: "A", estilo: "color: #3b82f6;" };
+            if (promedio >= 3.4) return { letra: "B+", estilo: "color: #22c55e;" };
+            if (promedio >= 3.0) return { letra: "B", estilo: "color: #22c55e;" };
+            if (promedio >= 2.6) return { letra: "C+", estilo: "color: #eab308;" };
+            if (promedio >= 2.2) return { letra: "C", estilo: "color: #eab308;" };
+            if (promedio >= 1.5) return { letra: "D", estilo: "color: #f97316;" };
+            return { letra: "F", estilo: "color: #ef4444;" };
+        }
+
+        function crearBadgePlataforma(plat) {
+            let estiloFondo = "#1a1a1a", estiloBorde = "#333", estiloTexto = "#ccc";
+            const plataformaLimpia = plat.trim().toUpperCase();
+            if (plataformaLimpia.includes("PS5") || plataformaLimpia.includes("PSVR2")) { estiloFondo = "#ffffff"; estiloBorde = "#00439c"; estiloTexto = "#00439c"; }
+            else if (plataformaLimpia.includes("PS4") || plataformaLimpia.includes("PSVR") || plataformaLimpia.includes("PSP")) { estiloFondo = "#010101"; estiloBorde = "#010740"; estiloTexto = "#4f6bed"; }
+            else if (plataformaLimpia.includes("PS3")) { estiloFondo = "#030303"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff"; }
+            else if (plataformaLimpia.includes("PSVITA")) { estiloFondo = "#030303"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff"; }
+            else if (plataformaLimpia.includes("PS2")) { estiloFondo ="#0300CC"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff"; }
+            else if (plataformaLimpia.includes("PS1")) { estiloFondo ="#9C9C9C"; estiloBorde = "#262626"; estiloTexto = "#262626"; }
+            else if (plataformaLimpia.includes("XBOXSERIES")) { estiloFondo = "#000000"; estiloBorde = "#107c10"; estiloTexto = "#107c10"; }
+            else if (plataformaLimpia.includes("XBOXONE")) { estiloFondo = "#064F06"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff"; }
+            else if (plataformaLimpia.includes("XBOX360")) { estiloFondo = "#B0B0B0"; estiloBorde = "#36A102"; estiloTexto = "#36A102"; }
+            else if (plataformaLimpia.includes("XBOX")) { estiloFondo = "#107c10"; estiloBorde = "#000000"; estiloTexto = "#000000"; }
+            else if (plataformaLimpia === "SWITCH") { estiloFondo = "#A10202"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff"; }
+            else if (plataformaLimpia.includes("SWITCH2")) { estiloFondo = "#ffffff"; estiloBorde = "#A10202"; estiloTexto = "#A10202"; }
+            else if (plataformaLimpia.includes("GAMEBOY-COLOR")) { estiloFondo = "#C48600"; estiloBorde = "#ffffff"; estiloTexto = "#000000"; }
+            else if (plataformaLimpia.includes("GAMEBOY-ADVANCE")) { estiloFondo = "#160229"; estiloBorde = "#666464"; estiloTexto = "#666464"; }
+            else if (plataformaLimpia.includes("NINTENDO-64")) { estiloFondo = "#1F1E1E"; estiloBorde = "#105E00"; estiloTexto = "#D9C900"; }
+            else if (plataformaLimpia.includes("GAMECUBE")) { estiloFondo = "#4D0094"; estiloBorde = "#858585"; estiloTexto = "#F2BC07"; }
+            else if (plataformaLimpia.includes("WII")) { estiloFondo = "#FFFFFF"; estiloBorde = "#706F6F"; estiloTexto = "#706F6F"; }
+            else if (plataformaLimpia.includes("NINTENDO-DS")) { estiloFondo = "#424242"; estiloBorde = "#000000"; estiloTexto = "#000000"; }
+            else if (plataformaLimpia.includes("MOBILE")) { estiloFondo = "#390059"; estiloBorde = "#a855f7"; estiloTexto = "#e9d5ff"; }
+            else if (plataformaLimpia.includes("DREAMCAST")) { estiloFondo = "#ffffff"; estiloBorde = "#A10202"; estiloTexto = "#9C9C9C"; }
+            else if (plataformaLimpia.includes("PC") || plataformaLimpia.includes("VR")) { estiloFondo = "#010101"; estiloBorde = "#FF0000"; estiloTexto = "#FF0000"; }
+            return `<span style="background-color: ${estiloFondo}; color: ${estiloTexto}; border: 1.5px solid ${estiloBorde}; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;">${plat}</span>`;
+        }
+
+        function actualizarContadorCatalogo(listaJuegos) {
+            const contadorEl = document.getElementById('contador-catalogo');
+            if (!contadorEl) return;
+
+            const total = Array.isArray(catalogoCompleto) ? catalogoCompleto.length : 0;
+            const mostrados = Array.isArray(listaJuegos) ? listaJuegos.length : 0;
+
+            contadorEl.innerText = mostrados === total
+                ? `${total} ${total === 1 ? 'juego' : 'juegos'}`
+                : `${mostrados} de ${total} juegos`;
+        }
+
+        function renderizarJuegos(listaJuegos) {
+            const gridCatalogo = document.getElementById('grid-catalogo');
+            if (!gridCatalogo) return;
+
+            actualizarContadorCatalogo(listaJuegos);
+            gridCatalogo.innerHTML = '';
+
+            if (!listaJuegos || listaJuegos.length === 0) {
+                gridCatalogo.innerHTML = '<div style="text-align: center; grid-column: 1 / -1; padding: 40px; background: #111; border-radius: 12px;"><p style="color: #888; font-size: 18px;">No se encontraron juegos con esos filtros.</p></div>';
+                return;
+            }
+
+            listaJuegos.forEach(juego => {
+                const tarjeta = document.createElement('a');
+                tarjeta.href = `./detalle.html?id=${juego.id}`;
+                tarjeta.className = 'game-card';
+
+                let badgeHTML = '';
+                const califUsuario = calificacionesUsuario[juego.id];
+                if (califUsuario !== undefined && califUsuario > 0) {
+                    const rango = obtenerDatosRangoMate(califUsuario);
+                    badgeHTML = `<div class="review-badge" style="${rango.estilo}" title="Tu calificación: ${califUsuario.toFixed(1)}/5">${rango.letra}</div>`;
+                }
+                
+                tarjeta.innerHTML = `
+                    <div class="game-image">
+                        ${badgeHTML}
+                        <img src="${juego.portada || juego.banner || './LogoSV.png'}" alt="${juego.titulo}" onerror="this.src='./LogoSV.png';">
+                        <button class="btn-quick-view" data-id="${juego.id}">Vista Rápida</button>
+                    </div>
+                    <div class="game-info">
+                        <h3>${juego.titulo || 'Sin Título'} <span style="color:#666; font-size:12px; font-weight:normal;">(${juego.anio || 'N/A'})</span></h3>
+                    </div>
+                `;
+                gridCatalogo.appendChild(tarjeta);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            configurarOffcanvas();
+            configurarToggleGeneros();
+            renderizarSkeletonCatalogo(8);
+
+            const usuarioId = localStorage.getItem('scorevault_id');
+            const usuarioNombre = localStorage.getItem('scorevault_usuario') || localStorage.getItem('scorevault_username');
+
+            if (!usuarioId || !usuarioNombre) {
+                mostrarToast("Debes iniciar sesión para acceder al sistema.", {
+                    duracion: 2000,
+                    redirigirA: "login.html"
+                });
+                return;
+            }
+
+            const sidebarName = document.getElementById('sidebar-name');
+            const sidebarEmoji = document.getElementById('sidebar-avatar-emoji');
+            const sidebarImg = document.getElementById('sidebar-avatar-img');
+
+            if (sidebarName) sidebarName.innerText = usuarioNombre;
+
+            if (localStorage.getItem('scorevault_rol') === 'admin') {
+                const linkAdmin = document.getElementById('link-admin-menu');
+                if (linkAdmin) linkAdmin.style.display = 'block';
+            }
+
+            const fotoGuardada = localStorage.getItem('scorevault_avatar');
+            if (fotoGuardada && sidebarImg && sidebarEmoji) {
+                sidebarEmoji.style.display = "none";
+                sidebarImg.style.display = "block";
+                sidebarImg.src = fotoGuardada;
+            }
+
+            const btnLogout = document.getElementById('btn-logout-action');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+            }
+
+            catalogoCompleto = await cargarCatalogoCombinado();
+
+            if (!Array.isArray(catalogoCompleto) || catalogoCompleto.length === 0) {
+                console.error("Error crítico: no se pudieron cargar los juegos.");
+                actualizarContadorCatalogo([]);
+                const gridCatalogo = document.getElementById('grid-catalogo');
+                if (gridCatalogo) {
+                    gridCatalogo.innerHTML = '<p style="color: #E50914; text-align: center; grid-column: 1 / -1;">Error: No se pudo cargar el catálogo de juegos</p>';
+                }
+                return;
+            }
+
+            actualizarContadorCatalogo(catalogoCompleto);
+
+            const selectPlataforma = document.getElementById('filtro-plataforma');
+            if (selectPlataforma) {
+                const plataformasSet = new Set();
+                catalogoCompleto.forEach(j => {
+                    if (Array.isArray(j.plataformas)) {
+                        j.plataformas.forEach(p => {
+                            const limpia = p.trim();
+                            if (limpia) plataformasSet.add(limpia);
+                        });
+                    }
+                });
+                [...plataformasSet].sort().forEach(plat => {
+                    selectPlataforma.innerHTML += `<option value="${plat}">Plataforma: ${plat}</option>`;
+                });
+            }
+
+            const selectAnio = document.getElementById('filtro-anio');
+            if (selectAnio) {
+                const añosUnicos = [...new Set(catalogoCompleto.map(j => String(j.anio)))].sort().reverse();
+                añosUnicos.forEach(anio => {
+                    if (anio && anio !== "undefined") {
+                        selectAnio.innerHTML += `<option value="${anio}">Año: ${anio}</option>`;
+                    }
+                });
+            }
+
+            let busquedaActual = "";
+            let filtroActual = "Todos";
+            let plataformaActual = "Todas";
+            let anioActual = "Todos";
+            let ordenActual = "default";
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchParam = urlParams.get('search');
+            if (searchParam) {
+                const botonCoincidente = Array.from(document.querySelectorAll('.filter-btn')).find(
+                    b => b.getAttribute('data-genre').trim().toLowerCase() === searchParam.trim().toLowerCase()
+                );
+                if (botonCoincidente) {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    botonCoincidente.classList.add('active');
+                    filtroActual = botonCoincidente.getAttribute('data-genre');
+                }
+            }
+            actualizarIndicadorGenero(filtroActual);
+
+            function aplicarFiltros() {
+                let filtrados = [...catalogoCompleto];
+
+                if (filtroActual !== "Todos") {
+                    filtrados = filtrados.filter(j => j.generos && j.generos.some(g => g.trim().toLowerCase() === filtroActual.trim().toLowerCase()));
+                }
+
+                if (plataformaActual !== "Todas") {
+                    filtrados = filtrados.filter(j => j.plataformas && j.plataformas.some(p => p.trim().toLowerCase() === plataformaActual.trim().toLowerCase()));
+                }
+
+                if (anioActual !== "Todos") {
+                    filtrados = filtrados.filter(j => String(j.anio) === String(anioActual));
+                }
+
+                if (busquedaActual !== "") {
+                    filtrados = filtrados.filter(j => j.titulo.toLowerCase().includes(busquedaActual));
+                }
+
+                if (ordenActual === "year-desc") {
+                    filtrados.sort((a, b) => (parseInt(b.anio) || 0) - (parseInt(a.anio) || 0));
+                } else if (ordenActual === "year-asc") {
+                    filtrados.sort((a, b) => (parseInt(a.anio) || 0) - (parseInt(b.anio) || 0));
+                } else if (ordenActual === "alpha-asc") {
+                    filtrados.sort((a, b) => (a.titulo || "").localeCompare(b.titulo || ""));
+                } else if (ordenActual === "alpha-desc") {
+                    filtrados.sort((a, b) => (b.titulo || "").localeCompare(a.titulo || ""));
+                } else if (ordenActual === "rating-desc") {
+                    filtrados.sort((a, b) => (calificacionesUsuario[b.id] || 0) - (calificacionesUsuario[a.id] || 0));
+                }
+
+                renderizarJuegos(filtrados);
+            }
+
+            aplicarFiltros();
+
+            fetch(`./api.php?accion=resenas&usuario=${encodeURIComponent(usuarioNombre)}`)
+                .then(res => res.json())
+                .then(resenas => {
+                    if (!Array.isArray(resenas)) return;
+                    calificacionesUsuario = {};
+
+                    resenas.forEach(r => {
+                        if (!r.juego_id || r.usuario !== usuarioNombre) return;
+                        let calif = parseFloat(r.calificacion);
+                        if (isNaN(calif) && r.comentario) {
+                            try {
+                                let raw = typeof r.comentario === 'string' ? JSON.parse(r.comentario) : r.comentario;
+                                if (typeof raw === 'string') raw = JSON.parse(raw);
+                                if (raw && raw.calificaciones) {
+                                    const c = raw.calificaciones;
+                                    calif = (c.graficos + c.jugabilidad + c.historia + c.audio) / 4;
+                                }
+                            } catch (e) {}
+                        }
+
+                        if (!isNaN(calif) && calif > 0) {
+                            calificacionesUsuario[r.juego_id] = calif;
+                        }
+                    });
+
+                    aplicarFiltros();
+                })
+                .catch(err => console.log("Reseñas del usuario no disponibles"));
+
+            if (selectPlataforma) {
+                selectPlataforma.addEventListener('change', (e) => {
+                    plataformaActual = e.target.value;
+                    aplicarFiltros();
+                });
+            }
+
+            if (selectAnio) {
+                selectAnio.addEventListener('change', (e) => {
+                    anioActual = e.target.value;
+                    aplicarFiltros();
+                });
+            }
+
+            const selectOrden = document.getElementById('ordenar-por');
+            if (selectOrden) {
+                selectOrden.addEventListener('change', (e) => {
+                    ordenActual = e.target.value;
+                    aplicarFiltros();
+                });
+            }
+
+            const inputBuscador = document.getElementById('buscador-input');
+            if (inputBuscador) {
+                inputBuscador.addEventListener('input', (e) => {
+                    busquedaActual = e.target.value.toLowerCase();
+                    aplicarFiltros();
+                });
+            }
+
+            const botonesFiltro = document.querySelectorAll('.filter-btn');
+            botonesFiltro.forEach(boton => {
+                boton.addEventListener('click', () => {
+                    botonesFiltro.forEach(b => b.classList.remove('active'));
+                    boton.classList.add('active');
+                    filtroActual = boton.getAttribute('data-genre');
+                    actualizarIndicadorGenero(filtroActual);
+                    aplicarFiltros();
+                });
+            });
+
+            const qvModal = document.getElementById('quick-view-modal');
+            const qvClose = document.getElementById('close-qv');
+            const gridCatalogo = document.getElementById('grid-catalogo');
+
+            if (gridCatalogo && qvModal) {
+                gridCatalogo.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.btn-quick-view');
+                    if (btn) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const idJuego = btn.getAttribute('data-id');
+                        const juego = catalogoCompleto.find(j => String(j.id).toUpperCase() === String(idJuego).toUpperCase());
+                        
+                        if (juego) {
+                            document.getElementById('qv-img').src = juego.portada || juego.banner || './LogoSV.png';
+                            document.getElementById('qv-title').innerText = juego.titulo || 'Sin Título';
+                            document.getElementById('qv-year').innerText = `(${juego.anio || 'N/A'})`;
+                            document.getElementById('qv-genres').innerText = juego.generos ? juego.generos.join(' • ') : '';
+                            
+                            const qvPlatforms = document.getElementById('qv-platforms');
+                            qvPlatforms.innerHTML = Array.isArray(juego.plataformas) 
+                                ? juego.plataformas.filter(p => p.trim()).map(p => crearBadgePlataforma(p)).join('') 
+                                : '';
+
+                            document.getElementById('qv-link').href = `./detalle.html?id=${juego.id}`;
+                            
+                            qvModal.classList.add('show');
+                        }
+                    }
+                });
+
+                if (qvClose) qvClose.addEventListener('click', () => qvModal.classList.remove('show'));
+                qvModal.addEventListener('click', (e) => { if (e.target === qvModal) qvModal.classList.remove('show'); });
+            }
+        });
+    </script>
+</body>
+</html>

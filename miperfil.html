@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #0D0D0D; color: white; font-family: Arial, sans-serif; overflow-x: hidden; }
+        .layout-container { display: flex; width: 100%; min-height: 100vh; align-items: stretch; }
+        aside { width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; z-index: 10; }
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 15px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; transition: all 0.3s ease; display: block; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+        .circle-btn { width: 140px; height: 140px; background-color: #990000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid #0D0D0D; transition: all 0.3s ease; text-decoration: none; color: white; margin: 0 auto; margin-top: 10px;}
+        .circle-btn:hover { background-color: #E50914; transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+        main { flex-grow: 1; padding: 40px 50px; box-sizing: border-box; overflow-y: auto; }
+
+        .profile-header-card {
+            background: linear-gradient(135deg, #161616 0%, #0f0f0f 100%);
+            border: 1px solid #262626;
+            border-radius: 24px;
+            padding: 45px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            position: relative;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .profile-left-group { display: flex; align-items: center; gap: 35px; flex-wrap: wrap; }
+        .profile-avatar-box {
+            width: 145px; height: 145px; background-color: #000; border-radius: 50%;
+            border: 4px solid #E50914; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; box-shadow: 0 0 25px rgba(229, 9, 20, 0.35); flex-shrink: 0;
+        }
+        .profile-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-details { display: flex; flex-direction: column; gap: 8px; }
+        .profile-username { margin: 0; font-size: 38px; font-weight: 900; color: white; letter-spacing: 0.5px; line-height: 1.1; }
+        .profile-id { margin: 0; font-size: 14px; color: #888; font-family: monospace; letter-spacing: 1.5px; }
+        .profile-genres-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .genres-label { font-size: 11px; color: #666; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; margin-right: 4px; }
+        .genre-tag-pill { background-color: #990000; color: white; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 3px 8px rgba(0,0,0,0.4); }
+
+        .btn-edit-header {
+            background-color: #1f1f1f; border: 1px solid #383838; color: white;
+            padding: 14px 24px; border-radius: 30px; display: flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: all 0.3s; font-size: 14px; font-weight: bold; flex-shrink: 0;
+            align-self: flex-start;
+        }
+        .btn-edit-header:hover { background-color: #E50914; border-color: #E50914; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4); }
+
+        .stats-section {
+            background-color: #121212;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .stats-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        @media(max-width: 1100px) { .stats-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        
+        .stat-card {
+            background-color: #171717;
+            border: 1px solid #252525;
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: border-color 0.2s;
+            position: relative;
+        }
+        .stat-card:hover { border-color: #3a3a3a; }
+        .stat-label { font-size: 11px; color: #888; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; }
+        .stat-value { font-size: 28px; font-weight: 900; color: white; line-height: 1.1; }
+        .stat-value.accent-red { color: #E50914; }
+        .stat-value.rank-badge { font-style: italic; color: #444; }
+        .stat-value.genre-text { font-size: 20px; color: #22c55e; margin-top: 4px; }
+
+        .rank-tooltip-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            cursor: help;
+            outline: none;
+        }
+
+        .sv-tooltip {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            background-color: #141414;
+            color: #ffffff;
+            border: 1px solid #303030;
+            border-bottom: 3px solid #E50914;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: 0.2px;
+            line-height: 1.35;
+            white-space: nowrap;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        .sv-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            width: 8px;
+            height: 8px;
+            background-color: #141414;
+            border-right: 1px solid #303030;
+            border-bottom: 1px solid #303030;
+            transform: rotate(45deg) translateY(-2px);
+        }
+
+        .rank-tooltip-wrap:hover .sv-tooltip,
+        .rank-tooltip-wrap:focus-visible .sv-tooltip,
+        .rank-tooltip-wrap.tooltip-open .sv-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .content-grid-duo { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; }
+        @media(max-width: 1200px) { .content-grid-duo { grid-template-columns: 1fr; } }
+
+        .panel-box {
+            background-color: #121212; border: 1px solid #222; border-radius: 20px;
+            padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); min-height: 400px;
+        }
+        .panel-title { font-size: 17px; font-weight: bold; color: white; text-align: left; margin: 0 0 22px 0; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 12px; }
+
+        .top4-grid-display { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        @media(max-width: 768px) { .top4-grid-display { grid-template-columns: repeat(2, 1fr); } }
+        
+        .game-fav-card { background-color: #171717; border-radius: 12px; overflow: hidden; border: 1px solid #252525; text-decoration: none; transition: 0.3s; display: flex; flex-direction: column; }
+        .game-fav-card:hover { transform: translateY(-4px); border-color: #E50914; box-shadow: 0 8px 20px rgba(229,9,20,0.3); }
+        .game-fav-poster { width: 100%; aspect-ratio: 3/4; background-color: #000; overflow: hidden; }
+        .game-fav-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .user-reviews-list { display: flex; flex-direction: column; gap: 12px; max-height: 450px; overflow-y: auto; padding-right: 5px; }
+        .review-mini-row { background-color: #171717; border: 1px solid #252525; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: 0.2s; }
+        .review-mini-row:hover { border-color: #555; background-color: #1e1e1e; transform: translateX(4px); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-content { background-color: #121212; border: 1px solid #2a2a2a; border-radius: 16px; padding: 40px; width: 450px; max-width: 92%; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8); position: relative; transform: translateY(-20px); transition: transform 0.3s ease; color: white; max-height: 90vh; overflow-y: auto;}
+        .modal-overlay.show { display: flex; opacity: 1; }
+        .modal-overlay.show .modal-content { transform: translateY(0); }
+        .close-btn { position: absolute; top: 20px; right: 25px; color: #888; font-size: 24px; cursor: pointer; font-weight: bold; transition: color 0.2s; }
+        .close-btn:hover { color: #E50914; }
+        
+        .form-group { margin-bottom: 20px; display: flex; flex-direction: column; position: relative; }
+        .form-group label { color: #888; font-size: 13px; margin-bottom: 8px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;}
+        .form-input { background-color: #0a0a0a; border: 1px solid #333; color: white; padding: 12px 15px; border-radius: 8px; outline: none; font-size: 15px; transition: all 0.3s; }
+        .form-input:focus { border-color: #E50914; box-shadow: 0 0 8px rgba(229, 9, 20, 0.3); }
+        
+        .btn-upload { background-color: #0a0a0a; border: 2px dashed #444; color: #aaa; padding: 15px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; text-align: center; }
+        .btn-upload:hover { border-color: #E50914; color: white; background-color: #171717; }
+        
+        .btn-save { background-color: #E50914; color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 15px; width: 100%; cursor: pointer; margin-top: 10px; transition: all 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-save:hover { background-color: #ff1e27; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+
+        .genres-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 5px; }
+        .genre-option { background-color: #1a1a1a; border: 1px solid #444; color: #aaa; padding: 6px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.3s ease; user-select: none; }
+        .genre-option:hover { border-color: #E50914; color: white; }
+        .genre-option.active { background-color: #E50914; border-color: #E50914; color: white; box-shadow: 0 0 10px rgba(229, 9, 20, 0.4); }
+        
+        .counter-tags { position: absolute; right: 0; top: 0; font-size: 12px; color: #888; font-weight: bold; }
+        .counter-tags.limit { color: #ef4444; }
+
+        .top4-item { width: 65px; min-width: 65px; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; opacity: 0.5; }
+        .top4-item:hover { opacity: 0.9; transform: scale(1.05); }
+        .top4-item.active { border-color: #E50914; opacity: 1; box-shadow: 0 0 10px rgba(229, 9, 20, 0.6); transform: scale(1.05); }
+
+        .drawer-header-perfil { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
+
+    <div class="layout-container">
+
+        <aside id="sv-drawer" class="sv-drawer" aria-label="Menú de perfil">
+            <div class="drawer-header-perfil">
+                <img src="./LogoSV.png" alt="ScoreVault" style="height: 35px;">
+                <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+                <a href="./catalogo.html" class="btn-menu">Catálogo</a>
+                <a href="./guardados.html" class="btn-menu">Mi Lista</a>
+                <a href="./comunidad.html" class="btn-menu">Comunidad</a>
+                <a href="./admin.html" id="link-admin-menu" class="btn-menu" style="display: none; border: 1px solid #ff4d56;">Panel Admin</a>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #333; width: 100%; margin: 10px 0;">
+            
+            <a href="./misresenas.html" class="circle-btn">
+                <span style="font-weight: bold; font-size: 18px; line-height: 1.3; text-align: center;">Mis<br>Reseñas</span>
+            </a>
+
+            <button id="btn-logout-action" class="btn-logout">Cerrar Sesión</button>
+        </aside>
+
+        <main>
+            <div style="margin-bottom: 20px;">
+                <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                    <span>Menú</span>
+                </button>
+            </div>
+
+            <div class="profile-header-card">
+                <div class="profile-left-group">
+                    <div class="profile-avatar-box">
+                        <span id="main-avatar-emoji" style="color: white; font-size: 46px; font-weight: bold;">SV</span>
+                        <img id="main-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <div class="profile-details">
+                        <h1 id="profile-name" class="profile-username">Cargando...</h1>
+                        <p id="profile-id-text" class="profile-id">ID: ----</p>
+                        
+                        <div class="profile-genres-inline">
+                            <span class="genres-label">Géneros:</span>
+                            <div id="display-generos" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-open-modal" class="btn-edit-header" title="Editar Perfil">
+                    <span style="font-size: 16px;">⚙️</span>
+                    <span>Editar Perfil</span>
+                </button>
+            </div>
+
+            <div class="stats-section">
+                <h2 class="panel-title">Estadísticas Gamer</h2>
+                
+                <div class="stats-cards-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Juegos Reseñados</span>
+                        <span id="stat-total-resenas" class="stat-value accent-red">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Calificación Promedio</span>
+                        <div id="stat-rango-wrap" class="rank-tooltip-wrap" tabindex="0">
+                            <span id="stat-rango-promedio" class="stat-value rank-badge">-</span>
+                            <span id="stat-rango-tooltip" class="sv-tooltip" role="tooltip">Sin calificaciones aún</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Promedio General</span>
+                        <span id="stat-promedio" class="stat-value">0.0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Género Favorito</span>
+                        <span id="stat-top-genero" class="stat-value genre-text">Sin datos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid-duo">
+                <div class="panel-box">
+                    <h2 class="panel-title">Juegos Favoritos</h2>
+                    <div id="contenedor-juegos-calificados" class="top4-grid-display">
+                        <div class="sv-skeleton-card" aria-hidden="true"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div></div></div>
+                        <div class="sv-skeleton-card" aria-hidden="true"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div></div></div>
+                        <div class="sv-skeleton-card" aria-hidden="true"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div></div></div>
+                        <div class="sv-skeleton-card" aria-hidden="true"><div class="sv-skeleton sv-skeleton-img"></div><div class="sv-skeleton-body"><div class="sv-skeleton sv-skeleton-line"></div></div></div>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <h2 class="panel-title">Reseñas del Usuario</h2>
+                    <div id="contenedor-resenas-usuario" class="user-reviews-list">
+                        <div class="sv-skeleton-row" aria-hidden="true"><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                        <div class="sv-skeleton-row" aria-hidden="true"><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                        <div class="sv-skeleton-row" aria-hidden="true"><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="btn-close-modal">×</span>
+            <h2 style="margin-top: 0; margin-bottom: 25px; font-size: 22px; text-align: center;">Editar Perfil</h2>
+            
+            <div class="form-group">
+                <label>Nombre de Usuario</label>
+                <input type="text" id="input-name" class="form-input" value="" placeholder="Ej. GamerPro99">
+            </div>
+            
+            <div class="form-group">
+                <label>Foto de Perfil</label>
+                <button type="button" id="btn-fake-upload" class="btn-upload">📁 Seleccionar imagen desde el PC...</button>
+                <p id="file-name-display" style="color: #22c55e; font-size: 13px; margin-top: 8px; text-align: center; font-weight: bold; display: none;"></p>
+                <input type="file" id="input-file" accept="image/png, image/jpeg, image/jpg, image/webp" style="display: none;">
+            </div>
+
+            <div class="form-group">
+                <label>Juegos Favoritos (Top 4) <span id="top4-counter" class="counter-tags">(0/4)</span></label>
+                <div id="top4-selector" style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;">
+                    <p style="color: #666; font-size: 13px; font-style: italic;">Cargando tus reseñas...</p>
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label>Etiquetas de Género <span id="tags-counter" class="counter-tags">(0/3)</span></label>
+                <div class="genres-selector" id="genres-container">
+                    <span class="genre-option">FPS</span>
+                    <span class="genre-option">TPS</span>
+                    <span class="genre-option">RPG</span>
+                    <span class="genre-option">TRPG</span>
+                    <span class="genre-option">JRPG</span>
+                    <span class="genre-option">Hack and slash</span>
+                    <span class="genre-option">Survival Horror</span>
+                    <span class="genre-option">Acción</span>
+                    <span class="genre-option">Lucha</span>
+                    <span class="genre-option">Aventura</span>
+                    <span class="genre-option">Superhero</span>
+                    <span class="genre-option">Plataformas</span>
+                    <span class="genre-option">Conducción</span>
+                    <span class="genre-option">Terror</span>
+                    <span class="genre-option">Sandbox</span>
+                    <span class="genre-option">Arcade</span>
+                    <span class="genre-option">Deportes</span>
+                    <span class="genre-option">Casual</span>
+                    <span class="genre-option">shoot 'em up  </span>
+                    <span class="genre-option">Party</span>
+                    <span class="genre-option">Pelicula interactiva</span>
+                    <span class="genre-option">Puzzle</span>
+                    <span class="genre-option">MMORPG</span>
+                    <span class="genre-option">Multiplayer</span>
+                    <span class="genre-option">Simulación</span>
+                    <span class="genre-option">Soulslike</span>
+                    <span class="genre-option">Supervivencia</span>
+                    <span class="genre-option">Crafting</span>
+                    <span class="genre-option">VR</span>
+                    <span class="genre-option">Combate por turnos</span>
+                    <span class="genre-option">Colección</span>
+                    <span class="genre-option">Tactico</span>
+                    <span class="genre-option">Twin-stick shooter</span>
+                    <span class="genre-option">Looter</span>
+                    <span class="genre-option">Construcción</span>
+                    <span class="genre-option">Ritmo</span>
+                    <span class="genre-option">Beat 'em up</span>
+                    <span class="genre-option">Aventura interactiva</span>
+                    <span class="genre-option">Toma de decisiones</span>
+                    <span class="genre-option">Peleas</span>
+                    <span class="genre-option">Sigilo</span>
+                     <span class="genre-option">Roguelike</span>
+                      <span class="genre-option">Metroidvania</span>
+                       <span class="genre-option">Parkour</span>
+                        <span class="genre-option">Estrategia</span>
+                </div>
+            </div>
+
+            <button class="btn-save" id="btn-save-changes">Guardar Cambios</button>
+        </div>
+    </div>
+
+    <script src="./datos.js"></script>
+    <script>
+        function configurarOffcanvas() {
+            const drawer = document.getElementById('sv-drawer');
+            const backdrop = document.getElementById('sv-offcanvas-backdrop');
+            const btnToggle = document.getElementById('sv-offcanvas-toggle');
+            const btnClose = document.getElementById('sv-offcanvas-close');
+            if (!drawer || !backdrop || !btnToggle) return;
+
+            function abrir() {
+                drawer.classList.add('sv-open');
+                backdrop.classList.add('show');
+                document.body.classList.add('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function cerrar() {
+                drawer.classList.remove('sv-open');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            btnToggle.addEventListener('click', () => {
+                if (drawer.classList.contains('sv-open')) cerrar();
+                else abrir();
+            });
+
+            if (btnClose) btnClose.addEventListener('click', cerrar);
+            backdrop.addEventListener('click', cerrar);
+            drawer.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', cerrar));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) cerrar();
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) cerrar();
+            });
+        }
+
+        function configurarTooltipsMovil() {
+            const wraps = document.querySelectorAll('.rank-tooltip-wrap');
+            wraps.forEach(wrap => {
+                wrap.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const yaAbierto = wrap.classList.contains('tooltip-open');
+                    wraps.forEach(w => w.classList.remove('tooltip-open'));
+                    if (!yaAbierto) wrap.classList.add('tooltip-open');
+                });
+            });
+
+            document.addEventListener('click', () => {
+                wraps.forEach(w => w.classList.remove('tooltip-open'));
+            });
+        }
+
+        function actualizarTooltipElemento(tooltipId, wrapId, texto) {
+            const tip = document.getElementById(tooltipId);
+            const wrap = document.getElementById(wrapId);
+            if (tip) tip.textContent = texto;
+            if (wrap) wrap.setAttribute('aria-label', texto);
+        }
+
+        function mostrarToast(mensaje, { duracion = 3000, redirigirA = null } = {}) {
+            let contenedor = document.getElementById('sv-toast-container');
+            if (!contenedor) {
+                contenedor = document.createElement('div');
+                contenedor.id = 'sv-toast-container';
+                contenedor.className = 'sv-toast-container';
+                contenedor.setAttribute('aria-live', 'polite');
+                contenedor.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(contenedor);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'sv-toast';
+            toast.setAttribute('role', 'status');
+
+            const dot = document.createElement('span');
+            dot.className = 'sv-toast-dot';
+
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+
+            toast.appendChild(dot);
+            toast.appendChild(texto);
+            contenedor.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.add('show'));
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.remove();
+                    if (redirigirA) window.location.href = redirigirA;
+                }, 250);
+            }, duracion);
+        }
+
+        async function cargarCatalogoCombinado() {
+            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
+                ? [...catalogoJuegos]
+                : [];
+            try {
+                const res = await fetch('./api.php?accion=obtener_catalogo');
+                const data = await res.json();
+                if (data.status === 'success' && Array.isArray(data.juegos)) {
+                    const idsExistentes = new Set(base.map(j => String(j.id)));
+                    data.juegos.forEach(juegoBD => {
+                        if (!idsExistentes.has(String(juegoBD.id))) {
+                            base.unshift(juegoBD);
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error('Error cargando juegos de BD:', e);
+            }
+            return base;
+        }
+
+        function obtenerEstiloMate(rango) {
+            let color = "#E50914";
+            if (rango === "S+") {
+                return `color: #ffd700 !important; font-weight: 900; font-style: italic; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;`;
+            }
+            else if (rango === "S") color = "#a855f7";
+            else if (rango.startsWith("A")) color = "#3b82f6";
+            else if (rango.startsWith("B")) color = "#22c55e";
+            else if (rango.startsWith("C")) color = "#eab308";
+            else if (rango === "D") color = "#f97316";
+            else if (rango === "F") color = "#ef4444";
+            return `color: ${color} !important; font-weight: 900; font-style: italic; text-shadow: none;`;
+        }
+
+        function obtenerRangoPorPromedio(promedio) {
+            if (promedio >= 4.8) return "S+";
+            if (promedio >= 4.5) return "S";
+            if (promedio >= 4.2) return "A+";
+            if (promedio >= 3.8) return "A";
+            if (promedio >= 3.4) return "B+";
+            if (promedio >= 3.0) return "B";
+            if (promedio >= 2.6) return "C+";
+            if (promedio >= 2.2) return "C";
+            if (promedio >= 1.5) return "D";
+            return "F";
+        }
+
+        let usuarioActual = localStorage.getItem('scorevault_usuario') || localStorage.getItem('scorevault_username');
+        const usuarioId = localStorage.getItem('scorevault_id');
+
+        const btnOpen = document.getElementById('btn-open-modal'), btnClose = document.getElementById('btn-close-modal');
+        const modal = document.getElementById('edit-modal'), btnSave = document.getElementById('btn-save-changes');
+        const profileName = document.getElementById('profile-name'), profileIdText = document.getElementById('profile-id-text'), inputName = document.getElementById('input-name');
+        const inputRealFile = document.getElementById('input-file'), btnFakeUpload = document.getElementById('btn-fake-upload'), fileNameDisplay = document.getElementById('file-name-display');
+        const mainEmoji = document.getElementById('main-avatar-emoji'), mainImg = document.getElementById('main-avatar-img');
+        const btnLogout = document.getElementById('btn-logout-action');
+        
+        const genreOptions = document.querySelectorAll('.genre-option');
+        const displayGeneros = document.getElementById('display-generos');
+        const tagsCounter = document.getElementById('tags-counter');
+
+        let fotoBase64_temporal = "";
+        let misResenasGlobal = [];
+        let top4UsuarioActual = [];
+        let generosUsuarioActual = [];
+        let catalogoGlobal = [];
+
+        function renderizarPerfilVisual(perfil) {
+            profileName.innerText = perfil.nombre || usuarioActual;
+            profileIdText.innerText = `ID: ${perfil.id || usuarioId || '1223461'}`;
+            inputName.value = perfil.nombre || usuarioActual;
+
+            if (perfil.rol === 'admin' || localStorage.getItem('scorevault_rol') === 'admin') {
+                const linkAdmin = document.getElementById('link-admin-menu');
+                if (linkAdmin) linkAdmin.style.display = 'block';
+            }
+
+            if (perfil.avatar) {
+                mainEmoji.style.display = "none";
+                mainImg.style.display = "block";
+                mainImg.src = perfil.avatar;
+                localStorage.setItem('scorevault_avatar', perfil.avatar);
+            } else {
+                mainImg.style.display = "none";
+                mainImg.src = "";
+                mainEmoji.style.display = "block";
+                localStorage.removeItem('scorevault_avatar');
+            }
+
+            generosUsuarioActual = Array.isArray(perfil.generos) ? perfil.generos : [];
+            top4UsuarioActual = Array.isArray(perfil.top4) ? perfil.top4.map(String) : [];
+
+            actualizarUI_Generos(generosUsuarioActual);
+            genreOptions.forEach(opcion => {
+                opcion.classList.toggle('active', generosUsuarioActual.includes(opcion.innerText));
+            });
+            actualizarContadorEtiquetas();
+        }
+
+        window.onload = async () => {
+            configurarOffcanvas();
+            configurarTooltipsMovil();
+
+            if (!usuarioActual) {
+                mostrarToast("Debes iniciar sesión para ver tu perfil.", {
+                    duracion: 2000,
+                    redirigirA: "login.html"
+                });
+                return;
+            }
+
+            if (btnLogout) {
+                btnLogout.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+            }
+
+            catalogoGlobal = await cargarCatalogoCombinado();
+
+            try {
+                const resPerfil = await fetch(`./api.php?accion=obtener_perfil&usuario=${encodeURIComponent(usuarioActual)}`);
+                const dataPerfil = await resPerfil.json();
+                if (dataPerfil.status === "success" && dataPerfil.perfil) {
+                    renderizarPerfilVisual(dataPerfil.perfil);
+                } else {
+                    renderizarPerfilVisual({ id: usuarioId, nombre: usuarioActual, avatar: "", generos: [], top4: [] });
+                }
+            } catch (e) {
+                renderizarPerfilVisual({ id: usuarioId, nombre: usuarioActual, avatar: "", generos: [], top4: [] });
+            }
+
+            try {
+                const resResenas = await fetch(`./api.php?accion=resenas&usuario=${encodeURIComponent(usuarioActual)}`);
+                const resenas = await resResenas.json();
+                misResenasGlobal = Array.isArray(resenas) ? resenas.filter(r => r.usuario === usuarioActual) : [];
+            } catch (err) {
+                misResenasGlobal = [];
+            }
+
+            procesarDatosPerfil(misResenasGlobal);
+            calcularEstadisticasPerfil(misResenasGlobal);
+        };
+
+        function calcularEstadisticasPerfil(resenas) {
+            const total = resenas.length;
+            const displayRangoProm = document.getElementById('stat-rango-promedio');
+            document.getElementById('stat-total-resenas').innerText = total;
+
+            if (total === 0) {
+                document.getElementById('stat-promedio').innerText = "0.0";
+                displayRangoProm.innerText = "-";
+                displayRangoProm.style.cssText = "color: #444 !important;";
+                document.getElementById('stat-top-genero').innerText = "Sin datos";
+                actualizarTooltipElemento('stat-rango-tooltip', 'stat-rango-wrap', 'Sin calificaciones aún');
+                return;
+            }
+
+            let sumaCalificaciones = 0;
+            let conteoCalificaciones = 0;
+            const conteoGeneros = {};
+
+            resenas.forEach(r => {
+                let calif = parseFloat(r.calificacion);
+                try {
+                    let raw = r.comentario;
+                    if (typeof raw === 'string') {
+                        raw = raw.trim();
+                        if (raw.startsWith('"') && raw.endsWith('"')) raw = JSON.parse(raw);
+                        if (typeof raw === 'string' && raw.trim().startsWith('{')) raw = JSON.parse(raw);
+                        if (raw && typeof raw === 'object' && isNaN(calif) && raw.calificaciones) {
+                            const c = raw.calificaciones;
+                            calif = (c.graficos + c.jugabilidad + c.historia + c.audio) / 4;
+                        }
+                    }
+                } catch (e) {}
+
+                if (!isNaN(calif) && calif > 0) {
+                    sumaCalificaciones += calif;
+                    conteoCalificaciones++;
+                }
+
+                const juegoInfo = catalogoGlobal.find(j => String(j.id) === String(r.juego_id));
+                if (juegoInfo && Array.isArray(juegoInfo.generos)) {
+                    juegoInfo.generos.forEach(gen => {
+                        const limpio = gen.trim();
+                        conteoGeneros[limpio] = (conteoGeneros[limpio] || 0) + 1;
+                    });
+                }
+            });
+
+            if (conteoCalificaciones > 0) {
+                const promedioNum = sumaCalificaciones / conteoCalificaciones;
+                const rangoProm = obtenerRangoPorPromedio(promedioNum);
+                document.getElementById('stat-promedio').innerText = `${promedioNum.toFixed(1)} / 5`;
+                displayRangoProm.innerText = rangoProm;
+                displayRangoProm.style.cssText = obtenerEstiloMate(rangoProm);
+                actualizarTooltipElemento(
+                    'stat-rango-tooltip',
+                    'stat-rango-wrap',
+                    `Rango ${rangoProm} • ${promedioNum.toFixed(1)} / 5`
+                );
+            } else {
+                document.getElementById('stat-promedio').innerText = "0.0";
+                displayRangoProm.innerText = "-";
+                actualizarTooltipElemento('stat-rango-tooltip', 'stat-rango-wrap', 'Sin calificación numérica');
+            }
+
+            let topGenero = "Sin datos";
+            let maxGen = 0;
+            for (const gen in conteoGeneros) {
+                if (conteoGeneros[gen] > maxGen) {
+                    maxGen = conteoGeneros[gen];
+                    topGenero = gen;
+                }
+            }
+            document.getElementById('stat-top-genero').innerText = topGenero;
+        }
+
+        function procesarDatosPerfil(resenas) {
+            const contenedorTop4 = document.getElementById('contenedor-juegos-calificados');
+            const contenedorResenas = document.getElementById('contenedor-resenas-usuario');
+            
+            contenedorTop4.innerHTML = '';
+            contenedorResenas.innerHTML = '';
+
+            if (top4UsuarioActual.length > 0) {
+                top4UsuarioActual.forEach(idJuego => {
+                    const datosJuego = catalogoGlobal.find(j => String(j.id) === String(idJuego));
+                    if(datosJuego) {
+                        contenedorTop4.innerHTML += `
+                            <a href="./detalle.html?id=${idJuego}" class="game-fav-card">
+                                <div class="game-fav-poster">
+                                    <img src="${datosJuego.portada || datosJuego.banner || './LogoSV.png'}" alt="${datosJuego.titulo}" onerror="this.src='./LogoSV.png';">
+                                </div>
+                                <div style="padding: 10px 8px; text-align: center;">
+                                    <p style="margin: 0; font-size: 12px; color: white; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${datosJuego.titulo}</p>
+                                    <p style="margin: 3px 0 0 0; font-size: 11px; color: #666;">(${datosJuego.anio || 'N/A'})</p>
+                                </div>
+                            </a>
+                        `;
+                    }
+                });
+            } else {
+                contenedorTop4.innerHTML = '<p style="color: #666; font-size: 13px; text-align: center; grid-column: span 4; padding: 40px;">No has seleccionado tus 4 juegos favoritos. Haz clic en Editar Perfil.</p>';
+            }
+
+            if (resenas.length > 0) {
+                resenas.forEach(r => {
+                    const datosJuego = catalogoGlobal.find(j => String(j.id) === String(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
+                    let rangoFinalStr = "N/A";
+                    try {
+                        let raw = r.comentario;
+                        if (typeof raw === 'string') {
+                            raw = raw.trim();
+                            if (raw.startsWith('"') && raw.endsWith('"')) raw = JSON.parse(raw);
+                            if (typeof raw === 'string' && raw.trim().startsWith('{')) raw = JSON.parse(raw);
+                            if (raw && typeof raw === 'object' && raw.rangoFinal) rangoFinalStr = raw.rangoFinal;
+                        }
+                    } catch(e){}
+
+                    const estiloMate = obtenerEstiloMate(rangoFinalStr);
+
+                    contenedorResenas.innerHTML += `
+                        <a href="./detalle.html?id=${r.juego_id}" class="review-mini-row">
+                            <span style="font-size: 14px; font-weight: bold; color: white;">${datosJuego.titulo}</span>
+                            <div style="display: flex; align-items: center; gap: 6px; background: #111; padding: 5px 12px; border-radius: 8px; border: 1px solid #282828;">
+                                <span style="font-size: 11px; color: #777; font-weight: bold;">RANGO:</span>
+                                <span style="${estiloMate} font-size: 15px;">${rangoFinalStr}</span>
+                            </div>
+                        </a>
+                    `;
+                });
+            } else {
+                contenedorResenas.innerHTML = '<p style="color: #666; font-size: 13px; text-align: center; padding: 40px;">Aún no has publicado ninguna reseña.</p>';
+            }
+        }
+
+        btnOpen.addEventListener('click', () => {
+            modal.classList.add('show');
+            const selectorCont = document.getElementById('top4-selector');
+            selectorCont.innerHTML = '';
+            
+            if(misResenasGlobal.length === 0) {
+                selectorCont.innerHTML = '<p style="color: #666; font-size: 13px;">Debes reseñar juegos antes de poder agregarlos a tus favoritos.</p>';
+            } else {
+                misResenasGlobal.forEach(r => {
+                    const juego = catalogoGlobal.find(j => String(j.id) === String(r.juego_id));
+                    if(juego) {
+                        const isActive = top4UsuarioActual.includes(String(r.juego_id)) ? 'active' : '';
+                        selectorCont.innerHTML += `
+                            <img src="${juego.portada || juego.banner || './LogoSV.png'}" data-id="${r.juego_id}" class="top4-item ${isActive}" title="${juego.titulo}" onerror="this.src='./LogoSV.png';">
+                        `;
+                    }
+                });
+                
+                actualizarContadorSelectorTop4();
+                
+                document.querySelectorAll('.top4-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        if(this.classList.contains('active')) {
+                            this.classList.remove('active');
+                        } else {
+                            if(document.querySelectorAll('.top4-item.active').length < 4) {
+                                this.classList.add('active');
+                            }
+                        }
+                        actualizarContadorSelectorTop4();
+                    });
+                });
+            }
+        });
+
+        function actualizarContadorSelectorTop4() {
+            const seleccionados = document.querySelectorAll('.top4-item.active').length;
+            const counter = document.getElementById('top4-counter');
+            counter.innerText = `(${seleccionados}/4)`;
+            if (seleccionados === 4) counter.classList.add('limit');
+            else counter.classList.remove('limit');
+        }
+
+        function actualizarContadorEtiquetas() {
+            const seleccionados = document.querySelectorAll('.genre-option.active').length;
+            tagsCounter.innerText = `(${seleccionados}/3)`;
+            if (seleccionados === 3) tagsCounter.classList.add('limit');
+            else tagsCounter.classList.remove('limit');
+        }
+
+        genreOptions.forEach(opcion => {
+            opcion.addEventListener('click', () => {
+                if(opcion.classList.contains('active')) {
+                    opcion.classList.remove('active');
+                } else {
+                    if(document.querySelectorAll('.genre-option.active').length < 3) {
+                        opcion.classList.add('active');
+                    }
+                }
+                actualizarContadorEtiquetas();
+            });
+        });
+
+        btnClose.addEventListener('click', () => modal.classList.remove('show'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+        btnFakeUpload.addEventListener('click', () => inputRealFile.click());
+
+        inputRealFile.addEventListener('change', (e) => {
+            const archivo = e.target.files[0];
+            if (archivo) {
+                fileNameDisplay.style.display = "block";
+                fileNameDisplay.innerText = "✓ Imagen seleccionada";
+                const lector = new FileReader();
+                lector.onload = function(evento) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const maxSize = 300;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > height && width > maxSize) {
+                            height *= maxSize / width;
+                            width = maxSize;
+                        } else if (height > maxSize) {
+                            width *= maxSize / height;
+                            height = maxSize;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        fotoBase64_temporal = canvas.toDataURL('image/jpeg', 0.8);
+                    };
+                    img.src = evento.target.result;
+                };
+                lector.readAsDataURL(archivo);
+            }
+        });
+
+        btnSave.addEventListener('click', async () => {
+            const nuevoNombre = inputName.value.trim().length >= 2 ? inputName.value.trim() : usuarioActual;
+            btnSave.disabled = true;
+            btnSave.innerHTML = `<span class="sv-spinner" aria-hidden="true"></span><span>Guardando...</span>`;
+
+            const seleccionados = [];
+            document.querySelectorAll('.genre-option.active').forEach(opcion => { seleccionados.push(opcion.innerText); });
+
+            const seleccionadosTop4 = [];
+            document.querySelectorAll('.top4-item.active').forEach(item => {
+                seleccionadosTop4.push(String(item.getAttribute('data-id')));
+            });
+
+            try {
+                const res = await fetch('./api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accion: 'guardar_perfil',
+                        usuario_actual: usuarioActual,
+                        nuevo_nombre: nuevoNombre,
+                        avatar: fotoBase64_temporal,
+                        generos: seleccionados,
+                        top4: seleccionadosTop4
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    usuarioActual = nuevoNombre;
+                    localStorage.setItem('scorevault_usuario', usuarioActual);
+                    localStorage.setItem('scorevault_username', usuarioActual);
+
+                    profileName.innerText = usuarioActual;
+                    if (fotoBase64_temporal !== "") {
+                        mainEmoji.style.display = "none";
+                        mainImg.style.display = "block";
+                        mainImg.src = fotoBase64_temporal;
+                        localStorage.setItem('scorevault_avatar', fotoBase64_temporal);
+                        fotoBase64_temporal = "";
+                    }
+
+                    generosUsuarioActual = seleccionados;
+                    top4UsuarioActual = seleccionadosTop4;
+                    actualizarUI_Generos(generosUsuarioActual);
+                    procesarDatosPerfil(misResenasGlobal);
+
+                    modal.classList.remove('show');
+                    mostrarToast("¡Perfil guardado en la base de datos!");
+                } else {
+                    mostrarToast(data.message || "Error al guardar el perfil.");
+                }
+            } catch (err) {
+                mostrarToast("Error de conexión al guardar el perfil.");
+            } finally {
+                btnSave.disabled = false;
+                btnSave.textContent = "Guardar Cambios";
+            }
+        });
+
+        function actualizarUI_Generos(listaGeneros) {
+            displayGeneros.innerHTML = "";
+            if (!listaGeneros || listaGeneros.length === 0) {
+                displayGeneros.innerHTML = `<span style="color:#666; font-size:12px;">Sin géneros seleccionados</span>`;
+                return;
+            }
+            listaGeneros.forEach(genero => { displayGeneros.innerHTML += `<span class="genre-tag-pill">${genero}</span>`; });
+        }
+    </script>
+</body>
+</html>

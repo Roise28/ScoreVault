@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #0D0D0D; color: white; font-family: Arial, sans-serif; overflow-x: hidden; }
+        .layout-container { display: flex; width: 100%; min-height: 100vh; align-items: stretch; }
+        aside { width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 15px; box-sizing: border-box; }
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-2px); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; }
+
+        main { flex-grow: 1; padding: 40px 60px; box-sizing: border-box; }
+        .admin-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: start; }
+        @media(max-width: 1100px) { .admin-grid { grid-template-columns: 1fr; } }
+
+        .panel-box { background-color: #151515; border: 1px solid #252525; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .panel-title { margin: 0 0 20px 0; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #262626; padding-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media(max-width: 650px) { .form-row-2 { grid-template-columns: 1fr; } }
+
+        .form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+        .label-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        label { font-size: 12px; color: #aaa; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input, .form-textarea {
+            background-color: #0a0a0a; border: 1px solid #333; color: white;
+            padding: 11px 13px; border-radius: 8px; font-size: 14px; outline: none; font-family: Arial, sans-serif;
+        }
+        .form-input:focus, .form-textarea:focus { border-color: #E50914; }
+        .form-textarea { min-height: 75px; resize: vertical; }
+
+        .add-chip-row { display: flex; gap: 8px; align-items: center; }
+        .input-chip-nuevo {
+            background-color: #0a0a0a; border: 1px solid #333; color: white;
+            padding: 6px 10px; border-radius: 8px; font-size: 12px; outline: none; width: 175px;
+        }
+        .input-chip-nuevo:focus { border-color: #E50914; }
+        .btn-chip-add {
+            background-color: #242424; border: 1px solid #444; color: #fff;
+            padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold;
+            cursor: pointer; transition: 0.2s; white-space: nowrap;
+        }
+        .btn-chip-add:hover { background-color: #E50914; border-color: #E50914; }
+
+        .chips-box { display: flex; flex-wrap: wrap; gap: 8px; max-height: 155px; overflow-y: auto; padding: 10px; background: #0d0d0d; border: 1px solid #242424; border-radius: 10px; }
+        .chip-btn {
+            background-color: #1a1a1a; border: 1px solid #3a3a3a; color: #ccc;
+            padding: 6px 12px; border-radius: 18px; font-size: 12px; font-weight: bold;
+            cursor: pointer; transition: all 0.2s ease; user-select: none;
+        }
+        .chip-btn:hover { border-color: #E50914; color: white; }
+        .chip-btn.active { background-color: #E50914; border-color: #E50914; color: white; box-shadow: 0 0 10px rgba(229, 9, 20, 0.35); }
+
+        .upload-card {
+            background-color: #0d0d0d; border: 1px dashed #3a3a3a; border-radius: 10px;
+            padding: 12px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .btn-file {
+            background-color: #1b1b1b; border: 1px solid #444; color: #eee;
+            padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: bold;
+            cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .btn-file:hover { border-color: #E50914; background-color: #241213; }
+        .preview-portada { width: 100%; aspect-ratio: 3/4; max-height: 170px; object-fit: contain; border-radius: 8px; background: #050505; display: none; }
+        .preview-banner { width: 100%; height: 95px; object-fit: cover; border-radius: 8px; background: #050505; display: none; }
+
+        .btn-submit {
+            width: 100%; background-color: #E50914; color: white; border: none;
+            padding: 14px; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.2s;
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-submit:hover { background-color: #ff1e2a; }
+        .btn-submit:disabled { opacity: 0.75; cursor: not-allowed; }
+
+        .btn-cancel-edit {
+            background-color: #222; color: #ddd; border: 1px solid #444;
+            padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold;
+            cursor: pointer; display: none;
+        }
+        .btn-cancel-edit:hover { background-color: #333; color: white; }
+
+        .alerta { padding: 12px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; display: none; text-align: center; }
+        .alerta.error { background: rgba(229,9,20,0.12); border: 1px solid #E50914; color: #E50914; }
+        .alerta.ok { background: rgba(46,204,113,0.12); border: 1px solid #2ecc71; color: #2ecc71; }
+
+        .juegos-lista { display: flex; flex-direction: column; gap: 12px; max-height: 640px; overflow-y: auto; }
+        .juego-item { display: flex; align-items: center; gap: 14px; background: #101010; border: 1px solid #242424; border-radius: 10px; padding: 10px 14px; }
+        .juego-item.editing { border-color: #3b82f6; background: #121824; }
+        .juego-item img { width: 45px; height: 60px; object-fit: cover; border-radius: 6px; background: #000; }
+        .item-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; align-items: center; }
+        .item-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .btn-item-edit {
+            background-color: #1d293d; color: #60a5fa; border: 1px solid #2563eb;
+            padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .btn-item-edit:hover { background-color: #2563eb; color: white; }
+        .btn-item-del {
+            background-color: #261113; color: #f87171; border: 1px solid #991b1b;
+            padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .btn-item-del:hover { background-color: #dc2626; color: white; }
+        .badge-admin { display: inline-block; background: rgba(229,9,20,0.2); border: 1px solid #E50914; color: #ff4d56; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+
+        .topbar-admin { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+        .drawer-header-admin { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
+
+    <div class="layout-container">
+        <aside id="sv-drawer" class="sv-drawer" aria-label="Menú de administración">
+            <div class="drawer-header-admin">
+                <div>
+                    <img src="./LogoSV.png" alt="ScoreVault" style="height: 35px;">
+                    <div style="margin-top: 8px;"><span class="badge-admin">ADMINISTRADOR</span></div>
+                </div>
+                <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
+            </div>
+            <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+            <a href="./catalogo.html" class="btn-menu">Catálogo</a>
+            <a href="./miperfil.html" class="btn-menu">Mi Perfil</a>
+            <a href="./comunidad.html" class="btn-menu">Comunidad</a>
+            <button id="btn-logout-action" class="btn-logout">Cerrar Sesión</button>
+        </aside>
+
+        <main>
+            <div class="topbar-admin">
+                <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
+                    <span aria-hidden="true">☰</span>
+                    <span>Menú</span>
+                </button>
+                <div>
+                    <h1 style="margin: 0; font-size: 30px; text-transform: uppercase; letter-spacing: 1.5px;">Gestión de Catálogo</h1>
+                    <p style="margin: 6px 0 0 0; color: #888; font-size: 14px;">Agrega, edita o elimina juegos de la base de datos con un clic.</p>
+                </div>
+            </div>
+
+            <div id="mensaje-alerta" class="alerta"></div>
+
+            <div class="admin-grid">
+                <div class="panel-box">
+                    <h2 class="panel-title">
+                        <span id="form-titulo-modo">Agregar Juego</span>
+                        <button type="button" id="btn-cancelar-edicion" class="btn-cancel-edit">Cancelar edición</button>
+                    </h2>
+                    <form id="form-juego">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="titulo">Título *</label>
+                                <input type="text" id="titulo" class="form-input" required placeholder="Ej. Monster Hunter Wilds">
+                            </div>
+                            <div class="form-row-2" style="gap: 10px; margin-bottom: 0;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="anio">Año</label>
+                                    <input type="text" id="anio" class="form-input" placeholder="Ej. 2025">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="codigo_id">ID (Auto)</label>
+                                    <input type="text" id="codigo_id" class="form-input" placeholder="MONSTERHWW">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 16px;">
+                            <div class="label-inline">
+                                <label>Plataformas (clic para seleccionar)</label>
+                                <div class="add-chip-row">
+                                    <input type="text" id="nuevo-plataforma" class="input-chip-nuevo" placeholder="Nueva plataforma...">
+                                    <button type="button" id="btn-add-plataforma" class="btn-chip-add">+ Agregar</button>
+                                </div>
+                            </div>
+                            <div class="chips-box" id="chips-plataformas">
+                                <span class="chip-btn" data-val="PS5">PS5</span>
+                                <span class="chip-btn" data-val="PS4">PS4</span>
+                                <span class="chip-btn" data-val="PS3">PS3</span>
+                                <span class="chip-btn" data-val="PSP">PSP</span>
+                                <span class="chip-btn" data-val="PSVITA">PSVITA</span>
+                                <span class="chip-btn" data-val="PS2">PS2</span>
+                                <span class="chip-btn" data-val="PS1">PS1</span>
+                                <span class="chip-btn" data-val="PSVR2">PSVR2</span>
+                                <span class="chip-btn" data-val="PSVR">PSVR</span>
+                                <span class="chip-btn" data-val="XBOXSERIES">XBOXSERIES</span>
+                                <span class="chip-btn" data-val="XBOXONE">XBOXONE</span>
+                                <span class="chip-btn" data-val="XBOX360">XBOX360</span>
+                                <span class="chip-btn" data-val="XBOX">XBOX</span>
+                                <span class="chip-btn" data-val="SWITCH">SWITCH</span>
+                                <span class="chip-btn" data-val="SWITCH2">SWITCH2</span>
+                                <span class="chip-btn" data-val="GAMEBOY-COLOR">GAMEBOY-COLOR</span>
+                                <span class="chip-btn" data-val="GAMEBOY-ADVANCE">GAMEBOY-ADVANCE</span>
+                                <span class="chip-btn" data-val="NINTENDO-64">NINTENDO-64</span>
+                                <span class="chip-btn" data-val="GAMECUBE">GAMECUBE</span>
+                                <span class="chip-btn" data-val="WII">WII</span>
+                                <span class="chip-btn" data-val="WIIU">WIIU</span>
+                                <span class="chip-btn" data-val="NINTENDO-DS">NINTENDO-DS</span>
+                                <span class="chip-btn" data-val="PC">PC</span>
+                                <span class="chip-btn" data-val="MOBILE">MOBILE</span>
+                                <span class="chip-btn" data-val="VR">VR</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-inline">
+                                <label>Géneros (clic para seleccionar)</label>
+                                <div class="add-chip-row">
+                                    <input type="text" id="nuevo-genero" class="input-chip-nuevo" placeholder="Nuevo género...">
+                                    <button type="button" id="btn-add-genero" class="btn-chip-add">+ Agregar</button>
+                                </div>
+                            </div>
+                            <div class="chips-box" id="chips-generos">
+                                <span class="chip-btn" data-val="Acción">Acción</span>
+                                <span class="chip-btn" data-val="Aventura">Aventura</span>
+                                <span class="chip-btn" data-val="RPG">RPG</span>
+                                <span class="chip-btn" data-val="JRPG">JRPG</span>
+                                <span class="chip-btn" data-val="TRPG">TRPG</span>
+                                <span class="chip-btn" data-val="Hack and slash">Hack and slash</span>
+                                <span class="chip-btn" data-val="Survival Horror">Survival Horror</span>
+                                <span class="chip-btn" data-val="Terror">Terror</span>
+                                <span class="chip-btn" data-val="Superhero">Superhero</span>
+                                <span class="chip-btn" data-val="Plataformas">Plataformas</span>
+                                <span class="chip-btn" data-val="Conducción">Conducción</span>
+                                <span class="chip-btn" data-val="Sandbox">Sandbox</span>
+                                <span class="chip-btn" data-val="Arcade">Arcade</span>
+                                <span class="chip-btn" data-val="Deportes">Deportes</span>
+                                <span class="chip-btn" data-val="Casual">Casual</span>
+                                <span class="chip-btn" data-val="shoot 'em up">shoot 'em up</span>
+                                <span class="chip-btn" data-val="Party">Party</span>
+                                <span class="chip-btn" data-val="Pelicula interactiva">Pelicula interactiva</span>
+                                <span class="chip-btn" data-val="Puzzle">Puzzle</span>
+                                <span class="chip-btn" data-val="MMORPG">MMORPG</span>
+                                <span class="chip-btn" data-val="Multiplayer">Multiplayer</span>
+                                <span class="chip-btn" data-val="Simulación">Simulación</span>
+                                <span class="chip-btn" data-val="Soulslike">Soulslike</span>
+                                <span class="chip-btn" data-val="Supervivencia">Supervivencia</span>
+                                <span class="chip-btn" data-val="Crafting">Crafting</span>
+                                <span class="chip-btn" data-val="VR">VR</span>
+                                <span class="chip-btn" data-val="Combate por turnos">Combate por turnos</span>
+                                <span class="chip-btn" data-val="Colección">Colección</span>
+                                <span class="chip-btn" data-val="Tactico">Tactico</span>
+                                <span class="chip-btn" data-val="Twin-stick shooter">Twin-stick shooter</span>
+                                <span class="chip-btn" data-val="Looter">Looter</span>
+                                <span class="chip-btn" data-val="Construcción">Construcción</span>
+                                <span class="chip-btn" data-val="Ritmo">Ritmo</span>
+                                <span class="chip-btn" data-val="Beat 'em up">Beat 'em up</span>
+                                <span class="chip-btn" data-val="Aventura interactiva">Aventura interactiva</span>
+                                <span class="chip-btn" data-val="Toma de decisiones">Toma de decisiones</span>
+                                <span class="chip-btn" data-val="Peleas">Peleas</span>
+                                <span class="chip-btn" data-val="Sigilo">Sigilo</span>
+                                <span class="chip-btn" data-val="Roguelike">Roguelike</span>
+                                <span class="chip-btn" data-val="Metroidvania">Metroidvania</span>
+                                <span class="chip-btn" data-val="Parkour">Parkour</span>
+                                <span class="chip-btn" data-val="Estrategia">Estrategia</span>
+                                <span class="chip-btn" data-val="FPS">FPS</span>
+                                <span class="chip-btn" data-val="TPS">TPS</span>
+                                <span class="chip-btn" data-val="Lucha">Lucha</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label>Portada (Archivo o URL)</label>
+                                <div class="upload-card">
+                                    <button type="button" id="btn-pick-portada" class="btn-file">📁 Subir Portada</button>
+                                    <input type="file" id="file-portada" accept="image/png,image/jpeg,image/jpg,image/webp" style="display:none;">
+                                    <input type="text" id="portada" class="form-input" placeholder="O pega ruta/URL...">
+                                    <img id="preview-portada" class="preview-portada" alt="Vista previa portada">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Banner (Archivo o URL)</label>
+                                <div class="upload-card">
+                                    <button type="button" id="btn-pick-banner" class="btn-file">🖼️ Subir Banner</button>
+                                    <input type="file" id="file-banner" accept="image/png,image/jpeg,image/jpg,image/webp" style="display:none;">
+                                    <input type="text" id="banner" class="form-input" placeholder="O pega ruta/URL...">
+                                    <img id="preview-banner" class="preview-banner" alt="Vista previa banner">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" class="form-textarea" placeholder="Sinopsis o notas del juego..."></textarea>
+                        </div>
+
+                        <button type="submit" id="btn-guardar-juego" class="btn-submit">Guardar en Catálogo</button>
+                    </form>
+                </div>
+
+                <div class="panel-box">
+                    <h2 class="panel-title"><span>Juegos Agregados en BD</span></h2>
+                    <div id="lista-juegos-bd" class="juegos-lista">
+                        <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                        <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                        <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                        <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function configurarOffcanvas() {
+            const drawer = document.getElementById('sv-drawer');
+            const backdrop = document.getElementById('sv-offcanvas-backdrop');
+            const btnToggle = document.getElementById('sv-offcanvas-toggle');
+            const btnClose = document.getElementById('sv-offcanvas-close');
+            if (!drawer || !backdrop || !btnToggle) return;
+
+            function abrir() {
+                drawer.classList.add('sv-open');
+                backdrop.classList.add('show');
+                document.body.classList.add('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function cerrar() {
+                drawer.classList.remove('sv-open');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            btnToggle.addEventListener('click', () => {
+                if (drawer.classList.contains('sv-open')) {
+                    cerrar();
+                } else {
+                    abrir();
+                }
+            });
+
+            if (btnClose) btnClose.addEventListener('click', cerrar);
+            backdrop.addEventListener('click', cerrar);
+
+            drawer.querySelectorAll('a').forEach(enlace => {
+                enlace.addEventListener('click', cerrar);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) {
+                    cerrar();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) {
+                    cerrar();
+                }
+            });
+        }
+
+        function mostrarToast(mensaje, { duracion = 3000, redirigirA = null } = {}) {
+            let contenedor = document.getElementById('sv-toast-container');
+            if (!contenedor) {
+                contenedor = document.createElement('div');
+                contenedor.id = 'sv-toast-container';
+                contenedor.className = 'sv-toast-container';
+                contenedor.setAttribute('aria-live', 'polite');
+                contenedor.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(contenedor);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'sv-toast';
+            toast.setAttribute('role', 'status');
+
+            const dot = document.createElement('span');
+            dot.className = 'sv-toast-dot';
+
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+
+            toast.appendChild(dot);
+            toast.appendChild(texto);
+            contenedor.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+
+                setTimeout(() => {
+                    toast.remove();
+                    if (redirigirA) {
+                        window.location.href = redirigirA;
+                    }
+                }, 250);
+            }, duracion);
+        }
+
+        function renderizarSkeletonListaBD(cantidad = 4) {
+            const cont = document.getElementById('lista-juegos-bd');
+            if (!cont) return;
+            cont.innerHTML = Array.from({ length: cantidad }, () => `
+                <div class="sv-skeleton-row" aria-hidden="true">
+                    <div class="sv-skeleton sv-skeleton-thumb"></div>
+                    <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                        <div class="sv-skeleton sv-skeleton-line"></div>
+                        <div class="sv-skeleton sv-skeleton-line short"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setEstadoBotonGuardar(btn, cargando, textoNormal) {
+            if (!btn) return;
+            btn.disabled = cargando;
+            if (cargando) {
+                btn.innerHTML = `<span class="sv-spinner" aria-hidden="true"></span><span>${textoNormal}</span>`;
+            } else {
+                btn.textContent = textoNormal;
+            }
+        }
+
+        function crearBadgePlataforma(plat) {
+            let estiloFondo = "#1a1a1a", estiloBorde = "#333333", estiloTexto = "#cccccc";
+            const plataformaLimpia = plat.trim().toUpperCase();
+
+            if (plataformaLimpia.includes("PS5") || plataformaLimpia.includes("PSVR2")) {
+                estiloFondo = "#ffffff"; estiloBorde = "#00439c"; estiloTexto = "#00439c";
+            } else if (plataformaLimpia.includes("PS4") || plataformaLimpia.includes("PSVR") || plataformaLimpia.includes("PSP")) {
+                estiloFondo = "#010101"; estiloBorde = "#010740"; estiloTexto = "#4f6bed";
+            } else if (plataformaLimpia.includes("PS3")) {
+                estiloFondo = "#030303"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff";
+            } else if (plataformaLimpia.includes("PSVITA")) {
+                estiloFondo = "#030303"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff";
+            } else if (plataformaLimpia.includes("PS2")) {
+                estiloFondo = "#0300CC"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff";
+            } else if (plataformaLimpia.includes("PS1")) {
+                estiloFondo = "#9C9C9C"; estiloBorde = "#262626"; estiloTexto = "#262626";
+            } else if (plataformaLimpia.includes("XBOXSERIES")) {
+                estiloFondo = "#000000"; estiloBorde = "#107c10"; estiloTexto = "#107c10";
+            } else if (plataformaLimpia.includes("XBOXONE")) {
+                estiloFondo = "#064F06"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff";
+            } else if (plataformaLimpia.includes("XBOX360")) {
+                estiloFondo = "#B0B0B0"; estiloBorde = "#36A102"; estiloTexto = "#36A102";
+            } else if (plataformaLimpia.includes("XBOX")) {
+                estiloFondo = "#107c10"; estiloBorde = "#000000"; estiloTexto = "#000000";
+            } else if (plataformaLimpia === "SWITCH") {
+                estiloFondo = "#A10202"; estiloBorde = "#ffffff"; estiloTexto = "#ffffff";
+            } else if (plataformaLimpia.includes("SWITCH2")) {
+                estiloFondo = "#ffffff"; estiloBorde = "#A10202"; estiloTexto = "#A10202";
+            } else if (plataformaLimpia.includes("GAMEBOY-COLOR")) {
+                estiloFondo = "#C48600"; estiloBorde = "#ffffff"; estiloTexto = "#000000";
+            } else if (plataformaLimpia.includes("GAMEBOY-ADVANCE")) {
+                estiloFondo = "#160229"; estiloBorde = "#666464"; estiloTexto = "#666464";
+            } else if (plataformaLimpia.includes("NINTENDO-64")) {
+                estiloFondo = "#1F1E1E"; estiloBorde = "#105E00"; estiloTexto = "#D9C900";
+            } else if (plataformaLimpia.includes("GAMECUBE")) {
+                estiloFondo = "#4D0094"; estiloBorde = "#858585"; estiloTexto = "#F2BC07";
+            } else if (plataformaLimpia.includes("WII")) {
+                estiloFondo = "#FFFFFF"; estiloBorde = "#706F6F"; estiloTexto = "#706F6F";
+            } else if (plataformaLimpia.includes("WIIU")) {
+                estiloFondo = "#004091"; estiloBorde = "#000000"; estiloTexto = "#000000";
+            } else if (plataformaLimpia.includes("NINTENDO-DS")) {
+                estiloFondo = "#424242"; estiloBorde = "#000000"; estiloTexto = "#000000";
+            } else if (plataformaLimpia.includes("NINTENDO-3DS")) {
+                estiloFondo = "#FFFFFF"; estiloBorde = "#000000"; estiloTexto = "#BA0000";
+            } else if (plataformaLimpia.includes("MOBILE")) {
+                estiloFondo = "#390059"; estiloBorde = "#a855f7"; estiloTexto = "#e9d5ff";
+            } else if (plataformaLimpia.includes("PC") || plataformaLimpia.includes("VR")) {
+                estiloFondo = "#010101"; estiloBorde = "#FF0000"; estiloTexto = "#FF0000";
+            } else if (plataformaLimpia.includes("DREAMCAST")) {
+                estiloFondo = "#ffffff"; estiloBorde = "#A10202"; estiloTexto = "#3B3B3B";
+            } else if (plataformaLimpia.includes("SATURN")) {
+                estiloFondo = "#000000"; estiloBorde = "#3D3D3D"; estiloTexto = "#3D3D3D";
+            } else {
+                estiloFondo = "#161616"; estiloBorde = "#555555"; estiloTexto = "#e5e5e5";
+            }
+
+            return `<span style="background-color: ${estiloFondo}; color: ${estiloTexto}; border: 1.5px solid ${estiloBorde}; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;">${plat}</span>`;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            configurarOffcanvas();
+            renderizarSkeletonListaBD(4);
+
+            const usuario = localStorage.getItem('scorevault_usuario') || localStorage.getItem('scorevault_username');
+            const alerta = document.getElementById('mensaje-alerta');
+            const STORAGE_GENEROS = 'scorevault_custom_generos';
+            const STORAGE_PLATS = 'scorevault_custom_plataformas';
+
+            let idEditadoManual = false;
+            let portadaBase64 = '';
+            let bannerBase64 = '';
+            let juegoEnEdicion = null;
+            let juegosCargadosBD = [];
+
+            function mostrarAlerta(texto, tipo = 'error') {
+                alerta.className = `alerta ${tipo}`;
+                alerta.innerText = texto;
+                alerta.style.display = 'block';
+                mostrarToast(texto);
+            }
+
+            if (!usuario) {
+                mostrarToast("Debes iniciar sesión para acceder al panel.", {
+                    duracion: 2000,
+                    redirigirA: "login.html"
+                });
+                return;
+            }
+
+            document.getElementById('btn-logout-action').addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            let rol = localStorage.getItem('scorevault_rol') || 'usuario';
+            try {
+                const resPerfil = await fetch(`./api.php?accion=obtener_perfil&usuario=${encodeURIComponent(usuario)}`);
+                const dataPerfil = await resPerfil.json();
+                if (dataPerfil.status === 'success' && dataPerfil.perfil && dataPerfil.perfil.rol) {
+                    rol = dataPerfil.perfil.rol;
+                    localStorage.setItem('scorevault_rol', rol);
+                }
+            } catch (e) {}
+
+            if (rol !== 'admin') {
+                document.querySelector('main').innerHTML = `
+                    <div class="panel-box" style="max-width: 500px; margin: 60px auto; text-align: center;">
+                        <h2 style="color: #E50914; margin-top: 0;">Acceso Restringido</h2>
+                        <p style="color: #aaa;">Tu cuenta no tiene permisos de administrador para gestionar juegos.</p>
+                        <a href="./dashboard.html" class="btn-menu" style="margin-top: 20px;">Volver al Menú Principal</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const chipsPlataformasBox = document.getElementById('chips-plataformas');
+            const chipsGenerosBox = document.getElementById('chips-generos');
+
+            chipsPlataformasBox.addEventListener('click', (e) => {
+                const chip = e.target.closest('.chip-btn');
+                if (chip) {
+                    chip.classList.toggle('active');
+                }
+            });
+
+            chipsGenerosBox.addEventListener('click', (e) => {
+                const chip = e.target.closest('.chip-btn');
+                if (chip) {
+                    chip.classList.toggle('active');
+                }
+            });
+
+            function leerListaStorage(clave) {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(clave) || '[]');
+                    return Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function guardarEnStorage(clave, valor) {
+                const lista = leerListaStorage(clave);
+                if (!lista.some(x => x.trim().toLowerCase() === valor.trim().toLowerCase())) {
+                    lista.push(valor.trim());
+                    localStorage.setItem(clave, JSON.stringify(lista));
+                }
+            }
+
+            function asegurarChip(contenedor, valor, activar = false, claveStorage = null) {
+                const limpio = String(valor || '').trim();
+                if (!limpio) return null;
+
+                let chip = Array.from(contenedor.querySelectorAll('.chip-btn')).find(
+                    el => el.getAttribute('data-val').trim().toLowerCase() === limpio.toLowerCase()
+                );
+
+                if (!chip) {
+                    chip = document.createElement('span');
+                    chip.className = 'chip-btn';
+                    chip.setAttribute('data-val', limpio);
+                    chip.innerText = limpio;
+                    contenedor.appendChild(chip);
+                    if (claveStorage) guardarEnStorage(claveStorage, limpio);
+                }
+
+                if (activar) {
+                    chip.classList.add('active');
+                }
+                return chip;
+            }
+
+            leerListaStorage(STORAGE_PLATS).forEach(p => asegurarChip(chipsPlataformasBox, p, false));
+            leerListaStorage(STORAGE_GENEROS).forEach(g => asegurarChip(chipsGenerosBox, g, false));
+
+            const inputNuevaPlat = document.getElementById('nuevo-plataforma');
+            document.getElementById('btn-add-plataforma').addEventListener('click', () => {
+                const val = inputNuevaPlat.value.trim();
+                if (!val) return;
+                asegurarChip(chipsPlataformasBox, val, true, STORAGE_PLATS);
+                inputNuevaPlat.value = '';
+            });
+            inputNuevaPlat.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('btn-add-plataforma').click();
+                }
+            });
+
+            const inputNuevoGen = document.getElementById('nuevo-genero');
+            document.getElementById('btn-add-genero').addEventListener('click', () => {
+                const val = inputNuevoGen.value.trim();
+                if (!val) return;
+                asegurarChip(chipsGenerosBox, val, true, STORAGE_GENEROS);
+                inputNuevoGen.value = '';
+            });
+            inputNuevoGen.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('btn-add-genero').click();
+                }
+            });
+
+            const formJuego = document.getElementById('form-juego');
+            const inputTitulo = document.getElementById('titulo');
+            const inputAnio = document.getElementById('anio');
+            const inputCodigoId = document.getElementById('codigo_id');
+            const inputDescripcion = document.getElementById('descripcion');
+            const formTituloModo = document.getElementById('form-titulo-modo');
+            const btnCancelarEdicion = document.getElementById('btn-cancelar-edicion');
+            const btnGuardar = document.getElementById('btn-guardar-juego');
+
+            const filePortada = document.getElementById('file-portada');
+            const inputPortada = document.getElementById('portada');
+            const previewPortada = document.getElementById('preview-portada');
+
+            const fileBanner = document.getElementById('file-banner');
+            const inputBanner = document.getElementById('banner');
+            const previewBanner = document.getElementById('preview-banner');
+
+            function resetearFormulario() {
+                formJuego.reset();
+                juegoEnEdicion = null;
+                idEditadoManual = false;
+                portadaBase64 = '';
+                bannerBase64 = '';
+                previewPortada.style.display = 'none';
+                previewPortada.src = '';
+                previewBanner.style.display = 'none';
+                previewBanner.src = '';
+                document.querySelectorAll('.chip-btn.active').forEach(c => c.classList.remove('active'));
+                document.querySelectorAll('.juego-item.editing').forEach(el => el.classList.remove('editing'));
+                formTituloModo.innerText = 'Agregar Juego';
+                setEstadoBotonGuardar(btnGuardar, false, 'Guardar en Catálogo');
+                btnCancelarEdicion.style.display = 'none';
+            }
+
+            btnCancelarEdicion.addEventListener('click', resetearFormulario);
+
+            inputCodigoId.addEventListener('input', () => {
+                idEditadoManual = inputCodigoId.value.trim().length > 0;
+            });
+
+            inputTitulo.addEventListener('input', () => {
+                if (!idEditadoManual && !juegoEnEdicion) {
+                    const generado = inputTitulo.value
+                        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                        .replace(/[^A-Za-z0-9]/g, '')
+                        .toUpperCase()
+                        .slice(0, 12);
+                    inputCodigoId.value = generado;
+                }
+            });
+
+            function leerArchivoComoBase64(archivo, maxAncho, maxAlto, calidad, callback) {
+                const lector = new FileReader();
+                lector.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        const escala = Math.min(maxAncho / w, maxAlto / h, 1);
+                        w = Math.round(w * escala);
+                        h = Math.round(h * escala);
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        const esPng = archivo.type === 'image/png';
+                        const formato = esPng ? 'image/png' : 'image/jpeg';
+                        callback(esPng ? canvas.toDataURL(formato) : canvas.toDataURL(formato, calidad));
+                    };
+                    img.src = ev.target.result;
+                };
+                lector.readAsDataURL(archivo);
+            }
+
+            document.getElementById('btn-pick-portada').addEventListener('click', () => filePortada.click());
+            filePortada.addEventListener('change', (e) => {
+                const f = e.target.files[0];
+                if (!f) return;
+                leerArchivoComoBase64(f, 800, 1200, 0.92, (b64) => {
+                    portadaBase64 = b64;
+                    previewPortada.src = b64;
+                    previewPortada.style.display = 'block';
+                    inputPortada.value = f.name;
+                });
+            });
+            inputPortada.addEventListener('input', () => {
+                portadaBase64 = '';
+                const val = inputPortada.value.trim();
+                if (val) {
+                    previewPortada.src = val;
+                    previewPortada.style.display = 'block';
+                } else {
+                    previewPortada.style.display = 'none';
+                }
+            });
+
+            document.getElementById('btn-pick-banner').addEventListener('click', () => fileBanner.click());
+            fileBanner.addEventListener('change', (e) => {
+                const f = e.target.files[0];
+                if (!f) return;
+                leerArchivoComoBase64(f, 1920, 1080, 0.95, (b64) => {
+                    bannerBase64 = b64;
+                    previewBanner.src = b64;
+                    previewBanner.style.display = 'block';
+                    inputBanner.value = f.name;
+                });
+            });
+            inputBanner.addEventListener('input', () => {
+                bannerBase64 = '';
+                const val = inputBanner.value.trim();
+                if (val) {
+                    previewBanner.src = val;
+                    previewBanner.style.display = 'block';
+                } else {
+                    previewBanner.style.display = 'none';
+                }
+            });
+
+            async function subirImagenSiEsArchivo(base64, tipo, fallbackRuta) {
+                if (!base64) return fallbackRuta;
+                const res = await fetch('./api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        accion: 'subir_imagen_juego',
+                        usuario: usuario,
+                        tipo: tipo,
+                        imagen: base64
+                    })
+                });
+                const data = await res.json();
+                if (data.status === 'success' && data.ruta) {
+                    return data.ruta;
+                }
+                throw new Error(data.message || `Error al subir ${tipo}`);
+            }
+
+            function iniciarEdicionJuego(juego) {
+                juegoEnEdicion = juego;
+                idEditadoManual = true;
+                portadaBase64 = '';
+                bannerBase64 = '';
+                alerta.style.display = 'none';
+
+                inputTitulo.value = juego.titulo || '';
+                inputAnio.value = juego.anio || '';
+                inputCodigoId.value = juego.id || '';
+                inputDescripcion.value = juego.descripcion || '';
+
+                inputPortada.value = juego.portada || '';
+                if (juego.portada) {
+                    previewPortada.src = juego.portada;
+                    previewPortada.style.display = 'block';
+                } else {
+                    previewPortada.style.display = 'none';
+                }
+
+                inputBanner.value = juego.banner || '';
+                if (juego.banner) {
+                    previewBanner.src = juego.banner;
+                    previewBanner.style.display = 'block';
+                } else {
+                    previewBanner.style.display = 'none';
+                }
+
+                document.querySelectorAll('.chip-btn.active').forEach(c => c.classList.remove('active'));
+                (juego.plataformas || []).forEach(p => asegurarChip(chipsPlataformasBox, p, true, STORAGE_PLATS));
+                (juego.generos || []).forEach(g => asegurarChip(chipsGenerosBox, g, true, STORAGE_GENEROS));
+
+                formTituloModo.innerText = `Editando: ${juego.titulo}`;
+                setEstadoBotonGuardar(btnGuardar, false, 'Guardar Cambios');
+                btnCancelarEdicion.style.display = 'inline-block';
+
+                document.querySelectorAll('.juego-item').forEach(el => {
+                    el.classList.toggle('editing', String(el.dataset.dbId) === String(juego.db_id));
+                });
+
+                formJuego.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            async function cargarJuegosBD() {
+                const cont = document.getElementById('lista-juegos-bd');
+                renderizarSkeletonListaBD(4);
+                try {
+                    const res = await fetch('./api.php?accion=obtener_catalogo');
+                    const data = await res.json();
+                    cont.innerHTML = '';
+                    juegosCargadosBD = Array.isArray(data.juegos) ? data.juegos : [];
+
+                    juegosCargadosBD.forEach(j => {
+                        if (Array.isArray(j.plataformas)) {
+                            j.plataformas.forEach(p => asegurarChip(chipsPlataformasBox, p, false));
+                        }
+                        if (Array.isArray(j.generos)) {
+                            j.generos.forEach(g => asegurarChip(chipsGenerosBox, g, false));
+                        }
+                    });
+
+                    if (juegosCargadosBD.length === 0) {
+                        cont.innerHTML = '<p style="color: #777; text-align: center;">Aún no hay juegos agregados desde el panel admin.</p>';
+                        return;
+                    }
+
+                    juegosCargadosBD.forEach(j => {
+                        const gensTexto = Array.isArray(j.generos) ? j.generos.join(', ') : '';
+                        const badgesHtml = Array.isArray(j.plataformas)
+                            ? j.plataformas.map(p => crearBadgePlataforma(p)).join('')
+                            : '';
+                        const isEditing = juegoEnEdicion && String(juegoEnEdicion.db_id) === String(j.db_id);
+
+                        cont.innerHTML += `
+                            <div class="juego-item ${isEditing ? 'editing' : ''}" data-db-id="${j.db_id}">
+                                <img src="${j.portada || j.banner || './LogoSV.png'}" alt="${j.titulo}" onerror="this.src='./LogoSV.png';">
+                                <div style="flex-grow: 1; min-width: 0;">
+                                    <div style="font-weight: bold; font-size: 14px;">${j.titulo} <span style="color:#777; font-weight:normal;">(${j.anio || 'N/A'}) • ${j.id}</span></div>
+                                    <div style="color:#aaa; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${gensTexto || 'Sin género'}</div>
+                                    <div class="item-badges">${badgesHtml}</div>
+                                </div>
+                                <div class="item-actions">
+                                    <button type="button" class="btn-item-edit" data-db-id="${j.db_id}">Editar</button>
+                                    <button type="button" class="btn-item-del" data-db-id="${j.db_id}" title="Eliminar juego">✕</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } catch (e) {
+                    cont.innerHTML = '<p style="color: #E50914; text-align: center;">Error al cargar los juegos.</p>';
+                }
+            }
+
+            document.getElementById('lista-juegos-bd').addEventListener('click', async (e) => {
+                const btnEdit = e.target.closest('.btn-item-edit');
+                if (btnEdit) {
+                    const dbId = btnEdit.getAttribute('data-db-id');
+                    const juego = juegosCargadosBD.find(j => String(j.db_id) === String(dbId));
+                    if (juego) iniciarEdicionJuego(juego);
+                    return;
+                }
+
+                const btnDel = e.target.closest('.btn-item-del');
+                if (btnDel) {
+                    const dbId = btnDel.getAttribute('data-db-id');
+                    const juego = juegosCargadosBD.find(j => String(j.db_id) === String(dbId));
+                    if (!confirm(`¿Eliminar "${juego ? juego.titulo : 'este juego'}" de la base de datos?`)) return;
+
+                    try {
+                        const res = await fetch('./api.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                accion: 'eliminar_juego',
+                                usuario: usuario,
+                                db_id: dbId,
+                                codigo_id: juego ? juego.id : ''
+                            })
+                        });
+                        const data = await res.json();
+                        if (data.status === 'success') {
+                            mostrarAlerta(data.message || 'Juego eliminado.', 'ok');
+                            if (juegoEnEdicion && String(juegoEnEdicion.db_id) === String(dbId)) {
+                                resetearFormulario();
+                            }
+                            cargarJuegosBD();
+                        } else {
+                            mostrarAlerta(data.message || 'No se pudo eliminar el juego.', 'error');
+                        }
+                    } catch (err) {
+                        mostrarAlerta('Error de conexión al eliminar el juego.', 'error');
+                    }
+                }
+            });
+
+            cargarJuegosBD();
+
+            formJuego.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                alerta.style.display = 'none';
+                const editando = Boolean(juegoEnEdicion);
+                setEstadoBotonGuardar(btnGuardar, true, editando ? 'Actualizando...' : 'Guardando...');
+
+                try {
+                    const plataformasArr = Array.from(document.querySelectorAll('#chips-plataformas .chip-btn.active'))
+                        .map(el => el.getAttribute('data-val'));
+                    const generosArr = Array.from(document.querySelectorAll('#chips-generos .chip-btn.active'))
+                        .map(el => el.getAttribute('data-val'));
+
+                    const fallbackPortada = inputPortada.value.trim() || (editando ? (juegoEnEdicion.portada || '') : '');
+                    const fallbackBanner = inputBanner.value.trim() || (editando ? (juegoEnEdicion.banner || '') : '');
+
+                    const rutaPortadaFinal = await subirImagenSiEsArchivo(portadaBase64, 'portada', fallbackPortada);
+                    const rutaBannerFinal = await subirImagenSiEsArchivo(bannerBase64, 'banner', fallbackBanner);
+
+                    const payload = {
+                        accion: editando ? 'editar_juego' : 'agregar_juego',
+                        usuario: usuario,
+                        codigo_id: inputCodigoId.value.trim(),
+                        titulo: inputTitulo.value.trim(),
+                        anio: inputAnio.value.trim(),
+                        plataformas: plataformasArr,
+                        generos: generosArr,
+                        banner: rutaBannerFinal,
+                        portada: rutaPortadaFinal,
+                        descripcion: inputDescripcion.value.trim()
+                    };
+
+                    if (editando) {
+                        payload.db_id = juegoEnEdicion.db_id;
+                    }
+
+                    const res = await fetch('./api.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+
+                    if (data.status === 'success') {
+                        mostrarAlerta(data.message, 'ok');
+                        resetearFormulario();
+                        cargarJuegosBD();
+                    } else {
+                        mostrarAlerta(data.message || 'No se pudo guardar el juego.', 'error');
+                    }
+                } catch (err) {
+                    mostrarAlerta(err.message || 'Error de conexión con el servidor.', 'error');
+                } finally {
+                    setEstadoBotonGuardar(btnGuardar, false, juegoEnEdicion ? 'Guardar Cambios' : 'Guardar en Catálogo');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

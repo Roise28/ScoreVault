@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 15px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; transition: all 0.3s ease; display: block; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+        .user-card-menu { display: flex; align-items: center; gap: 15px; padding: 10px; border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; width: 100%; box-sizing: border-box; }
+        .user-card-menu:hover { background-color: #1a1a1a; border-color: #333; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transform: translateX(5px); }
+        .user-avatar-menu { width: 50px; height: 50px; background-color: #000; border-radius: 50%; border: 2px solid #0055ff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+        .circle-btn { width: 140px; height: 140px; background-color: #990000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid #0D0D0D; transition: all 0.3s ease; text-decoration: none; color: white; margin: 0 auto; margin-top: 10px;}
+        .circle-btn:hover { background-color: #E50914; transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+
+        .search-container { margin-bottom: 30px; }
+        .search-input {
+            width: 100%; max-width: 500px; padding: 14px 20px;
+            background-color: #151515; border: 1px solid #333;
+            border-radius: 12px; color: white; font-size: 15px; outline: none;
+            transition: all 0.3s ease; box-sizing: border-box;
+        }
+        .search-input:focus { border-color: #E50914; box-shadow: 0 0 10px rgba(229, 9, 20, 0.3); }
+
+        .usuarios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+        .user-profile-card { background-color: #151515; border: 1px solid #222; border-radius: 14px; padding: 25px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: all 0.3s ease; text-decoration: none; color: inherit; }
+        .user-profile-card:hover { transform: translateY(-4px); border-color: #E50914; box-shadow: 0 15px 30px rgba(229, 9, 20, 0.2); }
+        .tarjeta-personal { border-color: rgba(229, 9, 20, 0.5); }
+        
+        .avatar-grande { width: 75px; height: 75px; background-color: #0a0a0a; border-radius: 50%; border: 2px solid #E50914; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 12px; }
+        .avatar-grande img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .user-title { font-size: 17px; font-weight: bold; color: white; margin: 0 0 4px 0; }
+        .user-id { font-size: 12px; color: #888; font-weight: bold; letter-spacing: 1px; margin-bottom: 15px; }
+        
+        .tags-container { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; width: 100%; }
+        .genre-tag { background-color: #222; border: 1px solid #333; padding: 5px 12px; border-radius: 15px; font-weight: bold; font-size: 11px; color: #ccc; }
+
+        .topbar-comunidad { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; }
+        .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .drawer-top-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .sv-skeleton-user-card { background-color: #151515; border: 1px solid #222; border-radius: 14px; padding: 25px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; display: block; background-color: #0D0D0D; font-family: Arial, sans-serif;">
+    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
+
+    <div style="display: flex; width: 100%; min-height: 100vh; align-items: stretch;">
+
+        <aside id="sv-drawer" class="sv-drawer" aria-label="Menú de comunidad" style="width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 30px; box-sizing: border-box; z-index: 10;">
+            
+            <div class="drawer-top-bar">
+                <a href="./miperfil.html" class="user-card-menu" style="padding: 6px 8px;">
+                    <div class="user-avatar-menu">
+                        <span id="menu-avatar-emoji" style="color: white; font-size: 18px; font-weight: bold;">SV</span>
+                        <img id="menu-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <div>
+                        <span style="margin: 0; font-size: 12px; color: #888; text-decoration: underline; display: block; padding-bottom: 2px;">Perfil</span>
+                        <p id="menu-username" style="margin: 0; font-weight: bold; font-size: 16px; color: white;">Cargando...</p>
+                    </div>
+                </a>
+                <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+                <a href="./catalogo.html" class="btn-menu">Catálogo</a>
+                <a href="./guardados.html" class="btn-menu">Mi Lista</a>
+                <div class="btn-menu" style="background-color: #E50914; color: white; box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); cursor: default;">Comunidad</div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #333; width: 100%; margin: 10px 0;">
+            
+            <a href="./misresenas.html" class="circle-btn">
+                <span style="font-weight: bold; font-size: 18px; line-height: 1.3; text-align: center;">Mis<br>Reseñas</span>
+            </a>
+
+            <button id="btn-logout-action" class="btn-logout" style="margin-top: auto;">Cerrar Sesión</button>
+        </aside>
+
+        <main style="flex-grow: 1; padding: 50px 80px; box-sizing: border-box; background-color: transparent; overflow-y: auto;">
+            
+            <div class="topbar-comunidad">
+                <div class="topbar-left">
+                    <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
+                        <span aria-hidden="true">☰</span>
+                        <span>Menú</span>
+                    </button>
+                    <div>
+                        <h1 style="color: white; margin: 0; font-size: 32px; text-transform: uppercase; letter-spacing: 2px;">Comunidad</h1>
+                        <p style="color: #888; margin: 5px 0 0 0; font-size: 14px;">Busca y descubre a otros jugadores en la plataforma.</p>
+                    </div>
+                </div>
+                <img src="./LogoSV.png" alt="ScoreVault" style="height: 50px;">
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="input-buscador" class="search-input" placeholder="Buscar por nombre de usuario o ID...">
+            </div>
+
+            <div class="usuarios-grid" id="grid-usuarios">
+                <div class="sv-skeleton-user-card" aria-hidden="true"><div class="sv-skeleton" style="width:75px;height:75px;border-radius:50%;"></div><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div>
+                <div class="sv-skeleton-user-card" aria-hidden="true"><div class="sv-skeleton" style="width:75px;height:75px;border-radius:50%;"></div><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div>
+                <div class="sv-skeleton-user-card" aria-hidden="true"><div class="sv-skeleton" style="width:75px;height:75px;border-radius:50%;"></div><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div>
+                <div class="sv-skeleton-user-card" aria-hidden="true"><div class="sv-skeleton" style="width:75px;height:75px;border-radius:50%;"></div><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function configurarOffcanvas() {
+            const drawer = document.getElementById('sv-drawer');
+            const backdrop = document.getElementById('sv-offcanvas-backdrop');
+            const btnToggle = document.getElementById('sv-offcanvas-toggle');
+            const btnClose = document.getElementById('sv-offcanvas-close');
+            if (!drawer || !backdrop || !btnToggle) return;
+
+            function abrir() {
+                drawer.classList.add('sv-open');
+                backdrop.classList.add('show');
+                document.body.classList.add('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function cerrar() {
+                drawer.classList.remove('sv-open');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            btnToggle.addEventListener('click', () => {
+                if (drawer.classList.contains('sv-open')) cerrar();
+                else abrir();
+            });
+
+            if (btnClose) btnClose.addEventListener('click', cerrar);
+            backdrop.addEventListener('click', cerrar);
+            drawer.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', cerrar));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) cerrar();
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) cerrar();
+            });
+        }
+
+        function mostrarToast(mensaje, { duracion = 3000, redirigirA = null } = {}) {
+            let contenedor = document.getElementById('sv-toast-container');
+            if (!contenedor) {
+                contenedor = document.createElement('div');
+                contenedor.id = 'sv-toast-container';
+                contenedor.className = 'sv-toast-container';
+                contenedor.setAttribute('aria-live', 'polite');
+                contenedor.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(contenedor);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'sv-toast';
+            toast.setAttribute('role', 'status');
+
+            const dot = document.createElement('span');
+            dot.className = 'sv-toast-dot';
+
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+
+            toast.appendChild(dot);
+            toast.appendChild(texto);
+            contenedor.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.add('show'));
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.remove();
+                    if (redirigirA) window.location.href = redirigirA;
+                }, 250);
+            }, duracion);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            configurarOffcanvas();
+
+            const usuarioActual = localStorage.getItem('scorevault_usuario') || localStorage.getItem('scorevault_username') || "Gamer";
+            const idActual = localStorage.getItem('scorevault_id') || "1223461";
+            document.getElementById('menu-username').innerText = usuarioActual;
+
+            const btnLogout = document.getElementById('btn-logout-action');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+            }
+
+            const gridUsuarios = document.getElementById('grid-usuarios');
+            const inputBuscador = document.getElementById('input-buscador');
+
+            const usuariosEjemplo = [
+                { nombre: "GamerPro99", id: "8841029", generos: ["Shooter", "Battle Royale"], avatar: null, emojiAvatar: "GP" },
+                { nombre: "CazadorDeTrofeos", id: "4490123", generos: ["Survival Horror", "Acción"], avatar: null, emojiAvatar: "CT" },
+                { nombre: "Valeria_Gamer", id: "9931204", generos: ["Hero Shooter", "Estrategia"], avatar: null, emojiAvatar: "VG" },
+                { nombre: "NeoMatrix", id: "7731289", generos: ["Aventura", "Indie"], avatar: null, emojiAvatar: "NM" }
+            ];
+
+            let listaUsuarios = [];
+
+            try {
+                const res = await fetch('./api.php?accion=obtener_comunidad');
+                const data = await res.json();
+                if (data.status === "success" && Array.isArray(data.usuarios) && data.usuarios.length > 0) {
+                    listaUsuarios = data.usuarios.map(u => {
+                        const iniciales = (u.nombre || "SV").substring(0, 2).toUpperCase();
+                        return {
+                            nombre: u.nombre,
+                            id: String(u.id),
+                            generos: Array.isArray(u.generos) ? u.generos : [],
+                            avatar: u.avatar || null,
+                            emojiAvatar: iniciales,
+                            esPersonal: u.nombre === usuarioActual
+                        };
+                    });
+                }
+            } catch (e) {
+                console.error("Error cargando comunidad:", e);
+            }
+
+            const tieneUsuarioActual = listaUsuarios.some(u => u.nombre === usuarioActual);
+            if (!tieneUsuarioActual) {
+                const fotoLocal = localStorage.getItem('scorevault_avatar') || null;
+                listaUsuarios.unshift({
+                    nombre: usuarioActual,
+                    id: String(idActual),
+                    generos: [],
+                    avatar: fotoLocal,
+                    emojiAvatar: usuarioActual.substring(0, 2).toUpperCase(),
+                    esPersonal: true
+                });
+            }
+
+            const yo = listaUsuarios.find(u => u.esPersonal);
+            if (yo && yo.avatar) {
+                document.getElementById('menu-avatar-emoji').style.display = "none";
+                const img = document.getElementById('menu-avatar-img');
+                img.style.display = "block";
+                img.src = yo.avatar;
+            }
+
+            usuariosEjemplo.forEach(ej => {
+                if (!listaUsuarios.some(u => u.nombre.toLowerCase() === ej.nombre.toLowerCase())) {
+                    listaUsuarios.push({ ...ej, esPersonal: false });
+                }
+            });
+
+            function renderizarUsuarios(filtro = "") {
+                gridUsuarios.innerHTML = '';
+                const textoFiltro = filtro.toLowerCase().trim();
+
+                const usuariosFiltrados = listaUsuarios.filter(user =>
+                    user.nombre.toLowerCase().includes(textoFiltro) ||
+                    String(user.id).toLowerCase().includes(textoFiltro)
+                );
+
+                if (usuariosFiltrados.length === 0) {
+                    gridUsuarios.innerHTML = '<p style="color: #888; grid-column: 1/-1; text-align: center; padding: 30px;">No se encontraron usuarios con ese nombre o ID.</p>';
+                    return;
+                }
+
+                usuariosFiltrados.forEach(user => {
+                    const contenidoAvatar = user.avatar
+                        ? `<img src="${user.avatar}" alt="${user.nombre}" onerror="this.style.display='none';">`
+                        : `<span style="font-size: 24px; color: white; font-weight: bold;">${user.emojiAvatar}</span>`;
+
+                    let etiquetasHTML = '<div class="tags-container">';
+                    if (user.generos && user.generos.length > 0) {
+                        user.generos.forEach(genero => {
+                            etiquetasHTML += `<span class="genre-tag">${genero}</span>`;
+                        });
+                    } else {
+                        etiquetasHTML += `<span style="font-size: 11px; color: #666;">Sin géneros favoritos</span>`;
+                    }
+                    etiquetasHTML += '</div>';
+
+                    const clasePersonal = user.esPersonal ? 'tarjeta-personal' : '';
+                    const sufijo = user.esPersonal ? ' <span style="font-size:12px; font-weight:normal; color:#E50914;">(Tú)</span>' : '';
+                    const destinoUrl = user.esPersonal
+                        ? './miperfil.html'
+                        : `./perfil_usuario.html?user=${encodeURIComponent(user.nombre)}&id=${encodeURIComponent(user.id)}`;
+
+                    gridUsuarios.innerHTML += `
+                        <a href="${destinoUrl}" class="user-profile-card ${clasePersonal}">
+                            <div class="avatar-grande">${contenidoAvatar}</div>
+                            <h3 class="user-title">${user.nombre}${sufijo}</h3>
+                            <p class="user-id">ID: ${user.id}</p>
+                            ${etiquetasHTML}
+                        </a>
+                    `;
+                });
+            }
+
+            renderizarUsuarios();
+
+            inputBuscador.addEventListener('input', (e) => {
+                renderizarUsuarios(e.target.value);
+            });
+        });
+    </script>
+</body>
+</html>

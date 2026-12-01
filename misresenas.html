@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reseñas - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 15px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; transition: all 0.3s ease; display: block; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+        .user-card-menu { display: flex; align-items: center; gap: 15px; padding: 10px; border-radius: 15px; text-decoration: none; transition: all 0.3s ease; border: 1px solid transparent; width: 100%; box-sizing: border-box; }
+        .user-card-menu:hover { background-color: #1a1a1a; border-color: #333; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transform: translateX(5px); }
+        .user-avatar-menu { width: 50px; height: 50px; background-color: #000; border-radius: 50%; border: 2px solid #0055ff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+        .circle-btn { width: 140px; height: 140px; background-color: #990000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid #0D0D0D; transition: all 0.3s ease; text-decoration: none; color: white; margin: 0 auto; margin-top: 10px;}
+        .circle-btn:hover { background-color: #E50914; transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+
+        .resenas-main {
+            flex-grow: 1;
+            min-width: 0;
+            padding: 50px 80px;
+            box-sizing: border-box;
+            background-color: transparent;
+            overflow-y: auto;
+        }
+
+        .search-resenas-bar {
+            max-width: 1050px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .search-resenas-box {
+            position: relative;
+            flex: 1 1 320px;
+            display: flex;
+            align-items: center;
+            background-color: #151515;
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            padding: 0 14px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .search-resenas-box:focus-within {
+            border-color: #E50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16);
+        }
+
+        .search-resenas-icon {
+            color: #888;
+            font-size: 15px;
+            margin-right: 10px;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .search-resenas-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            padding: 12px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .search-resenas-input::placeholder {
+            color: #777;
+        }
+
+        .search-resenas-clear {
+            background: #242424;
+            color: #ccc;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .search-resenas-clear.visible {
+            display: inline-block;
+        }
+
+        .search-resenas-clear:hover {
+            background-color: #E50914;
+            border-color: #E50914;
+            color: white;
+        }
+
+        .search-resenas-count {
+            color: #888;
+            font-size: 12.5px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .reviews-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        
+        .review-card-full {
+            background-color: #151515;
+            border-radius: 14px;
+            border: 1px solid #222;
+            display: flex;
+            align-items: stretch;
+            overflow: visible;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .review-card-poster {
+            width: 180px;
+            min-width: 180px;
+            background-color: #0b0b0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #222;
+            overflow: hidden;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .review-card-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .review-card-body {
+            padding: 25px;
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card-title {
+            margin: 0 0 6px 0;
+            font-size: 24px;
+            color: white;
+            overflow-wrap: anywhere;
+        }
+
+        .review-card-footer {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .rank-tooltip-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: help;
+            outline: none;
+        }
+
+        .sv-tooltip {
+            position: absolute;
+            bottom: calc(100% + 9px);
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background-color: #141414;
+            color: #ffffff;
+            border: 1px solid #303030;
+            border-bottom: 3px solid #E50914;
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: 0.2px;
+            line-height: 1.3;
+            white-space: nowrap;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.9);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        .sv-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            width: 8px;
+            height: 8px;
+            background-color: #141414;
+            border-right: 1px solid #303030;
+            border-bottom: 1px solid #303030;
+            transform: rotate(45deg) translateY(-2px);
+        }
+
+        .rank-tooltip-wrap:hover .sv-tooltip,
+        .rank-tooltip-wrap:focus-visible .sv-tooltip,
+        .rank-tooltip-wrap.tooltip-open .sv-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .btn-edit-review {
+            background-color: #222;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-edit-review:hover { background-color: #E50914; border-color: #E50914; box-shadow: 0 0 15px rgba(229, 9, 20, 0.4); }
+
+        .topbar-resenas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; max-width: 1050px; margin-left: auto; margin-right: auto; }
+        .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .topbar-header-row { display: flex; align-items: center; gap: 14px; }
+        .topbar-title { color: white; margin: 0; font-size: 32px; text-transform: uppercase; letter-spacing: 2px; }
+        .topbar-subtitle { color: #888; margin: 5px 0 0 0; font-size: 14px; }
+        .topbar-logo { height: 50px; display: block; }
+        .drawer-top-bar { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+        @media (max-width: 768px) {
+            .resenas-main {
+                padding: 16px 14px 32px 14px;
+            }
+            .topbar-resenas {
+                margin-bottom: 16px;
+                gap: 10px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .topbar-left {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .topbar-header-row {
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .topbar-logo {
+                height: 32px;
+            }
+            .topbar-title {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+            .topbar-subtitle {
+                font-size: 13px;
+                line-height: 1.4;
+            }
+            .search-resenas-bar {
+                margin-bottom: 16px;
+                gap: 8px;
+            }
+            .search-resenas-box {
+                flex: 1 1 100%;
+            }
+            .search-resenas-count {
+                font-size: 12px;
+            }
+            .reviews-container {
+                gap: 16px;
+            }
+            .review-card-full {
+                flex-direction: column;
+                border-radius: 12px;
+            }
+            .review-card-full:hover {
+                transform: none;
+            }
+            .review-card-poster {
+                width: 100%;
+                min-width: 0;
+                height: 210px;
+                padding: 10px;
+                border-right: none;
+                border-bottom: 1px solid #222;
+                border-radius: 12px 12px 0 0;
+            }
+            .review-card-body {
+                padding: 16px;
+            }
+            .review-card-title {
+                font-size: 19px;
+            }
+            .review-card-footer {
+                margin-top: 14px;
+                text-align: left;
+            }
+            .btn-edit-review {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; display: block; background-color: #0D0D0D; font-family: Arial, sans-serif;">
+    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
+    
+    <div style="display: flex; width: 100%; min-height: 100vh; align-items: stretch;">
+
+        <aside id="sv-drawer" class="sv-drawer" aria-label="Menú de reseñas" style="width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 30px; box-sizing: border-box; z-index: 10;">
+            
+            <div class="drawer-top-bar">
+                <a href="./miperfil.html" class="user-card-menu" style="padding: 6px 8px;">
+                    <div class="user-avatar-menu">
+                        <span id="sidebar-avatar-emoji" style="color: white; font-size: 18px; font-weight: bold;">SV</span>
+                        <img id="sidebar-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <div>
+                        <span style="margin: 0; font-size: 12px; color: #888; text-decoration: underline; display: block; padding-bottom: 2px;">Perfil</span>
+                        <p id="sidebar-name" style="margin: 0; font-weight: bold; font-size: 16px; color: white;">Cargando...</p>
+                    </div>
+                </a>
+                <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+                <a href="./catalogo.html" class="btn-menu">Catálogo</a>
+                <a href="./guardados.html" class="btn-menu">Mi Lista</a>
+                <a href="./comunidad.html" class="btn-menu">Comunidad</a>
+                <a href="./admin.html" id="link-admin-menu" class="btn-menu" style="display: none; border: 1px solid #ff4d56;">Panel Admin</a>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #333; width: 100%; margin: 10px 0;">
+            
+            <div class="circle-btn" style="background-color: #E50914; box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); transform: scale(1.05); cursor: default;">
+                <span style="font-weight: bold; font-size: 18px; line-height: 1.3; text-align: center;">Mis<br>Reseñas</span>
+            </div>
+
+            <button id="btn-logout-action" class="btn-logout" style="margin-top: auto;">Cerrar Sesión</button>
+        </aside>
+
+        <main class="resenas-main">
+            
+            <div class="topbar-resenas">
+                <div class="topbar-left">
+                    <div class="topbar-header-row">
+                        <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
+                            <span aria-hidden="true">☰</span>
+                            <span>Menú</span>
+                        </button>
+                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo">
+                    </div>
+                    <div>
+                        <h1 class="topbar-title">Mis Reseñas</h1>
+                        <p class="topbar-subtitle">El historial detallado de tus calificaciones y opiniones desde la Base de Datos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-resenas-bar" aria-label="Buscador de reseñas">
+                <div class="search-resenas-box">
+                    <span class="search-resenas-icon" aria-hidden="true">🔍</span>
+                    <input
+                        type="search"
+                        id="buscador-mis-resenas"
+                        class="search-resenas-input"
+                        placeholder="Buscar por juego, año, rango (S+, A, B...) u opinión..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="btn-limpiar-busqueda" class="search-resenas-clear" aria-label="Limpiar búsqueda">Limpiar</button>
+                </div>
+                <span id="contador-resenas" class="search-resenas-count"></span>
+            </div>
+
+            <div class="reviews-container" id="grid-mis-resenas">
+                <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+                <div class="sv-skeleton-row" aria-hidden="true"><div class="sv-skeleton sv-skeleton-thumb"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="sv-skeleton sv-skeleton-line"></div><div class="sv-skeleton sv-skeleton-line short"></div></div></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="./datos.js"></script>
+    <script>
+        function configurarOffcanvas() {
+            const drawer = document.getElementById('sv-drawer');
+            const backdrop = document.getElementById('sv-offcanvas-backdrop');
+            const btnToggle = document.getElementById('sv-offcanvas-toggle');
+            const btnClose = document.getElementById('sv-offcanvas-close');
+            if (!drawer || !backdrop || !btnToggle) return;
+
+            function abrir() {
+                drawer.classList.add('sv-open');
+                backdrop.classList.add('show');
+                document.body.classList.add('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'true');
+            }
+
+            function cerrar() {
+                drawer.classList.remove('sv-open');
+                backdrop.classList.remove('show');
+                document.body.classList.remove('sv-offcanvas-lock');
+                btnToggle.setAttribute('aria-expanded', 'false');
+            }
+
+            btnToggle.addEventListener('click', () => {
+                if (drawer.classList.contains('sv-open')) cerrar();
+                else abrir();
+            });
+
+            if (btnClose) btnClose.addEventListener('click', cerrar);
+            backdrop.addEventListener('click', cerrar);
+            drawer.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', cerrar));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) cerrar();
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) cerrar();
+            });
+        }
+
+        function configurarTooltipsMovil() {
+            const grid = document.getElementById('grid-mis-resenas');
+            if (!grid) return;
+
+            grid.addEventListener('click', (e) => {
+                const wrap = e.target.closest('.rank-tooltip-wrap');
+                if (!wrap) {
+                    grid.querySelectorAll('.rank-tooltip-wrap.tooltip-open').forEach(w => w.classList.remove('tooltip-open'));
+                    return;
+                }
+                const yaAbierto = wrap.classList.contains('tooltip-open');
+                grid.querySelectorAll('.rank-tooltip-wrap.tooltip-open').forEach(w => w.classList.remove('tooltip-open'));
+                if (!yaAbierto) wrap.classList.add('tooltip-open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.rank-tooltip-wrap')) {
+                    document.querySelectorAll('.rank-tooltip-wrap.tooltip-open').forEach(w => w.classList.remove('tooltip-open'));
+                }
+            });
+        }
+
+        function mostrarToast(mensaje, { duracion = 3000, redirigirA = null } = {}) {
+            let contenedor = document.getElementById('sv-toast-container');
+            if (!contenedor) {
+                contenedor = document.createElement('div');
+                contenedor.id = 'sv-toast-container';
+                contenedor.className = 'sv-toast-container';
+                contenedor.setAttribute('aria-live', 'polite');
+                contenedor.setAttribute('aria-atomic', 'true');
+                document.body.appendChild(contenedor);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'sv-toast';
+            toast.setAttribute('role', 'status');
+
+            const dot = document.createElement('span');
+            dot.className = 'sv-toast-dot';
+
+            const texto = document.createElement('span');
+            texto.textContent = mensaje;
+
+            toast.appendChild(dot);
+            toast.appendChild(texto);
+            contenedor.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.add('show'));
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.remove();
+                    if (redirigirA) window.location.href = redirigirA;
+                }, 250);
+            }, duracion);
+        }
+
+        async function cargarCatalogoCombinado() {
+            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
+                ? [...catalogoJuegos]
+                : [];
+            try {
+                const res = await fetch('./api.php?accion=obtener_catalogo');
+                const data = await res.json();
+                if (data.status === 'success' && Array.isArray(data.juegos)) {
+                    const idsExistentes = new Set(base.map(j => String(j.id).toUpperCase()));
+                    data.juegos.forEach(juegoBD => {
+                        const clave = String(juegoBD.id || '').toUpperCase();
+                        if (clave && !idsExistentes.has(clave)) {
+                            base.push(juegoBD);
+                            idsExistentes.add(clave);
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error('Error cargando catálogo de BD:', e);
+            }
+            return base;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            configurarOffcanvas();
+            configurarTooltipsMovil();
+
+            const usuarioActual = localStorage.getItem('scorevault_usuario') || localStorage.getItem('scorevault_username');
+            if (!usuarioActual) {
+                mostrarToast("Debes iniciar sesión para acceder al sistema.", {
+                    duracion: 2000,
+                    redirigirA: "login.html"
+                });
+                return;
+            }
+
+            const sidebarName = document.getElementById('sidebar-name');
+            sidebarName.innerText = usuarioActual;
+
+            if (localStorage.getItem('scorevault_rol') === 'admin') {
+                const linkAdmin = document.getElementById('link-admin-menu');
+                if (linkAdmin) linkAdmin.style.display = 'block';
+            }
+
+            const fotoGuardada = localStorage.getItem('scorevault_avatar');
+            if (fotoGuardada) {
+                document.getElementById('sidebar-avatar-emoji').style.display = "none";
+                const sidebarImg = document.getElementById('sidebar-avatar-img');
+                sidebarImg.style.display = "block";
+                sidebarImg.src = fotoGuardada;
+            }
+
+            const btnLogout = document.getElementById('btn-logout-action');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+            }
+
+            const catalogoCompleto = await cargarCatalogoCombinado();
+            const gridResenas = document.getElementById('grid-mis-resenas');
+            const inputBuscador = document.getElementById('buscador-mis-resenas');
+            const btnLimpiar = document.getElementById('btn-limpiar-busqueda');
+            const contadorResenas = document.getElementById('contador-resenas');
+
+            let resenasPreparadas = [];
+
+            function obtenerEstiloNeon(rango) {
+                let color = "#E50914";
+                if (rango === "S+") color = "#ffd700";
+                else if (rango === "S") color = "#a855f7";
+                else if (rango.startsWith("A")) color = "#3b82f6";
+                else if (rango.startsWith("B")) color = "#22c55e";
+                else if (rango.startsWith("C")) color = "#eab308";
+                else if (rango === "D") color = "#f97316";
+                else if (rango === "F") color = "#ef4444";
+
+                return `color: white !important; font-weight: 900; font-style: italic; text-shadow: 0 0 10px ${color}, 0 0 20px ${color}, 0 0 40px ${color} !important;`;
+            }
+
+            function formatearTituloSinDuplicarAnio(titulo, anio) {
+                const limpio = String(titulo || 'Sin Título').trim();
+                const anioStr = anio ? String(anio).trim() : '';
+                if (!anioStr || anioStr === 'N/A') return limpio;
+                if (limpio.endsWith(`(${anioStr})`)) return limpio;
+                return `${limpio} <span style="font-size: 15px; color: #777; font-weight: normal;">(${anioStr})</span>`;
+            }
+
+            function normalizarTexto(texto) {
+                return String(texto || '')
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .trim();
+            }
+
+            function renderizarResenas(terminoBusqueda = '') {
+                const consulta = normalizarTexto(terminoBusqueda);
+                btnLimpiar.classList.toggle('visible', consulta.length > 0);
+
+                if (resenasPreparadas.length === 0) {
+                    contadorResenas.textContent = '';
+                    gridResenas.innerHTML = `
+                        <div style="text-align: center; padding: 50px; background-color: #111; border-radius: 12px; border: 1px dashed #333;">
+                            <p style="color: #888; font-size: 18px; margin-bottom: 20px;">Aún no tienes reseñas guardadas en tu cuenta.</p>
+                            <a href="./catalogo.html" style="background-color: #E50914; color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: bold; display: inline-block; transition: all 0.3s;">Ir al Catálogo a calificar</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const filtradas = consulta
+                    ? resenasPreparadas.filter(item => item.textoBusqueda.includes(consulta))
+                    : resenasPreparadas;
+
+                contadorResenas.textContent = consulta
+                    ? `${filtradas.length} de ${resenasPreparadas.length} ${resenasPreparadas.length === 1 ? 'reseña' : 'reseñas'}`
+                    : `${resenasPreparadas.length} ${resenasPreparadas.length === 1 ? 'reseña' : 'reseñas'}`;
+
+                if (filtradas.length === 0) {
+                    gridResenas.innerHTML = `
+                        <div style="text-align: center; padding: 42px 24px; background-color: #111; border-radius: 12px; border: 1px dashed #333;">
+                            <p style="color: #aaa; font-size: 16px; margin: 0 0 14px 0;">No encontramos reseñas que coincidan con "<strong style="color: white;">${inputBuscador.value.trim()}</strong>".</p>
+                            <button type="button" id="btn-reset-empty" style="background-color: #222; color: white; border: 1px solid #444; padding: 9px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer;">Mostrar todas mis reseñas</button>
+                        </div>
+                    `;
+                    const btnResetEmpty = document.getElementById('btn-reset-empty');
+                    if (btnResetEmpty) {
+                        btnResetEmpty.addEventListener('click', () => {
+                            inputBuscador.value = '';
+                            renderizarResenas('');
+                            inputBuscador.focus();
+                        });
+                    }
+                    return;
+                }
+
+                gridResenas.innerHTML = filtradas.map(item => `
+                    <div class="review-card-full">
+                        <div class="review-card-poster">
+                            <img src="${item.portada}" alt="${item.tituloAlt}" onerror="this.src='./LogoSV.png';">
+                        </div>
+                        <div class="review-card-body">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                                    <div>
+                                        <h3 class="review-card-title">${item.tituloHTML}</h3>
+                                        <div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #aaa; font-weight: bold; margin-top: 5px;">
+                                            <span>Score / Rango:</span>
+                                            <span class="rank-tooltip-wrap" tabindex="0" aria-label="${item.textoTooltip}">
+                                                <span style="${item.estiloNeonRango} font-size: 20px; padding: 2px 10px; letter-spacing: 1px;">${item.rangoFinalStr}</span>
+                                                <span class="sv-tooltip" role="tooltip">${item.textoTooltip}</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                ${item.sinOpinion ? '' : `
+                                <div style="background-color: #0c0c0c; padding: 15px; border-radius: 8px; border: 1px solid #252525; margin-top: 10px;">
+                                    <p style="margin: 0; color: #bbb; font-size: 14px; font-style: italic; line-height: 1.5; overflow-wrap: anywhere;">"${item.textoOpinion}"</p>
+                                </div>
+                                `}
+                            </div>
+                            <div class="review-card-footer">
+                                <a href="./detalle.html?id=${item.juegoId}" class="btn-edit-review">Ver / Editar Calificación ➔</a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            inputBuscador.addEventListener('input', () => {
+                renderizarResenas(inputBuscador.value);
+            });
+
+            btnLimpiar.addEventListener('click', () => {
+                inputBuscador.value = '';
+                renderizarResenas('');
+                inputBuscador.focus();
+            });
+
+            fetch(`./api.php?accion=resenas&usuario=${encodeURIComponent(usuarioActual)}`)
+                .then(res => res.json())
+                .then(resenas => {
+                    const misResenas = Array.isArray(resenas) ? resenas.filter(r => r.usuario === usuarioActual) : [];
+
+                    resenasPreparadas = misResenas.map(datosResena => {
+                        const datosJuego = catalogoCompleto.find(
+                            j => String(j.id).toUpperCase() === String(datosResena.juego_id).toUpperCase()
+                        ) || {
+                            titulo: "Juego ID: " + datosResena.juego_id,
+                            anio: "N/A",
+                            portada: "./LogoSV.png"
+                        };
+
+                        let textoOpinion = "";
+                        let rangoFinalStr = "N/A";
+                        let promedioCalif = parseFloat(datosResena.calificacion);
+
+                        try {
+                            let raw = datosResena.comentario;
+                            if (typeof raw === 'string') {
+                                raw = raw.trim();
+                                if (raw.startsWith('"') && raw.endsWith('"')) {
+                                    raw = JSON.parse(raw);
+                                }
+                                if (typeof raw === 'string' && raw.trim().startsWith('{')) {
+                                    raw = JSON.parse(raw);
+                                }
+                                if (raw && typeof raw === 'object') {
+                                    if (raw.opinion) textoOpinion = raw.opinion;
+                                    if (raw.rangoFinal) rangoFinalStr = raw.rangoFinal;
+                                    if (isNaN(promedioCalif) && raw.calificaciones) {
+                                        const c = raw.calificaciones;
+                                        promedioCalif = (c.graficos + c.jugabilidad + c.historia + c.audio) / 4;
+                                    }
+                                } else {
+                                    textoOpinion = raw;
+                                }
+                            }
+                        } catch(e) {
+                            textoOpinion = datosResena.comentario;
+                        }
+
+                        const sinOpinion = !textoOpinion || textoOpinion === "Sin comentarios adicionales." || textoOpinion.trim() === "";
+                        const estiloNeonRango = obtenerEstiloNeon(rangoFinalStr);
+                        const textoTooltip = !isNaN(promedioCalif) && promedioCalif > 0
+                            ? `Rango ${rangoFinalStr} • ${promedioCalif.toFixed(1)} / 5`
+                            : `Rango ${rangoFinalStr}`;
+
+                        return {
+                            juegoId: datosResena.juego_id,
+                            portada: datosJuego.portada || datosJuego.banner || './LogoSV.png',
+                            tituloAlt: datosJuego.titulo || 'Juego',
+                            tituloHTML: formatearTituloSinDuplicarAnio(datosJuego.titulo, datosJuego.anio),
+                            rangoFinalStr,
+                            estiloNeonRango,
+                            textoTooltip,
+                            textoOpinion,
+                            sinOpinion,
+                            textoBusqueda: normalizarTexto([
+                                datosJuego.titulo,
+                                datosJuego.anio,
+                                datosResena.juego_id,
+                                rangoFinalStr,
+                                sinOpinion ? '' : textoOpinion
+                            ].join(' '))
+                        };
+                    });
+
+                    renderizarResenas(inputBuscador.value);
+                })
+                .catch(err => {
+                    console.error("Error al cargar las reseñas de la base de datos:", err);
+                    contadorResenas.textContent = '';
+                    gridResenas.innerHTML = '<p style="color: #E50914; text-align: center;">Error al conectar con el servidor para cargar tus reseñas.</p>';
+                });
+        });
+    </script>
+</body>
+</html>

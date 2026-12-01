@@ -1,0 +1,4 @@
+.git
+.vscode
+*.sql
+docker-compose.yml

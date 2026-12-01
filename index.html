@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScoreVault - Tu Opinión en un Solo Lugar</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        :root {
+            --bg-main: #0D0D0D;
+            --bg-card: #141414;
+            --bg-card-elevated: #191919;
+            --border-subtle: #252525;
+            --accent: #E50914;
+            --accent-hover: #ff1a26;
+            --text-main: #FFFFFF;
+            --text-muted: #9a9a9a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Navbar superior negra */
+        .sv-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #202020;
+        }
+
+        .sv-nav {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .sv-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .sv-brand img {
+            height: 36px;
+            display: block;
+        }
+
+        .sv-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-mobile-toggle {
+            display: none;
+            background: #161616;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .btn-ghost {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            background: transparent;
+            transition: all 0.25s ease;
+            display: inline-block;
+        }
+
+        .btn-ghost:hover {
+            border-color: #666;
+            background: #181818;
+            color: #fff;
+        }
+
+        .btn-primary-pill {
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 22px;
+            border-radius: 20px;
+            border: 1px solid var(--accent);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(229, 9, 20, 0.28);
+            display: inline-block;
+        }
+
+        .btn-primary-pill:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 9, 20, 0.45);
+        }
+
+        /* Hero */
+        .sv-hero {
+            position: relative;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 28px 48px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-copy, .hero-showcase {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            margin: 0 0 18px;
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.08;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            margin: 0 0 28px;
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 560px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .saludo-dinamico {
+            margin-top: 18px;
+            min-height: 24px;
+        }
+
+        .saludo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(229, 9, 20, 0.12);
+            border: 1px solid rgba(229, 9, 20, 0.4);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Tarjeta visual derecha en Hero */
+        .showcase-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+        }
+
+        .showcase-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #222;
+        }
+
+        .showcase-header span {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .rank-demo {
+            font-size: 18px;
+            font-weight: 900;
+            font-style: italic;
+            color: #a855f7;
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 2px 10px;
+            border-radius: 8px;
+        }
+
+        .criterios-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .criterio-item {
+            background: #0f0f0f;
+            border: 1px solid #202020;
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .criterio-item strong {
+            color: #f0f0f0;
+        }
+
+        .criterio-stars {
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Secciones generales */
+        .sv-section {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 44px 28px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-head p {
+            margin: 4px 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #3d3d3d;
+            background: var(--bg-card-elevated);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(229, 9, 20, 0.14);
+            border: 1px solid rgba(229, 9, 20, 0.35);
+            color: #ff4d56;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Grid de muestra de juegos */
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 18px;
+        }
+
+        .preview-card {
+            background: var(--bg-card);
+            border: 1px solid #222;
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-card:hover {
+            transform: translateY(-6px);
+            border-color: #555;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .preview-cover-wrap {
+            aspect-ratio: 3 / 4;
+            width: 100%;
+            background: #090909;
+            overflow: hidden;
+        }
+
+        .preview-cover-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-meta {
+            padding: 12px;
+            background: #111;
+        }
+
+        .preview-meta h4 {
+            margin: 0;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-meta span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* CTA final */
+        .sv-cta-box {
+            max-width: 1240px;
+            margin: 16px auto 56px;
+            padding: 36px 32px;
+            background: linear-gradient(135deg, #171717 0%, #111111 100%);
+            border: 1px solid #282828;
+            border-left: 4px solid var(--accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .sv-cta-box h2 {
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+
+        .sv-cta-box p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .sv-footer {
+            border-top: 1px solid #1e1e1e;
+            padding: 24px 28px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 920px) {
+            .sv-hero {
+                grid-template-columns: 1fr;
+                padding-top: 36px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .btn-mobile-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sv-nav-actions {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #111;
+                border-bottom: 1px solid #252525;
+                padding: 16px 28px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .sv-nav-actions.activo {
+                display: flex;
+            }
+            .sv-nav-actions a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="sv-header">
+        <nav class="sv-nav" role="navigation" aria-label="Menú Principal">
+            <a href="./index.html" class="sv-brand" aria-label="Inicio de ScoreVault">
+                <img src="./LogoSV.png" alt="Logotipo oficial de ScoreVault">
+            </a>
+
+            <button id="btn-menu-toggle" class="btn-mobile-toggle" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menú de navegación">
+                ☰
+            </button>
+
+            <div id="menu-links" class="sv-nav-actions">
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido-principal">
+        <section class="sv-hero">
+            <div class="hero-copy">
+                <h1 class="hero-title">Tu Opinión Gamer en un <span>Solo Lugar</span></h1>
+                <p class="hero-desc">
+                    Califica, reseña y lleva el registro detallado de los videojuegos que has jugado o completado. Explora el catálogo, filtra por plataforma o género y comparte con la comunidad.
+                </p>
+
+                <div class="hero-cta-row" id="hero-cta-acciones">
+                    <a href="./registro.html" class="btn-primary-pill">Crear Cuenta Gratis</a>
+                    <a href="./login.html" class="btn-ghost">Ya Tengo Cuenta</a>
+                </div>
+
+                <div id="saludo-dinamico" class="saludo-dinamico" aria-live="polite"></div>
+            </div>
+
+            <aside class="hero-showcase" aria-label="Ejemplo de evaluación en ScoreVault">
+                <div class="showcase-card">
+                    <div class="showcase-header">
+                        <span>Sistema de Evaluación</span>
+                        <span class="rank-demo">RANGO S</span>
+                    </div>
+                    <div class="criterios-list">
+                        <div class="criterio-item">
+                            <strong>Gráficos / Arte artístico</strong>
+                            <span class="criterio-stars">★★★★★</span>
+                        </div>
+                        <div class="criterio-item">
+                            <strong>Jugabilidad</strong>
+                            <span class="criterio-stars">★★★★★</span>
+                        </div>
+                        <div class="criterio-item">
+                            <strong>Historia</strong>
+                            <span class="criterio-stars">★★★★☆</span>
+                        </div>
+                        <div class="criterio-item">
+                            <strong>Audio y Accesibilidad</strong>
+                            <span class="criterio-stars">★★★★★</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="sv-section" aria-labelledby="titulo-caracteristicas">
+            <div class="section-head">
+                <div>
+                    <h2 id="titulo-caracteristicas">¿Por qué usar ScoreVault?</h2>
+                    <p>Diseñado para llevar orden y criterio en tu historial de juegos.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">★</div>
+                    <h3>Calificaciones Precisas</h3>
+                    <p>Evalúa gráficos, jugabilidad, historia y audio para calcular tu puntuación y obtener un rango final.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">▤</div>
+                    <h3>Historial y Lista Personal</h3>
+                    <p>Guarda los títulos que quieres jugar, revisa tus reseñas y mantén tu catálogo personal organizado.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Comunidad Activa</h3>
+                    <p>Descubre qué opinan otros jugadores, explora perfiles y filtra títulos por plataforma, año o género.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sv-section" aria-labelledby="titulo-muestra">
+            <div class="section-head">
+                <div>
+                    <h2 id="titulo-muestra">Explora el Catálogo</h2>
+                    <p>Algunos títulos disponibles en la base de datos de ScoreVault.</p>
+                </div>
+                <a href="./catalogo.html" class="btn-ghost">Ver Catálogo Completo →</a>
+            </div>
+
+            <div class="preview-grid" id="grid-muestra-juegos">
+                <p style="color: #888; grid-column: 1 / -1;">Cargando juegos destacados...</p>
+            </div>
+        </section>
+
+        <section class="sv-cta-box">
+            <div>
+                <h2>¿Listo para empezar tu colección?</h2>
+                <p>Únete a ScoreVault y registra tus partidas, calificaciones y reseñas en un mismo lugar.</p>
+            </div>
+            <a href="./registro.html" id="cta-final-btn" class="btn-primary-pill">Únete a ScoreVault ahora</a>
+        </section>
+    </main>
+
+    <footer class="sv-footer" role="contentinfo">
+        <p>&copy; 2026 ScoreVault. Proyecto Integrador ITQ. Desarrollado por Esteban Ramos Pichardo.</p>
+    </footer>
+
+    <script src="./datos.js"></script>
+    <script>
+        function mezclarArray(arr) {
+            const copia = [...arr];
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const usuarioNombre = localStorage.getItem("scorevault_usuario")
+                || localStorage.getItem("scorevault_username")
+                || localStorage.getItem("usuario_scorevault");
+            const usuarioId = localStorage.getItem("scorevault_id");
+
+            const saludoDiv = document.getElementById("saludo-dinamico");
+            const heroAcciones = document.getElementById("hero-cta-acciones");
+            const navLogin = document.getElementById("nav-login-btn");
+            const navRegister = document.getElementById("nav-register-btn");
+            const ctaFinal = document.getElementById("cta-final-btn");
+
+            if (usuarioNombre && usuarioId) {
+                if (saludoDiv) {
+                    saludoDiv.innerHTML = `
+                        <div class="saludo-badge">
+                            <span>¡Qué bueno verte de vuelta, ${usuarioNombre}!</span>
+                        </div>
+                    `;
+                }
+                if (heroAcciones) {
+                    heroAcciones.innerHTML = `
+                        <a href="./catalogo.html" class="btn-primary-pill">Ir al Catálogo</a>
+                        <a href="./dashboard.html" class="btn-ghost">Menú Principal</a>
+                    `;
+                }
+                if (navLogin) {
+                    navLogin.textContent = "Menú Principal";
+                    navLogin.href = "./dashboard.html";
+                }
+                if (navRegister) {
+                    navRegister.textContent = "Catálogo";
+                    navRegister.href = "./catalogo.html";
+                }
+                if (ctaFinal) {
+                    ctaFinal.textContent = "Ir a mi Catálogo";
+                    ctaFinal.href = "./catalogo.html";
+                }
+            }
+
+            const btnToggle = document.getElementById("btn-menu-toggle");
+            const menuLinks = document.getElementById("menu-links");
+            if (btnToggle && menuLinks) {
+                btnToggle.addEventListener("click", () => {
+                    const expanded = btnToggle.getAttribute("aria-expanded") === "true";
+                    btnToggle.setAttribute("aria-expanded", String(!expanded));
+                    menuLinks.classList.toggle("activo");
+                });
+            }
+
+            const gridMuestra = document.getElementById("grid-muestra-juegos");
+            if (gridMuestra) {
+                let juegos = (typeof catalogoJuegos !== "undefined" && Array.isArray(catalogoJuegos))
+                    ? [...catalogoJuegos]
+                    : [];
+
+                try {
+                    const res = await fetch("./api.php?accion=obtener_catalogo");
+                    const data = await res.json();
+                    const listaBD = Array.isArray(data.juegos) ? data.juegos : [];
+                    const idsExistentes = new Set(juegos.map(j => String(j.id || "").toUpperCase()));
+                    listaBD.forEach(j => {
+                        if (j.id && !idsExistentes.has(String(j.id).toUpperCase())) {
+                            juegos.push(j);
+                        }
+                    });
+                } catch (e) {}
+
+                const juegosValidos = juegos.filter(j => j && j.id);
+                const muestra = mezclarArray(juegosValidos).slice(0, 6);
+
+                if (muestra.length === 0) {
+                    gridMuestra.innerHTML = '<p style="color: #888; grid-column: 1 / -1;">Inicia sesión o revisa datos.js para ver juegos aquí.</p>';
+                } else {
+                    gridMuestra.innerHTML = muestra.map(j => `
+                        <a href="./detalle.html?id=${encodeURIComponent(j.id)}" class="preview-card">
+                            <div class="preview-cover-wrap">
+                                <img src="${j.portada || j.banner || './LogoSV.png'}" alt="${j.titulo || 'Juego'}" onerror="this.src='./LogoSV.png';">
+                            </div>
+                            <div class="preview-meta">
+                                <h4>${j.titulo || 'Sin título'}</h4>
+                                <span>${j.anio || 'N/A'}</span>
+                            </div>
+                        </a>
+                    `).join("");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

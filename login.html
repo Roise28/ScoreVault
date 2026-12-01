@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0D0D0D;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        main {
+            background-color: #151515;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            color: #aaa;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #E50914;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.3);
+        }
+        button[type="submit"] {
+            width: 100%;
+            background-color: #E50914;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+        button[type="submit"]:hover {
+            background-color: #ff1e2a;
+            transform: translateY(-2px);
+        }
+        .btn-index {
+            display: block;
+            text-align: center;
+            background-color: #0a0a0a;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 11px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .btn-index:hover {
+            border-color: #E50914;
+            color: white;
+            background-color: #1a1a1a;
+        }
+        .error-msg {
+            color: #E50914;
+            background-color: rgba(229, 9, 20, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+            font-size: 14px;
+            border: 1px solid #E50914;
+        }
+    </style>
+</head>
+<body>
+
+    <main role="main">
+        <header>
+            <img src="./LogoSV.png" alt="Logotipo de ScoreVault" style="height: 40px; margin-bottom: 15px;" onerror="this.style.display='none';">
+            <h1 style="color: white; margin: 0; font-size: 24px;">Iniciar Sesión</h1>
+        </header>
+        
+        <!-- Región accesible para anuncios de error -->
+        <div id="error-msg" class="error-msg" role="alert" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+            <div class="form-group">
+                <label for="email">CORREO ELECTRÓNICO</label>
+                <input type="email" id="email" required autocomplete="email" placeholder="tuemail@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">CONTRASEÑA</label>
+                <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+            </div>
+
+            <button type="submit" id="btn-submit">Entrar</button>
+        </form>
+
+        <footer style="text-align: center; margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
+            <p style="color: #888; margin: 0; font-size: 14px;">
+                ¿No tienes cuenta? <a href="./registro.html" style="color: #E50914; text-decoration: none; font-weight: bold;">Regístrate aquí</a>
+            </p>
+            <a href="./index.html" class="btn-index">← Volver al inicio</a>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const errorDiv = document.getElementById('error-msg');
+            const submitBtn = document.getElementById('btn-submit');
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                errorDiv.style.display = 'none';
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+
+                if (!email || !password) {
+                    errorDiv.innerText = "Por favor, completa todos los campos obligatorios.";
+                    errorDiv.style.display = 'block';
+                    emailInput.focus();
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Iniciando sesión...";
+
+                try {
+                    const response = await fetch('api.php?accion=login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const textoRespuesta = await response.text();
+                    
+                    console.log("Respuesta cruda del servidor:", textoRespuesta);
+
+                    let data;
+                    try {
+                        data = JSON.parse(textoRespuesta);
+                    } catch (jsonErr) {
+                        throw new Error("El servidor no devolvió un JSON válido. Revisa la consola.");
+                    }
+
+                    if (data.status === 'success') {
+                        const rolUsuario = data.usuario.rol || 'usuario';
+                        localStorage.setItem('scorevault_id', data.usuario.id);
+                        localStorage.setItem('scorevault_usuario', data.usuario.nombre);
+                        localStorage.setItem('scorevault_username', data.usuario.nombre);
+                        localStorage.setItem('scorevault_rol', rolUsuario);
+
+                        if (rolUsuario === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'dashboard.html';
+                        }
+                    } else {
+                        errorDiv.innerText = data.message || "Credenciales incorrectas.";
+                        errorDiv.style.display = 'block';
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Entrar";
+                    }
+                } catch (error) {
+                    console.error("Error detallado:", error);
+                    errorDiv.innerText = error.message || "Error de conexión con el servidor.";
+                    errorDiv.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Entrar";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

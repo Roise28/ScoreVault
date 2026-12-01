@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario - ScoreVault</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #0D0D0D; color: white; font-family: Arial, sans-serif; overflow-x: hidden; }
+        .layout-container { display: flex; width: 100%; min-height: 100vh; align-items: stretch; }
+        aside { width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box; z-index: 10; }
+        .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 15px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
+        .btn-menu:hover { background-color: #E50914; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4); }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; transition: all 0.3s ease; display: block; cursor: pointer; }
+        .btn-logout:hover { background-color: #E50914; color: white; box-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+        .circle-btn { width: 140px; height: 140px; background-color: #990000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid #0D0D0D; transition: all 0.3s ease; text-decoration: none; color: white; margin: 0 auto; margin-top: 10px;}
+        .circle-btn:hover { background-color: #E50914; transform: scale(1.05); box-shadow: 0 0 20px rgba(229, 9, 20, 0.5); }
+        main { flex-grow: 1; padding: 40px 50px; box-sizing: border-box; overflow-y: auto; }
+
+        .profile-header-card {
+            background: linear-gradient(135deg, #161616 0%, #0f0f0f 100%);
+            border: 1px solid #262626;
+            border-radius: 24px;
+            padding: 45px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            position: relative;
+            gap: 30px;
+        }
+        .profile-left-group { display: flex; align-items: center; gap: 35px; }
+        .profile-avatar-box {
+            width: 145px; height: 145px; background-color: #000; border-radius: 50%;
+            border: 4px solid #E50914; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; box-shadow: 0 0 25px rgba(229, 9, 20, 0.35); flex-shrink: 0;
+        }
+        .profile-avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-details { display: flex; flex-direction: column; gap: 8px; }
+        .profile-username { margin: 0; font-size: 38px; font-weight: 900; color: white; letter-spacing: 0.5px; line-height: 1.1; }
+        .profile-id { margin: 0; font-size: 14px; color: #888; font-family: monospace; letter-spacing: 1.5px; }
+        .profile-genres-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .genres-label { font-size: 11px; color: #666; text-transform: uppercase; font-weight: bold; letter-spacing: 1px; margin-right: 4px; }
+        .genre-tag-pill { background-color: #990000; color: white; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: bold; box-shadow: 0 3px 8px rgba(0,0,0,0.4); }
+
+        .content-grid-duo { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; }
+        @media(max-width: 1200px) { .content-grid-duo { grid-template-columns: 1fr; } }
+
+        .panel-box {
+            background-color: #121212; border: 1px solid #222; border-radius: 20px;
+            padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); min-height: 400px;
+        }
+        .panel-title { font-size: 17px; font-weight: bold; color: white; text-align: left; margin: 0 0 22px 0; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #222; padding-bottom: 12px; }
+
+        .top4-grid-display { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        @media(max-width: 768px) { .top4-grid-display { grid-template-columns: repeat(2, 1fr); } }
+        
+        .game-fav-card { background-color: #171717; border-radius: 12px; overflow: hidden; border: 1px solid #252525; text-decoration: none; transition: 0.3s; display: flex; flex-direction: column; }
+        .game-fav-card:hover { transform: translateY(-4px); border-color: #E50914; box-shadow: 0 8px 20px rgba(229,9,20,0.3); }
+        .game-fav-poster { width: 100%; aspect-ratio: 3/4; background-color: #000; overflow: hidden; }
+        .game-fav-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .user-reviews-list { display: flex; flex-direction: column; gap: 12px; max-height: 450px; overflow-y: auto; padding-right: 5px; }
+        .review-mini-row { background-color: #171717; border: 1px solid #252525; border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: 0.2s; }
+        .review-mini-row:hover { border-color: #555; background-color: #1e1e1e; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+    <div class="layout-container">
+
+        <aside>
+            <div style="display: flex; align-items: center; gap: 15px; padding: 10px;">
+                <img src="./LogoSV.png" alt="ScoreVault" style="height: 35px;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                <a href="./dashboard.html" class="btn-menu">Menú Principal</a>
+                <a href="./catalogo.html" class="btn-menu">Catálogo</a>
+                <a href="./guardados.html" class="btn-menu">Mi Lista</a>
+                <a href="./comunidad.html" class="btn-menu">Comunidad</a>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid #333; width: 100%; margin: 10px 0;">
+            
+            <a href="./misresenas.html" class="circle-btn">
+                <span style="font-weight: bold; font-size: 18px; line-height: 1.3; text-align: center;">Mis<br>Reseñas</span>
+            </a>
+
+            <button id="btn-logout-action" class="btn-logout">Cerrar Sesión</button>
+        </aside>
+
+        <main>
+            <div class="profile-header-card">
+                <div class="profile-left-group">
+                    <div class="profile-avatar-box">
+                        <span id="profile-avatar-emoji" style="color: white; font-size: 46px; font-weight: bold;">U</span>
+                        <img id="profile-avatar-img" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <div class="profile-details">
+                        <h1 id="profile-name" class="profile-username">Cargando...</h1>
+                        <p id="profile-id-text" class="profile-id">ID: --------</p>
+                        
+                        <div class="profile-genres-inline">
+                            <span class="genres-label">Géneros:</span>
+                            <div id="display-generos" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid-duo">
+                <div class="panel-box">
+                    <h2 class="panel-title">Juegos Favoritos</h2>
+                    <div id="contenedor-juegos-favoritos" class="top4-grid-display">
+                        <p style="color: #666; font-size: 14px; text-align: center; grid-column: span 4; padding: 40px;">Cargando juegos favoritos...</p>
+                    </div>
+                </div>
+
+                <div class="panel-box">
+                    <h2 class="panel-title">Reseñas del Usuario</h2>
+                    <div id="contenedor-resenas-usuario" class="user-reviews-list">
+                        <p style="color: #666; font-size: 14px; text-align: center; padding: 40px;">Cargando reseñas...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./datos.js"></script>
+    <script>
+        function obtenerEstiloNeon(rango) {
+            let color = "#E50914";
+            if (rango === "S+") color = "#ffd700";
+            else if (rango === "S") color = "#a855f7";
+            else if (rango.startsWith("A")) color = "#3b82f6";
+            else if (rango.startsWith("B")) color = "#22c55e";
+            else if (rango.startsWith("C")) color = "#eab308";
+            else if (rango === "D") color = "#f97316";
+            else if (rango === "F") color = "#ef4444";
+            return `color: white !important; font-weight: 900; font-style: italic; text-shadow: 0 0 8px ${color}, 0 0 15px ${color};`;
+        }
+
+        const ejemplosFallback = {
+            "GamerPro99": { id: "8841029", generos: ["Shooter", "Battle Royale"], avatar: "", top4: [] },
+            "CazadorDeTrofeos": { id: "4490123", generos: ["Survival Horror", "Acción"], avatar: "", top4: [] },
+            "Valeria_Gamer": { id: "9931204", generos: ["Hero Shooter", "Estrategia"], avatar: "", top4: [] },
+            "NeoMatrix": { id: "7731289", generos: ["Aventura", "Indie"], avatar: "", top4: [] }
+        };
+
+        window.onload = async () => {
+            const btnLogout = document.getElementById('btn-logout-action');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "login.html";
+                });
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const usuarioVisita = params.get('user') || "GamerPro99";
+            const idParam = params.get('id') || "";
+
+            let datosPerfil = ejemplosFallback[usuarioVisita] || {
+                id: idParam || "--------",
+                generos: [],
+                avatar: "",
+                top4: []
+            };
+
+            try {
+                const resPerfil = await fetch(`./api.php?accion=obtener_perfil&usuario=${encodeURIComponent(usuarioVisita)}`);
+                const dataPerfil = await resPerfil.json();
+                if (dataPerfil.status === "success" && dataPerfil.perfil) {
+                    datosPerfil = {
+                        id: dataPerfil.perfil.id,
+                        generos: Array.isArray(dataPerfil.perfil.generos) ? dataPerfil.perfil.generos : [],
+                        avatar: dataPerfil.perfil.avatar || "",
+                        top4: Array.isArray(dataPerfil.perfil.top4) ? dataPerfil.perfil.top4 : []
+                    };
+                }
+            } catch (e) {
+                console.error("Error al obtener perfil:", e);
+            }
+
+            document.getElementById('profile-name').innerText = usuarioVisita;
+            document.getElementById('profile-id-text').innerText = `ID: ${datosPerfil.id}`;
+            document.getElementById('profile-avatar-emoji').innerText = usuarioVisita.substring(0, 2).toUpperCase();
+
+            if (datosPerfil.avatar) {
+                document.getElementById('profile-avatar-emoji').style.display = "none";
+                const img = document.getElementById('profile-avatar-img');
+                img.style.display = "block";
+                img.src = datosPerfil.avatar;
+            }
+
+            const displayGeneros = document.getElementById('display-generos');
+            displayGeneros.innerHTML = '';
+            if (datosPerfil.generos.length > 0) {
+                datosPerfil.generos.forEach(g => {
+                    displayGeneros.innerHTML += `<span class="genre-tag-pill">${g}</span>`;
+                });
+            } else {
+                displayGeneros.innerHTML = `<span style="color:#666; font-size:12px;">Sin géneros favoritos</span>`;
+            }
+
+            const contenedorFavs = document.getElementById('contenedor-juegos-favoritos');
+            contenedorFavs.innerHTML = '';
+            if (datosPerfil.top4.length > 0 && typeof catalogoJuegos !== 'undefined') {
+                datosPerfil.top4.forEach(idJuego => {
+                    const datosJuego = catalogoJuegos.find(j => String(j.id) === String(idJuego));
+                    if (datosJuego) {
+                        contenedorFavs.innerHTML += `
+                            <a href="./detalle.html?id=${idJuego}" class="game-fav-card">
+                                <div class="game-fav-poster">
+                                    <img src="${datosJuego.portada}" alt="${datosJuego.titulo}" onerror="this.src='./LogoSV.png';">
+                                </div>
+                                <div style="padding: 10px 8px; text-align: center;">
+                                    <p style="margin: 0; font-size: 12px; color: white; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${datosJuego.titulo}</p>
+                                    <p style="margin: 3px 0 0 0; font-size: 11px; color: #666;">(${datosJuego.anio || 'N/A'})</p>
+                                </div>
+                            </a>
+                        `;
+                    }
+                });
+            } else {
+                contenedorFavs.innerHTML = '<p style="color: #666; font-size: 13px; text-align: center; grid-column: span 4; padding: 40px;">No hay juegos favoritos registrados.</p>';
+            }
+
+            fetch(`./api.php?accion=resenas&usuario=${encodeURIComponent(usuarioVisita)}`)
+                .then(res => res.json())
+                .then(resenas => {
+                    const contenedorResenas = document.getElementById('contenedor-resenas-usuario');
+                    contenedorResenas.innerHTML = '';
+
+                    if (!Array.isArray(resenas) || resenas.length === 0) {
+                        contenedorResenas.innerHTML = '<p style="color: #666; font-size: 13px; text-align: center; padding: 40px;">Este usuario aún no tiene reseñas publicadas.</p>';
+                        return;
+                    }
+
+                    resenas.forEach(r => {
+                        const datosJuego = catalogoJuegos.find(j => String(j.id) === String(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
+                        let rangoFinalStr = "N/A";
+                        try {
+                            let raw = r.comentario;
+                            if (typeof raw === 'string') {
+                                raw = raw.trim();
+                                if (raw.startsWith('"') && raw.endsWith('"')) raw = JSON.parse(raw);
+                                if (typeof raw === 'string' && raw.trim().startsWith('{')) raw = JSON.parse(raw);
+                                if (raw && typeof raw === 'object' && raw.rangoFinal) rangoFinalStr = raw.rangoFinal;
+                            }
+                        } catch(e){}
+
+                        const estiloNeon = obtenerEstiloNeon(rangoFinalStr);
+
+                        contenedorResenas.innerHTML += `
+                            <a href="./detalle.html?id=${r.juego_id}" class="review-mini-row">
+                                <span style="font-size: 14px; font-weight: bold; color: white;">${datosJuego.titulo}</span>
+                                <div style="display: flex; align-items: center; gap: 6px; background: #111; padding: 5px 12px; border-radius: 8px; border: 1px solid #282828;">
+                                    <span style="font-size: 11px; color: #777; font-weight: bold;">RANGO:</span>
+                                    <span style="${estiloNeon} font-size: 15px;">${rangoFinalStr}</span>
+                                </div>
+                            </a>
+                        `;
+                    });
+                })
+                .catch(err => {
+                    console.error("Error al cargar reseñas de usuario", err);
+                    document.getElementById('contenedor-resenas-usuario').innerHTML = '<p style="color: #E50914; font-size: 13px; text-align: center;">Error al conectar con la base de datos.</p>';
+                });
+        };
+    </script>
+</body>
+</html>
