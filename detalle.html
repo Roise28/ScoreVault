@@ -1007,26 +1007,29 @@
         }
 
         async function cargarCatalogoCombinado() {
-            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            const mapaJuegos = new Map();
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                catalogoJuegos.forEach(juego => {
+                    const clave = String(juego.id || '').toUpperCase();
+                    if (clave) mapaJuegos.set(clave, { ...juego });
+                });
+            }
             try {
                 const res = await fetch('./api.php?accion=obtener_catalogo');
                 const data = await res.json();
                 if (data.status === 'success' && Array.isArray(data.juegos)) {
-                    const idsExistentes = new Set(base.map(j => String(j.id).toUpperCase()));
                     data.juegos.forEach(juegoBD => {
                         const clave = String(juegoBD.id || '').toUpperCase();
-                        if (clave && !idsExistentes.has(clave)) {
-                            base.unshift(juegoBD);
-                            idsExistentes.add(clave);
+                        if (clave) {
+                            const previo = mapaJuegos.get(clave) || {};
+                            mapaJuegos.set(clave, { ...previo, ...juegoBD });
                         }
                     });
                 }
             } catch (e) {
                 console.error('Error cargando juegos de BD:', e);
             }
-            return base;
+            return Array.from(mapaJuegos.values());
         }
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -1096,7 +1099,9 @@
                 return;
             }
             document.title = `${juego.titulo || 'Juego'} - ScoreVault`;
-            document.getElementById('game-banner').style.backgroundImage = `url('${juego.banner || juego.portada || ''}')`;
+            const rutaBanner = juego.banner || juego.portada || '';
+            const bannerEl = document.getElementById('game-banner');
+            bannerEl.style.backgroundImage = rutaBanner ? `url('${rutaBanner}')` : 'none';
             document.getElementById('game-cover').src = juego.portada || juego.banner || './LogoSV.png';
             document.getElementById('game-cover').alt = juego.titulo || 'Portada del juego';
             document.getElementById('game-title').innerText = juego.titulo || 'Sin Título';
