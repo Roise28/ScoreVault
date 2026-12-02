@@ -103,7 +103,7 @@ $port = getenv("DB_PORT") ?: "4000";
 $dbname = getenv("DB_NAME") ?: "if0_43578141_scorevault";
 $user = getenv("DB_USER") ?: "if0_43578141";
 $pass = getenv("DB_PASS") ?: "esteban028RERP";
-$sslCa = getenv("DB_SSL_CA") ?: "";
+$sslCa = getenv("DB_SSL_CA") ?: "/etc/ssl/certs/ca-certificates.crt";
 
 $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
 $opciones = [
@@ -114,7 +114,9 @@ $opciones = [
 
 if (!empty($sslCa) && file_exists($sslCa)) {
     $opciones[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
-    $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+        $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
 } elseif (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
     $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
 }
@@ -802,6 +804,21 @@ switch ($accion) {
         break;
 }
 ?>
-```[cite: 7]
+```[cite: 7, 9]
 
-Guárdalo en `C:\ScoreVault\api.php` y ya solo queda configurar `DB_HOST`, `DB_PORT=4000`, `DB_NAME=scorevault`, `DB_USER` y `DB_PASS` en tu entorno (Docker o Render) para probarlo[cite: 5, 6, 7]. ¿Cómo vas a levantar el servidor para probarlo?
+<Steps>
+  <Step title="Sube este api.php a GitHub">
+    Guarda el archivo en tu repositorio y haz commit/push del cambio[cite: 9].
+    *Verification:* En GitHub ves que el archivo `api.php` contiene `$sslCa = getenv("DB_SSL_CA") ?: "/etc/ssl/certs/ca-certificates.crt";`.
+  </Step>
+  <Step title="Despliega el último commit en Render">
+    En Render, ve a **Manual Deploy -> Deploy latest commit** para que recompila la imagen con el nuevo `api.php`[cite: 7].
+    *Verification:* El despliegue finaliza en **Live** y el error `1105` deja de aparecer al iniciar sesión[cite: 7, 8].
+  </Step>
+  <Step title="Revisa index y la consola si las imágenes no cargan">
+    Abre `index` y revisa qué rutas devuelven `portada` y `banner` en `api.php?accion=obtener_catalogo` o qué errores 404 aparecen en la consola del navegador[cite: 7, 8].
+    *Verification:* Identificas si la ruta apunta a un archivo inexistente en el contenedor o a una URL externa.
+  </Step>
+</Steps>
+
+<FollowUp label="Want me to help diagnose why the game images still do not load in index?" query="The database connection works now, help me check why the game images do not load in index."/>
