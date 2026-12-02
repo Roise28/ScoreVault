@@ -97,17 +97,30 @@ function extraerTextoOpinion($comentarioRaw): string {
     return $raw;
 }
 
-// Configuración de conexión a MySQL desde variables de entorno (compatible con Render)
+// Configuración de conexión desde variables de entorno (compatible con TiDB Cloud, Docker y Render)
 $host = getenv("DB_HOST") ?: "sql303.infinityfree.com";
-$port = getenv("DB_PORT") ?: "3306";
+$port = getenv("DB_PORT") ?: "4000";
 $dbname = getenv("DB_NAME") ?: "if0_43578141_scorevault";
 $user = getenv("DB_USER") ?: "if0_43578141";
 $pass = getenv("DB_PASS") ?: "esteban028RERP";
+$sslCa = getenv("DB_SSL_CA") ?: "";
+
+$dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
+$opciones = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES => false,
+];
+
+if (!empty($sslCa) && file_exists($sslCa)) {
+    $opciones[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+    $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+} elseif (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+    $opciones[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+}
 
 try {
-    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4", $user, $pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo = new PDO($dsn, $user, $pass, $opciones);
 } catch (PDOException $e) {
     ob_clean();
     echo json_encode([
@@ -789,3 +802,6 @@ switch ($accion) {
         break;
 }
 ?>
+```[cite: 7]
+
+Guárdalo en `C:\ScoreVault\api.php` y ya solo queda configurar `DB_HOST`, `DB_PORT=4000`, `DB_NAME=scorevault`, `DB_USER` y `DB_PASS` en tu entorno (Docker o Render) para probarlo[cite: 5, 6, 7]. ¿Cómo vas a levantar el servidor para probarlo?
