@@ -386,6 +386,14 @@
             }, duracion);
         }
 
+        function claveJuego(j) {
+            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
         window.onload = async () => {
             configurarOffcanvas();
 
@@ -434,32 +442,34 @@
                 window.location.href = "login.html";
             });
 
-            const listaBase = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            let listaBase = [];
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                listaBase = [...catalogoJuegos];
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                listaBase = Object.values(baseDatosJuegos);
+            }
             let listaJuegosCombinada = [...listaBase];
 
             try {
                 const resCat = await fetch('./api.php?accion=obtener_catalogo');
                 const dataCat = await resCat.json();
-                if (dataCat.status === 'success' && Array.isArray(dataCat.juegos)) {
-                    const idsVistos = new Set(listaBase.map(j => String(j.id).toUpperCase()));
-                    const nuevosBD = [];
-                    dataCat.juegos.forEach(jBD => {
-                        const clave = String(jBD.id || '').toUpperCase();
-                        if (clave && !idsVistos.has(clave)) {
-                            nuevosBD.push(jBD);
-                            idsVistos.add(clave);
-                        }
-                    });
-                    listaJuegosCombinada = [...listaBase, ...nuevosBD];
-                }
+                const listaBD = Array.isArray(dataCat.juegos) ? dataCat.juegos : (Array.isArray(dataCat) ? dataCat : []);
+                const idsVistos = new Set(listaBase.map(j => claveJuego(j)).filter(Boolean));
+                const nuevosBD = [];
+                listaBD.forEach(jBD => {
+                    const clave = claveJuego(jBD);
+                    if (clave && !idsVistos.has(clave)) {
+                        nuevosBD.push(jBD);
+                        idsVistos.add(clave);
+                    }
+                });
+                listaJuegosCombinada = [...listaBase, ...nuevosBD];
             } catch (e) {}
 
             const gridDestacados = document.getElementById('grid-destacados');
 
             const destacadosPorId = IDS_JUEGOS_DESTACADOS
-                .map(idBuscado => listaJuegosCombinada.find(j => String(j.id).toUpperCase() === String(idBuscado).toUpperCase()))
+                .map(idBuscado => listaJuegosCombinada.find(j => claveJuego(j) === claveJuego(idBuscado)))
                 .filter(Boolean);
 
             const juegosDestacados = destacadosPorId.length > 0
@@ -502,7 +512,7 @@
 
                 const resenaAleatoria = listaResenasGlobal[Math.floor(Math.random() * listaResenasGlobal.length)];
                 
-                const juegoInfo = listaJuegosCombinada.find(j => String(j.id).toUpperCase() == String(resenaAleatoria.juego_id).toUpperCase());
+                const juegoInfo = listaJuegosCombinada.find(j => claveJuego(j) === claveJuego(resenaAleatoria.juego_id));
                 const nombreJuego = juegoInfo ? `${juegoInfo.titulo} (${juegoInfo.anio || 'N/A'})` : `Juego #${resenaAleatoria.juego_id}`;
 
                 let opinionTexto = "";
