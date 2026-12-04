@@ -237,7 +237,6 @@
 
         .drawer-header-perfil { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; }
 
-        /* Adaptación completa para celular y tablet */
         @media (max-width: 900px) {
             aside#sv-drawer {
                 position: fixed;
@@ -617,25 +616,41 @@
             }, duracion);
         }
 
+        function claveJuego(j) {
+            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
         async function cargarCatalogoCombinado() {
-            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            let base = [];
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                base = [...catalogoJuegos];
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                base = Object.values(baseDatosJuegos);
+            }
+
+            const idsExistentes = new Set(base.map(j => claveJuego(j)).filter(Boolean));
+            const agregadosBD = [];
+
             try {
                 const res = await fetch('./api.php?accion=obtener_catalogo');
                 const data = await res.json();
-                if (data.status === 'success' && Array.isArray(data.juegos)) {
-                    const idsExistentes = new Set(base.map(j => String(j.id)));
-                    data.juegos.forEach(juegoBD => {
-                        if (!idsExistentes.has(String(juegoBD.id))) {
-                            base.unshift(juegoBD);
-                        }
-                    });
-                }
+                const listaBD = Array.isArray(data.juegos) ? data.juegos : (Array.isArray(data) ? data : []);
+
+                listaBD.forEach(juegoBD => {
+                    const clave = claveJuego(juegoBD);
+                    if (clave && !idsExistentes.has(clave)) {
+                        agregadosBD.push(juegoBD);
+                        idsExistentes.add(clave);
+                    }
+                });
             } catch (e) {
                 console.error('Error cargando juegos de BD:', e);
             }
-            return base;
+            return [...base, ...agregadosBD];
         }
 
         function obtenerEstiloMate(rango) {
@@ -802,7 +817,7 @@
                     conteoCalificaciones++;
                 }
 
-                const juegoInfo = catalogoGlobal.find(j => String(j.id) === String(r.juego_id));
+                const juegoInfo = catalogoGlobal.find(j => claveJuego(j) === claveJuego(r.juego_id));
                 if (juegoInfo && Array.isArray(juegoInfo.generos)) {
                     juegoInfo.generos.forEach(gen => {
                         const limpio = gen.trim();
@@ -848,10 +863,10 @@
 
             if (top4UsuarioActual.length > 0) {
                 top4UsuarioActual.forEach(idJuego => {
-                    const datosJuego = catalogoGlobal.find(j => String(j.id) === String(idJuego));
+                    const datosJuego = catalogoGlobal.find(j => claveJuego(j) === claveJuego(idJuego));
                     if(datosJuego) {
                         contenedorTop4.innerHTML += `
-                            <a href="./detalle.html?id=${idJuego}" class="game-fav-card">
+                            <a href="./detalle.html?id=${datosJuego.id}" class="game-fav-card">
                                 <div class="game-fav-poster">
                                     <img src="${datosJuego.portada || datosJuego.banner || './LogoSV.png'}" alt="${datosJuego.titulo}" onerror="this.src='./LogoSV.png';">
                                 </div>
@@ -869,7 +884,7 @@
 
             if (resenas.length > 0) {
                 resenas.forEach(r => {
-                    const datosJuego = catalogoGlobal.find(j => String(j.id) === String(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
+                    const datosJuego = catalogoGlobal.find(j => claveJuego(j) === claveJuego(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
                     let rangoFinalStr = "N/A";
                     try {
                         let raw = r.comentario;
@@ -907,11 +922,11 @@
                 selectorCont.innerHTML = '<p style="color: #666; font-size: 13px;">Debes reseñar juegos antes de poder agregarlos a tus favoritos.</p>';
             } else {
                 misResenasGlobal.forEach(r => {
-                    const juego = catalogoGlobal.find(j => String(j.id) === String(r.juego_id));
+                    const juego = catalogoGlobal.find(j => claveJuego(j) === claveJuego(r.juego_id));
                     if(juego) {
-                        const isActive = top4UsuarioActual.includes(String(r.juego_id)) ? 'active' : '';
+                        const isActive = top4UsuarioActual.some(id => claveJuego(id) === claveJuego(r.juego_id)) ? 'active' : '';
                         selectorCont.innerHTML += `
-                            <img src="${juego.portada || juego.banner || './LogoSV.png'}" data-id="${r.juego_id}" class="top4-item ${isActive}" title="${juego.titulo}" onerror="this.src='./LogoSV.png';">
+                            <img src="${juego.portada || juego.banner || './LogoSV.png'}" data-id="${juego.id}" class="top4-item ${isActive}" title="${juego.titulo}" onerror="this.src='./LogoSV.png';">
                         `;
                     }
                 });
