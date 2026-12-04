@@ -1006,26 +1006,40 @@
             }, duracion);
         }
 
+        function claveJuego(j) {
+            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
         async function cargarCatalogoCombinado() {
             const mapaJuegos = new Map();
+            let origenBase = [];
             if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
-                catalogoJuegos.forEach(juego => {
-                    const clave = String(juego.id || '').toUpperCase();
-                    if (clave) mapaJuegos.set(clave, { ...juego });
-                });
+                origenBase = catalogoJuegos;
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                origenBase = Object.values(baseDatosJuegos);
             }
+
+            origenBase.forEach(juego => {
+                const clave = claveJuego(juego);
+                if (clave) mapaJuegos.set(clave, { ...juego });
+            });
+
             try {
                 const res = await fetch('./api.php?accion=obtener_catalogo');
                 const data = await res.json();
-                if (data.status === 'success' && Array.isArray(data.juegos)) {
-                    data.juegos.forEach(juegoBD => {
-                        const clave = String(juegoBD.id || '').toUpperCase();
-                        if (clave) {
-                            const previo = mapaJuegos.get(clave) || {};
-                            mapaJuegos.set(clave, { ...previo, ...juegoBD });
-                        }
-                    });
-                }
+                const listaBD = Array.isArray(data.juegos) ? data.juegos : (Array.isArray(data) ? data : []);
+
+                listaBD.forEach(juegoBD => {
+                    const clave = claveJuego(juegoBD);
+                    if (clave) {
+                        const previo = mapaJuegos.get(clave) || {};
+                        mapaJuegos.set(clave, { ...previo, ...juegoBD });
+                    }
+                });
             } catch (e) {
                 console.error('Error cargando juegos de BD:', e);
             }
@@ -1436,18 +1450,19 @@
             await verificarRolAdmin();
 
             const catalogoCompleto = await cargarCatalogoCombinado();
-            juegoActual = catalogoCompleto.find(j => String(j.id).toUpperCase() === String(juegoId).toUpperCase()) || catalogoCompleto[0] || null;
+            juegoActual = catalogoCompleto.find(j => claveJuego(j) === claveJuego(juegoId)) || null;
             renderizarDetalleJuego(juegoActual);
 
             if (!juegoActual) return;
 
             const idResena = String(juegoActual.id);
+            const claveActual = claveJuego(juegoActual);
             cargarOpinionesComunidad();
 
             fetch(`./api.php?accion=wishlist&usuario=${encodeURIComponent(usuarioActual)}`)
                 .then(res => res.json())
                 .then(ids => {
-                    if (Array.isArray(ids) && ids.map(String).includes(idResena)) {
+                    if (Array.isArray(ids) && ids.some(id => claveJuego(id) === claveActual)) {
                         btnWishlist.innerText = "✅ En Mi Lista";
                         btnWishlist.style.backgroundColor = "#a855f7";
                         btnWishlist.style.color = "#ffffff";
@@ -1459,7 +1474,7 @@
                 .then(res => res.json())
                 .then(resenas => {
                     const miResena = Array.isArray(resenas)
-                        ? resenas.find(r => r.usuario === usuarioActual && String(r.juego_id) === idResena)
+                        ? resenas.find(r => r.usuario === usuarioActual && claveJuego(r.juego_id) === claveActual)
                         : null;
 
                     if (miResena && miResena.comentario) {
