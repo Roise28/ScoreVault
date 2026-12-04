@@ -37,7 +37,8 @@
         .game-card { background-color: #151515; border-radius: 12px; overflow: hidden; text-decoration: none; border: 1px solid #222; transition: all 0.3s ease; display: flex; flex-direction: column; position: relative; }
         .game-card:hover { transform: translateY(-8px); border-color: #555; box-shadow: 0 15px 30px rgba(0,0,0,0.8); }
         .game-image { aspect-ratio: 3/4; width: 100%; height: auto; background-color: #0a0a0a; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #222; position: relative; }
-        .game-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+        .game-image img { width: 100%; height: 100%; object-fit: cover; }
+        .game-image img.is-fallback { object-fit: contain; padding: 16px; box-sizing: border-box; }
         .game-info { padding: 15px; background-color: #111; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;}
         .game-info h3 { margin: 0; color: white; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
 
@@ -53,6 +54,7 @@
         .close-btn-qv { position: absolute; top: 15px; right: 20px; color: #888; font-size: 28px; cursor: pointer; font-weight: bold; transition: color 0.2s; line-height: 1; }
         .close-btn-qv:hover { color: #E50914; }
         .qv-cover { width: 180px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); object-fit: cover; aspect-ratio: 3/4; flex-shrink: 0; background-color: #0a0a0a; }
+        .qv-cover.is-fallback { object-fit: contain; padding: 12px; box-sizing: border-box; }
         .qv-info { flex-grow: 1; display: flex; flex-direction: column; min-width: 0; }
         .qv-title { margin: 0 0 5px 0; font-size: 24px; color: white; line-height: 1.2; }
         .qv-tags { color: #E50914; font-size: 13px; font-weight: bold; margin-bottom: 12px; }
@@ -612,14 +614,14 @@
         let catalogoCompleto = [];
 
         function claveJuego(j) {
-            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+            return String(j.id || j.juego_id || '')
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .replace(/[^a-zA-Z0-9]/g, '')
                 .toUpperCase();
         }
 
-        function obtenerImagenTarjeta(juego) {
+        function obtenerImagenJuego(juego) {
             const banner = (juego && typeof juego.banner === 'string') ? juego.banner.trim() : '';
             const portada = (juego && typeof juego.portada === 'string') ? juego.portada.trim() : '';
             return banner || portada || './LogoSV.png';
@@ -725,18 +727,19 @@
                 tarjeta.className = 'game-card';
 
                 let badgeHTML = '';
-                const califUsuario = calificacionesUsuario[claveJuego(juego.id)];
+                const califUsuario = calificacionesUsuario[juego.id];
                 if (califUsuario !== undefined && califUsuario > 0) {
                     const rango = obtenerDatosRangoMate(califUsuario);
                     badgeHTML = `<div class="review-badge" style="${rango.estilo}" title="Tu calificación: ${califUsuario.toFixed(1)}/5">${rango.letra}</div>`;
                 }
 
-                const imgSrc = obtenerImagenTarjeta(juego);
+                const imgSrc = obtenerImagenJuego(juego);
+                const esFallbackInicial = imgSrc === './LogoSV.png';
                 
                 tarjeta.innerHTML = `
                     <div class="game-image">
                         ${badgeHTML}
-                        <img src="${imgSrc}" alt="${juego.titulo}" onerror="this.onerror=null; this.src='./LogoSV.png';">
+                        <img src="${imgSrc}" alt="${juego.titulo}" class="${esFallbackInicial ? 'is-fallback' : ''}" onerror="this.onerror=null; this.classList.add('is-fallback'); this.src='./LogoSV.png';">
                         <button class="btn-quick-view" data-id="${juego.id}">Vista Rápida</button>
                     </div>
                     <div class="game-info">
@@ -877,7 +880,7 @@
                 } else if (ordenActual === "alpha-desc") {
                     filtrados.sort((a, b) => (b.titulo || "").localeCompare(a.titulo || ""));
                 } else if (ordenActual === "rating-desc") {
-                    filtrados.sort((a, b) => (calificacionesUsuario[claveJuego(b.id)] || 0) - (calificacionesUsuario[claveJuego(a.id)] || 0));
+                    filtrados.sort((a, b) => (calificacionesUsuario[b.id] || 0) - (calificacionesUsuario[a.id] || 0));
                 }
 
                 renderizarJuegos(filtrados);
@@ -906,7 +909,7 @@
                         }
 
                         if (!isNaN(calif) && calif > 0) {
-                            calificacionesUsuario[claveJuego(r.juego_id)] = calif;
+                            calificacionesUsuario[r.juego_id] = calif;
                         }
                     });
 
@@ -957,9 +960,17 @@
 
             const qvModal = document.getElementById('quick-view-modal');
             const qvClose = document.getElementById('close-qv');
+            const qvImg = document.getElementById('qv-img');
             const gridCatalogo = document.getElementById('grid-catalogo');
 
-            if (gridCatalogo && qvModal) {
+            if (gridCatalogo && qvModal && qvImg) {
+                qvImg.addEventListener('error', () => {
+                    qvImg.classList.add('is-fallback');
+                    if (!qvImg.getAttribute('src').endsWith('LogoSV.png')) {
+                        qvImg.src = './LogoSV.png';
+                    }
+                });
+
                 gridCatalogo.addEventListener('click', (e) => {
                     const btn = e.target.closest('.btn-quick-view');
                     if (btn) {
@@ -967,10 +978,12 @@
                         e.stopPropagation();
                         
                         const idJuego = btn.getAttribute('data-id');
-                        const juego = catalogoCompleto.find(j => claveJuego(j) === claveJuego(idJuego));
+                        const juego = catalogoCompleto.find(j => String(j.id).toUpperCase() === String(idJuego).toUpperCase());
                         
                         if (juego) {
-                            document.getElementById('qv-img').src = obtenerImagenTarjeta(juego);
+                            const imgSrc = obtenerImagenJuego(juego);
+                            qvImg.classList.toggle('is-fallback', imgSrc === './LogoSV.png');
+                            qvImg.src = imgSrc;
                             document.getElementById('qv-title').innerText = juego.titulo || 'Sin Título';
                             document.getElementById('qv-year').innerText = `(${juego.anio || 'N/A'})`;
                             document.getElementById('qv-genres').innerText = juego.generos ? juego.generos.join(' • ') : '';
