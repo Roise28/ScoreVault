@@ -115,8 +115,8 @@ const catalogoJuegos = [
         anio: "2014",
         plataformas: ["PS4","PS5"],
         generos: ["Acción","Hack and slash","Sandbox"],
-        banner: "./Juegos/InfamousSecondSon/ISSF.jpg",
-        portada: "./Juegos/InfamousSecondSon/ISSL.png"
+        banner: "./InfamousSecondSon/ISSF.jpg",
+        portada: "./InfamousSecondSon/ISSL.png"
      },
       {
         id: "DNAE",
@@ -124,8 +124,8 @@ const catalogoJuegos = [
         anio: "2014",
         plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
         generos: ["Acción","Twin-stick shooter","Looter"],
-        banner: "./Juegos/DeadNationapocalypseedition/DNAEF.png",
-        portada: "./Juegos/DeadNationapocalypseedition/DNAEL.png"
+        banner: "./DeadNationapocalypseedition/DNAEF.png",
+        portada: "./DeadNationapocalypseedition/DNAEL.png"
      },
      {
         id: "MLB14",
@@ -134,8 +134,8 @@ const catalogoJuegos = [
         anio: "2014",
         
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB14TheShow/MLB14F.jpg",
-        portada: "./Juegos/MLB14TheShow/MLB14L.jpg"
+        banner: "./MLB14TheShow/MLB14F.jpg",
+        portada: "./MLB14TheShow/MLB14L.jpg"
      },
      {
         id: "NIOH",
@@ -143,8 +143,8 @@ const catalogoJuegos = [
         anio: "2017",
        plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Hack and slash","Soulslike"],
-        banner: "./Juegos/NIOH/NIOHF.jpg",
-        portada: "./Juegos/NIOH/NIOHL.png"
+        banner: "./NIOH/NIOHF.jpg",
+        portada: "./NIOH/NIOHL.png"
      },
 {
          id: "TRANSISTOR",
@@ -152,8 +152,8 @@ const catalogoJuegos = [
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         anio: "2014",
         generos: ["RPG","Aventura","Acción"],
-        banner: "./Juegos/Transistor/TRANSISTORF.png",
-        portada: "./Juegos/Transistor/TRANSISTORL.png"
+        banner: "./Transistor/TRANSISTORF.png",
+        portada: "./Transistor/TRANSISTORL.png"
      },
      {
          id: "TLOU",
@@ -161,8 +161,8 @@ const catalogoJuegos = [
         anio: "2013",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Survival Horror","Aventura","Acción"],
-        banner: "./Juegos/TheLastOfUs/TLOUF.png",
-        portada: "./Juegos/TheLastOfUs/TLOUL.png"
+        banner: "./TheLastOfUs/TLOUF.png",
+        portada: "./TheLastOfUs/TLOUL.png"
      },
       {
          id: "UD",
@@ -170,8 +170,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5"],
         generos: ["Survival Horror","Terror","Pelicula interactiva"],
-        banner: "./Juegos/UntilDawn/UDF.png",
-        portada: "./Juegos/UntilDawn/UDL.png"
+        banner: "./UntilDawn/UDF.png",
+        portada: "./UntilDawn/UDL.png"
      },
    
      {
@@ -180,8 +180,8 @@ const catalogoJuegos = [
         anio: "2014",
          plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
         generos: ["Casual","Puzzle",],
-        banner: "./Juegos/Hohokum/HOHOF.jpg",
-        portada: "./Juegos/Hohokum/HOHOL.png"
+        banner: "./Hohokum/HOHOF.jpg",
+        portada: "./Hohokum/HOHOL.png"
      },
 {
          id: "IFL",
@@ -189,8 +189,8 @@ const catalogoJuegos = [
         anio: "2014",
         plataformas: ["PS4","PS5"],
         generos: ["Acción","Hack and slash","Sandbox",],
-        banner: "./Juegos/InfamousFirstLight/IFLF.jpg",
-        portada: "./Juegos/InfamousFirstLight/IFLL.jpg"
+        banner: "./InfamousFirstLight/IFLF.jpg",
+        portada: "./InfamousFirstLight/IFLL.jpg"
      },
      {
          id: "FFXIV",
@@ -198,8 +198,8 @@ const catalogoJuegos = [
         anio: "2013",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["RPG","MMORPG","Multiplayer"],
-        banner: "./Juegos/FinalFantasyXIV/FFXIVF.png",
-        portada: "./Juegos/FinalFantasyXIV/FFXIVL.png"
+        banner: "./FinalFantasyXIV/FFXIVF.png",
+        portada: "./FinalFantasyXIV/FFXIVL.png"
      },
      {
          id: "DRIVEC",
@@ -207,8 +207,8 @@ const catalogoJuegos = [
         anio: "2014",
         plataformas: ["PS4","PS5"],
         generos: ["Conducción","Multiplayer","Simulación"],
-        banner: "./Juegos/DriveClub/DRIVECF.png",
-        portada: "./Juegos/DriveClub/DRIVECL.png"
+        banner: "./DriveClub/DRIVECF.png",
+        portada: "./DriveClub/DRIVECL.png"
     },
       {
          id: "EGTTR",
@@ -216,8 +216,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Simulación","Aventura",],
-        banner: "./Juegos/EverybodysGoneToTheRapture/EGTTRF.png",
-        portada: "./Juegos/EverybodysGoneToTheRapture/EGTTRL.png"
+        banner: "./EverybodysGoneToTheRapture/EGTTRF.png",
+        portada: "./EverybodysGoneToTheRapture/EGTTRL.png"
 },
 {
          id: "BB",
@@ -225,8 +225,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5"],
         generos: ["Soulslike","Acción","RPG",],
-        banner: "./Juegos/BloodBorne/BBF.png",
-        portada: "./Juegos/BloodBorne/BBL.png"
+        banner: "./BloodBorne/BBF.png",
+        portada: "./BloodBorne/BBL.png"
 },
 {
          id: "HD",
@@ -234,8 +234,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
         generos: ["TPS","Acción","Multiplayer",],
-        banner: "./Juegos/HellDivers/HDF.png",
-        portada: "./Juegos/HellDivers/HDL.png"
+        banner: "./HellDivers/HDF.png",
+        portada: "./HellDivers/HDL.png"
 },
 {
          id: "TO1886",
@@ -243,8 +243,8 @@ const catalogoJuegos = [
         anio: "2015",
          plataformas: ["PS4","PS5"],
         generos: ["TPS","Acción","Aventura",],
-        banner: "./Juegos/TheOrder1886/TO1886F.png",
-        portada: "./Juegos/TheOrder1886/TO1886L.png"
+        banner: "./TheOrder1886/TO1886F.png",
+        portada: "./TheOrder1886/TO1886L.png"
 },
 {
          id: "D5",
@@ -252,8 +252,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         generos: ["TRPG","Combate por turnos"],
-        banner: "./Juegos/Disgaea5/D5F.jpg",
-        portada: "./Juegos/Disgaea5/D5L.png"
+        banner: "./Disgaea5/D5F.jpg",
+        portada: "./Disgaea5/D5L.png"
 },
 {
          id: "UDF",
@@ -261,8 +261,8 @@ const catalogoJuegos = [
         anio: "2007",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
-        banner: "./Juegos/UnchartedDrakesFortune/UDFF.png",
-        portada: "./Juegos/UnchartedDrakesFortune/UDFL.png"
+        banner: "./UnchartedDrakesFortune/UDFF.png",
+        portada: "./UnchartedDrakesFortune/UDFL.png"
 },
 {
          id: "U2AT",
@@ -270,8 +270,8 @@ const catalogoJuegos = [
         anio: "2009",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
-        banner: "./Juegos/Uncharted2AmongThieves/U2ATF.png",
-        portada: "./Juegos/Uncharted2AmongThieves/U2ATL.png"
+        banner: "./Uncharted2AmongThieves/U2ATF.png",
+        portada: "./Uncharted2AmongThieves/U2ATL.png"
 },
 
 {
@@ -280,8 +280,8 @@ const catalogoJuegos = [
         anio: "2011",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
-        banner: "./Juegos/Uncharted3DrakesDeception/U3DDF.png",
-        portada: "./Juegos/Uncharted3DrakesDeception/U3DDL.png"
+        banner: "./Uncharted3DrakesDeception/U3DDF.png",
+        portada: "./Uncharted3DrakesDeception/U3DDL.png"
         },
         {
          id: "TU",
@@ -289,8 +289,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PSVITA","PS4","PS5"],
         generos: ["Aventura","Plataformas"],
-        banner: "./Juegos/TearawayUnfolded/TUF.png",
-        portada: "./Juegos/TearawayUnfolded/TUL.png"
+        banner: "./TearawayUnfolded/TUF.png",
+        portada: "./TearawayUnfolded/TUL.png"
          },
          {
          id: "DQH",
@@ -298,8 +298,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Hack and slash","Acción","RPG"],
-        banner: "./Juegos/DragonQuestHeroes/DQHF.jpg",
-        portada: "./Juegos/DragonQuestHeroes/DQHL.png"
+        banner: "./DragonQuestHeroes/DQHF.jpg",
+        portada: "./DragonQuestHeroes/DQHL.png"
         },
          {
          id: "GOW3",
@@ -307,8 +307,8 @@ const catalogoJuegos = [
         anio: "2010",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Hack and slash","Acción","Aventura"],
-        banner: "./Juegos/GodOfWar3/GOW3F.jpg",
-        portada: "./Juegos/GodOfWar3/GOW3L.png"
+        banner: "./GodOfWar3/GOW3F.jpg",
+        portada: "./GodOfWar3/GOW3L.png"
         },
          {
          id: "MLB15",
@@ -316,8 +316,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PSVITA","PS3","PS4", "PS5"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLBTheShow15/MLB15F.png",
-        portada: "./Juegos/MLBTheShow15/MLB15L.png"
+        banner: "./MLBTheShow15/MLB15F.png",
+        portada: "./MLBTheShow15/MLB15L.png"
         },
         {
          id: "NMS",
@@ -325,8 +325,8 @@ const catalogoJuegos = [
         anio: "2016",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
         generos: ["Sandbox","Crafting","Supervivencia"],
-        banner: "./Juegos/NoMansSky/NMSF.png",
-        portada: "./Juegos/NoMansSky/NMSL.png"
+        banner: "./NoMansSky/NMSF.png",
+        portada: "./NoMansSky/NMSL.png"
         },
          {
          id: "UDROB",
@@ -334,8 +334,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["VR","Terror",],
-        banner: "./Juegos/UntilDawnRushofBlood/UDROBF.png",
-        portada: "./Juegos/UntilDawnRushofBlood/UDROBL.png"
+        banner: "./UntilDawnRushofBlood/UDROBF.png",
+        portada: "./UntilDawnRushofBlood/UDROBL.png"
         },
         {
          id: "PSVRW",
@@ -343,8 +343,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["VR","FPS",],
-        banner: "./Juegos/PlayStationVRWorlds/PSVRWF.png",
-        portada: "./Juegos/PlayStationVRWorlds/PSVRWL.png"
+        banner: "./PlayStationVRWorlds/PSVRWF.png",
+        portada: "./PlayStationVRWorlds/PSVRWL.png"
         },
          {
          id: "TWIT",
@@ -352,8 +352,8 @@ const catalogoJuegos = [
         anio: "2016",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC","MOBILE"],
         generos: ["Puzzle","Sandbox",],
-        banner: "./Juegos/TheWitness/TWITF.jpg",
-        portada: "./Juegos/TheWitness/TWITL.png"
+        banner: "./TheWitness/TWITF.jpg",
+        portada: "./TheWitness/TWITL.png"
         },
          {
          id: "RIGSMCL",
@@ -361,8 +361,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["VR","Deportes","Acción"],
-        banner: "./Juegos/RIGSMechanizedCombatLeague/RIGSF.png",
-        portada: "./Juegos/RIGSMechanizedCombatLeague/RIGSL.png"
+        banner: "./RIGSMechanizedCombatLeague/RIGSF.png",
+        portada: "./RIGSMechanizedCombatLeague/RIGSL.png"
         },
         {
          id: "U4ATE",
@@ -370,8 +370,8 @@ const catalogoJuegos = [
         anio: "2016",
          plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Aventura","TPS",],
-        banner: "./Juegos/Uncharted4AThiefsEnd/U4ATEF.png",
-        portada: "./Juegos/Uncharted4AThiefsEnd/U4ATEL.jpg"
+        banner: "./Uncharted4AThiefsEnd/U4ATEF.png",
+        portada: "./Uncharted4AThiefsEnd/U4ATEL.jpg"
         },
           {
          id: "WFF",
@@ -379,8 +379,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVITA","PS4","PS5","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Combate por turnos","Colección","JRPG",],
-        banner: "./Juegos/WorldOfFinalFantasy/WOFFF.jpg",
-        portada: "./Juegos/WorldOfFinalFantasy/WOFFL.png"
+        banner: "./WorldOfFinalFantasy/WOFFF.jpg",
+        portada: "./WorldOfFinalFantasy/WOFFL.png"
         },
           {
          id: "TLG",
@@ -388,8 +388,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS4","PS5"],
         generos: ["Aventura","Puzzle","Plataformas",],
-        banner: "./Juegos/TheLastGuardian/TLGF.png",
-        portada: "./Juegos/TheLastGuardian/TLGL.png"
+        banner: "./TheLastGuardian/TLGF.png",
+        portada: "./TheLastGuardian/TLGL.png"
         },
          {
          id: "DCVR",
@@ -397,8 +397,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["Conducción","Simulación","VR",],
-        banner: "./Juegos/DriveClubVR/DCVRF.png",
-        portada: "./Juegos/DriveClubVR/DCVRL.png"
+        banner: "./DriveClubVR/DCVRF.png",
+        portada: "./DriveClubVR/DCVRL.png"
         },
         {
          id: "ALN",
@@ -406,8 +406,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["Tactico","Twin-stick shooter","Looter",],
-        banner: "./Juegos/Alienation/ALNF.png",
-        portada: "./Juegos/Alienation/ALNL.jpg"
+        banner: "./Alienation/ALNF.png",
+        portada: "./Alienation/ALNL.jpg"
         },
          {
          id: "TTC",
@@ -415,8 +415,8 @@ const catalogoJuegos = [
         anio: "2016",
          plataformas: ["PS4","PS5"],
         generos: ["Sandbox","Construcción","Supervivencia",],
-        banner: "./Juegos/TheTomorrowChildren/TTCF.png",
-        portada: "./Juegos/TheTomorrowChildren/TTCL.png"
+        banner: "./TheTomorrowChildren/TTCF.png",
+        portada: "./TheTomorrowChildren/TTCL.png"
         },
         {
          id: "SOTB",
@@ -424,8 +424,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS4","PS5"],
         generos: ["Hack and slash","Acción","Plataformas",],
-        banner: "./Juegos/ShadowoftheBeast/SOTBF.png",
-        portada: "./Juegos/ShadowoftheBeast/SOTBL.png"
+        banner: "./ShadowoftheBeast/SOTBF.png",
+        portada: "./ShadowoftheBeast/SOTBL.png"
         },
         {
          id: "TPVR",
@@ -433,8 +433,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["VR","Party","Multiplayer",],
-        banner: "./Juegos/ThePlayroomVR/TPRVRF.png",
-        portada: "./Juegos/ThePlayroomVR/TPRVRL.png"
+        banner: "./ThePlayroomVR/TPRVRF.png",
+        portada: "./ThePlayroomVR/TPRVRL.png"
         },
          {
          id: "BOUND",
@@ -451,8 +451,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS4","PSVR","PS5","XBOXSERIES","PC","VR","MOBILE"],
         generos: ["Ritmo","Acción",],
-        banner: "./Juegos/RezInfinite/REZIF.png",
-        portada: "./Juegos/RezInfinite/REZIL.png"
+        banner: "./RezInfinite/REZIF.png",
+        portada: "./RezInfinite/REZIL.png"
         },
         {
          id: "GRAVR",
@@ -460,8 +460,8 @@ const catalogoJuegos = [
         anio: "2012",
          plataformas: ["PSVITA","PS4","PS5"],
         generos: ["Aventura","Acción","Sandbox",],
-        banner: "./Juegos/GravityRush/GRAVRF.png",
-        portada: "./Juegos/GravityRush/GRAVRL.jpg"
+        banner: "./GravityRush/GRAVRF.png",
+        portada: "./GravityRush/GRAVRL.jpg"
         },
       
         {
@@ -470,8 +470,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS3","PS4", "PS5"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLBTheShow16/MLB16F.png",
-        portada: "./Juegos/MLBTheShow16/MLB16L.jpg"
+        banner: "./MLBTheShow16/MLB16F.png",
+        portada: "./MLBTheShow16/MLB16L.jpg"
         },
         {
          id: "HARDR",
@@ -479,8 +479,8 @@ const catalogoJuegos = [
         anio: "2016",
          plataformas: ["PS4","PS5"],
         generos: ["Acción","Conducción","Multiplayer",],
-        banner: "./Juegos/HardwareRivals/HARDRF.png",
-        portada: "./Juegos/HardwareRivals/HARDRL.png"
+        banner: "./HardwareRivals/HARDRF.png",
+        portada: "./HardwareRivals/HARDRL.png"
         },
          {
          id: "FARP",
