@@ -621,10 +621,10 @@
                 .toUpperCase();
         }
 
-        function obtenerImagenJuego(juego) {
-            const banner = (juego && typeof juego.banner === 'string') ? juego.banner.trim() : '';
+        function obtenerPortadaJuego(juego) {
             const portada = (juego && typeof juego.portada === 'string') ? juego.portada.trim() : '';
-            return banner || portada || './LogoSV.png';
+            const banner = (juego && typeof juego.banner === 'string') ? juego.banner.trim() : '';
+            return portada || banner || './LogoSV.png';
         }
 
         async function cargarCatalogoCombinado() {
@@ -733,7 +733,7 @@
                     badgeHTML = `<div class="review-badge" style="${rango.estilo}" title="Tu calificación: ${califUsuario.toFixed(1)}/5">${rango.letra}</div>`;
                 }
 
-                const imgSrc = obtenerImagenJuego(juego);
+                const imgSrc = obtenerPortadaJuego(juego);
                 const esFallbackInicial = imgSrc === './LogoSV.png';
                 
                 tarjeta.innerHTML = `
@@ -981,7 +981,7 @@
                         const juego = catalogoCompleto.find(j => String(j.id).toUpperCase() === String(idJuego).toUpperCase());
                         
                         if (juego) {
-                            const imgSrc = obtenerImagenJuego(juego);
+                            const imgSrc = obtenerPortadaJuego(juego);
                             qvImg.classList.toggle('is-fallback', imgSrc === './LogoSV.png');
                             qvImg.src = imgSrc;
                             document.getElementById('qv-title').innerText = juego.titulo || 'Sin Título';
