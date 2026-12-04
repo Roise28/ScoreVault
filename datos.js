@@ -5,8 +5,8 @@ const catalogoJuegos = [
         anio: "2026",
         plataformas: ["PS5", "XBOXSERIES"],
         generos: ["Sandbox", "TPS", "Conducción"],
-        banner: "./Juegos/GTA6/GTA6F.PNG", 
-        portada: "./Juegos/GTA6/GTA6L.png"
+        banner: "./GTA6/GTA6F.PNG", 
+        portada: "./GTA6/GTA6L.png"
     },
     {
         id: "gowr",
@@ -14,8 +14,8 @@ const catalogoJuegos = [
         anio: "2022",
         plataformas: ["PS4", "PS5","PC"],
         generos: ["RPG", "Hack and slash","Aventura"],
-        banner: "./Juegos/GOWR/GOWRF.jpg",
-        portada: "./Juegos/GOWR/GOWRL.png"
+        banner: "./GOWR/GOWRF.jpg",
+        portada: "./GOWR/GOWRL.png"
     },
    {
         id: "wolverine",
@@ -23,8 +23,8 @@ const catalogoJuegos = [
         anio: "2026",
         plataformas: ["PS5",],
         generos: ["Acción", "Superhero", "Hack and slash"],
-        banner: "./Juegos/Wolverine/WolverineF.jpg",
-        portada: "./Juegos/Wolverine/WolverineL.jpg"
+        banner: "./Wolverine/WolverineF.jpg",
+        portada: "./Wolverine/WolverineL.jpg"
      },
 {
         id: "RYC2016",
@@ -32,8 +32,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS4", "PS5"],
         generos: ["Acción", "Aventura", "TPS"],
-        banner: "./Juegos/RatchetClank2016/RYC2016F.png",
-        portada: "./Juegos/RatchetClank2016/RYC2016L.png"
+        banner: "./RatchetClank2016/RYC2016F.png",
+        portada: "./RatchetClank2016/RYC2016L.png"
      },
 
      {
@@ -42,8 +42,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4", "PS5","PC"],
         generos: ["Acción","Superhero", "Sandbox"],
-        banner: "./Juegos/SpidermanPS4/SMPS4F.jpg",
-        portada: "./Juegos/SpidermanPS4/SMPS4L.png"
+        banner: "./SpidermanPS4/SMPS4F.jpg",
+        portada: "./SpidermanPS4/SMPS4L.png"
      },
 
      {
@@ -52,8 +52,8 @@ const catalogoJuegos = [
         anio: "2020",
         plataformas: ["PS4", "PS5","PC"],
         generos: ["Acción","Superhero", "Sandbox"],
-        banner: "./Juegos/SpidermanMilesMorales/SMMMF.png",
-        portada: "./Juegos/SpidermanMilesMorales/SMMML.png"
+        banner: "./SpidermanMilesMorales/SMMMF.png",
+        portada: "./SpidermanMilesMorales/SMMML.png"
      },
        {
         id: "RYCRA",
@@ -61,8 +61,8 @@ const catalogoJuegos = [
         anio: "2021",
         plataformas: ["PS5","PC"],
         generos: ["Acción","Aventura", "TPS"],
-        banner: "./Juegos/RatchetClankRiftApart/RCRAF.png",
-        portada: "./Juegos/RatchetClankRiftApart/RCRAL.png"
+        banner: "./RatchetClankRiftApart/RCRAF.png",
+        portada: "./RatchetClankRiftApart/RCRAL.png"
      },
      {
         id: "SM2",
@@ -70,8 +70,8 @@ const catalogoJuegos = [
         anio: "2023",
          plataformas: ["PS5","PC"],
         generos: ["Acción","Superhero", "Sandbox"],
-        banner: "./Juegos/Spiderman2/SM2F.png",
-        portada: "./Juegos/Spiderman2/SM2L.png"
+        banner: "./Spiderman2/SM2F.png",
+        portada: "./Spiderman2/SM2L.png"
      },
    {
         id: "KZSF",
@@ -79,8 +79,8 @@ const catalogoJuegos = [
         anio: "2013",
         plataformas: ["PS4", "PS5"],
         generos: ["FPS", "Multiplayer"],
-        banner: "./Juegos/KillzoneShadowFall/KZSFF.jpg",
-        portada: "./Juegos/KillzoneShadowFall/KZSFL.png"
+        banner: "./KillzoneShadowFall/KZSFF.jpg",
+        portada: "./KillzoneShadowFall/KZSFL.png"
      },
      {
         id: "KNACK",
@@ -88,8 +88,8 @@ const catalogoJuegos = [
         anio: "2013",
         plataformas: ["PS4", "PS5"],
         generos: ["Plataformas","Aventura","Acción"],
-        banner: "./Juegos/Knack/KNACKF.jpg",
-        portada: "./Juegos/Knack/KNACKL.png"
+        banner: "./Knack/KNACKF.jpg",
+        portada: "./Knack/KNACKL.png"
      },
      {
         id: "RESOGUN",
@@ -97,8 +97,8 @@ const catalogoJuegos = [
         anio: "2013",
         plataformas: ["PSVITA","PS3","PS4", "PS5"],
         generos: ["shoot 'em up ","Arcade","Acción"],
-        banner: "./Juegos/Resogun/RESOGUNF.jpg",
-        portada: "./Juegos/Resogun/RESOGUNL.png"
+        banner: "./Resogun/RESOGUNF.jpg",
+        portada: "./Resogun/RESOGUNL.png"
      },
      {
         id: "TPR",
@@ -106,8 +106,8 @@ const catalogoJuegos = [
         anio: "2013",
         plataformas: ["PS4"],
         generos: ["Casual","Arcade","Party"],
-        banner: "./Juegos/ThePlayroom/TPRF.jpg",
-        portada: "./Juegos/ThePlayroom/TPRL.jpg"
+        banner: "./ThePlayroom/TPRF.jpg",
+        portada: "./ThePlayroom/TPRL.jpg"
      },
        {
         id: "ISS",
