@@ -620,9 +620,13 @@
         }
 
         async function cargarCatalogoCombinado() {
-            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            let base = [];
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                base = [...catalogoJuegos];
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                base = Object.values(baseDatosJuegos);
+            }
+
             const idsBase = new Set(base.map(j => claveJuego(j)).filter(Boolean));
             const agregadosBD = [];
 
