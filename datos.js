@@ -207,8 +207,8 @@ const catalogoJuegos = [
         anio: "2014",
         plataformas: ["PS4","PS5"],
         generos: ["Conducción","Multiplayer","Simulación"],
-        banner: "./DriveClub/DRIVECF.png",
-        portada: "./DriveClub/DRIVECL.png"
+        banner: "./DriveClub/DriveCF.png",
+        portada: "./DriveClub/DriveCL.png"
     },
       {
          id: "EGTTR",
@@ -307,8 +307,8 @@ const catalogoJuegos = [
         anio: "2010",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Hack and slash","Acción","Aventura"],
-        banner: "./GodOfWar3/GOW3F.jpg",
-        portada: "./GodOfWar3/GOW3L.png"
+        banner: "./GodofWar3/GOW3F.jpg",
+        portada: "./GodofWar3/GOW3L.png"
         },
          {
          id: "MLB15",
@@ -442,8 +442,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS4","PSVR","PS5"],
         generos: ["Aventura","Plataformas",],
-        banner: "./Juegos/Bound/BOUNDF.png",
-        portada: "./Juegos/Bound/BOUNDL.png"
+        banner: "./Bound/BOUNDF.png",
+        portada: "./Bound/BOUNDL.png"
         },
          {
          id: "REZI",
