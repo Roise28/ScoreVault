@@ -303,27 +303,42 @@
             }, 3000);
         }
 
+        function claveJuego(j) {
+            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
         async function cargarCatalogoCombinado() {
-            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            let base = [];
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                base = [...catalogoJuegos];
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                base = Object.values(baseDatosJuegos);
+            }
+
+            const idsExistentes = new Set(base.map(j => claveJuego(j)).filter(Boolean));
+            const agregadosBD = [];
+
             try {
                 const res = await fetch('./api.php?accion=obtener_catalogo');
                 const data = await res.json();
-                if (data.status === 'success' && Array.isArray(data.juegos)) {
-                    const idsExistentes = new Set(base.map(j => String(j.id).toUpperCase()));
-                    data.juegos.forEach(juegoBD => {
-                        const clave = String(juegoBD.id || '').toUpperCase();
-                        if (clave && !idsExistentes.has(clave)) {
-                            base.push(juegoBD);
-                            idsExistentes.add(clave);
-                        }
-                    });
-                }
+                const listaBD = Array.isArray(data.juegos) ? data.juegos : (Array.isArray(data) ? data : []);
+
+                listaBD.forEach(juegoBD => {
+                    const clave = claveJuego(juegoBD);
+                    if (clave && !idsExistentes.has(clave)) {
+                        agregadosBD.push(juegoBD);
+                        idsExistentes.add(clave);
+                    }
+                });
             } catch (e) {
                 console.error('Error cargando catálogo de BD:', e);
             }
-            return base;
+
+            return [...base, ...agregadosBD];
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -379,9 +394,9 @@
                             return;
                         }
 
-                        const idsNormalizados = wishlistIds.map(id => String(id).toUpperCase());
+                        const idsNormalizados = new Set(wishlistIds.map(id => claveJuego(id)).filter(Boolean));
                         const juegosFiltrados = catalogoCompleto.filter(
-                            juego => idsNormalizados.includes(String(juego.id).toUpperCase())
+                            juego => idsNormalizados.has(claveJuego(juego))
                         );
 
                         if (juegosFiltrados.length === 0) {
