@@ -107,7 +107,6 @@
         .review-game-title { font-size: 14px; font-weight: bold; color: white; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .review-rank-badge { display: flex; align-items: center; gap: 6px; background: #111; padding: 5px 12px; border-radius: 8px; border: 1px solid #282828; flex-shrink: 0; }
 
-        /* Adaptación completa para celular y tablet */
         @media (max-width: 900px) {
             aside#sv-drawer {
                 position: fixed;
@@ -279,25 +278,41 @@
             });
         }
 
+        function claveJuego(j) {
+            return String(j && typeof j === 'object' ? (j.id || j.juego_id || '') : (j || ''))
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase();
+        }
+
         async function cargarCatalogoCombinado() {
-            const base = (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos))
-                ? [...catalogoJuegos]
-                : [];
+            let base = [];
+            if (typeof catalogoJuegos !== 'undefined' && Array.isArray(catalogoJuegos)) {
+                base = [...catalogoJuegos];
+            } else if (typeof baseDatosJuegos !== 'undefined' && baseDatosJuegos && typeof baseDatosJuegos === 'object') {
+                base = Object.values(baseDatosJuegos);
+            }
+
+            const idsExistentes = new Set(base.map(j => claveJuego(j)).filter(Boolean));
+            const agregadosBD = [];
+
             try {
                 const res = await fetch('./api.php?accion=obtener_catalogo');
                 const data = await res.json();
-                if (data.status === 'success' && Array.isArray(data.juegos)) {
-                    const idsExistentes = new Set(base.map(j => String(j.id)));
-                    data.juegos.forEach(juegoBD => {
-                        if (!idsExistentes.has(String(juegoBD.id))) {
-                            base.unshift(juegoBD);
-                        }
-                    });
-                }
+                const listaBD = Array.isArray(data.juegos) ? data.juegos : (Array.isArray(data) ? data : []);
+
+                listaBD.forEach(juegoBD => {
+                    const clave = claveJuego(juegoBD);
+                    if (clave && !idsExistentes.has(clave)) {
+                        agregadosBD.push(juegoBD);
+                        idsExistentes.add(clave);
+                    }
+                });
             } catch (e) {
                 console.error('Error cargando juegos de BD:', e);
             }
-            return base;
+            return [...base, ...agregadosBD];
         }
 
         function obtenerEstiloMate(rango) {
@@ -390,10 +405,10 @@
             contenedorFavs.innerHTML = '';
             if (datosPerfil.top4.length > 0) {
                 datosPerfil.top4.forEach(idJuego => {
-                    const datosJuego = catalogoGlobal.find(j => String(j.id) === String(idJuego));
+                    const datosJuego = catalogoGlobal.find(j => claveJuego(j) === claveJuego(idJuego));
                     if (datosJuego) {
                         contenedorFavs.innerHTML += `
-                            <a href="./detalle.html?id=${idJuego}" class="game-fav-card">
+                            <a href="./detalle.html?id=${datosJuego.id}" class="game-fav-card">
                                 <div class="game-fav-poster">
                                     <img src="${datosJuego.portada || datosJuego.banner || './LogoSV.png'}" alt="${datosJuego.titulo}" onerror="this.src='./LogoSV.png';">
                                 </div>
@@ -421,7 +436,7 @@
                     }
 
                     resenas.forEach(r => {
-                        const datosJuego = catalogoGlobal.find(j => String(j.id) === String(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
+                        const datosJuego = catalogoGlobal.find(j => claveJuego(j) === claveJuego(r.juego_id)) || { titulo: "Juego #" + r.juego_id };
                         let rangoFinalStr = "N/A";
                         try {
                             let raw = r.comentario;
