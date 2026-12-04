@@ -5,7 +5,7 @@ const catalogoJuegos = [
         anio: "2026",
         plataformas: ["PS5", "XBOXSERIES"],
         generos: ["Sandbox", "TPS", "Conducción"],
-        banner: "./GTA6/GTA6F.PNG", 
+        banner: "./GTA6/GTA6F.png", 
         portada: "./GTA6/GTA6L.png"
     },
     {
