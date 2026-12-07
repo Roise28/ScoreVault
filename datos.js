@@ -17,16 +17,16 @@ const catalogoJuegos = [
         banner: "./GOWR/GOWRF.jpg",
         portada: "./GOWR/GOWRL.png"
     },
-   {
+    {
         id: "wolverine",
         titulo: "Marvel's Wolverine",
         anio: "2026",
-        plataformas: ["PS5",],
+        plataformas: ["PS5"],
         generos: ["Acción", "Superhero", "Hack and slash"],
         banner: "./Wolverine/WolverineF.jpg",
         portada: "./Wolverine/WolverineL.jpg"
-     },
-{
+    },
+    {
         id: "RYC2016",
         titulo: "Ratchet & Clank",
         anio: "2016",
@@ -34,9 +34,8 @@ const catalogoJuegos = [
         generos: ["Acción", "Aventura", "TPS"],
         banner: "./RatchetClank2016/RYC2016F.png",
         portada: "./RatchetClank2016/RYC2016L.png"
-     },
-
-     {
+    },
+    {
         id: "SMPS4",
         titulo: "Marvel's Spider-Man",
         anio: "2018",
@@ -44,9 +43,8 @@ const catalogoJuegos = [
         generos: ["Acción","Superhero", "Sandbox"],
         banner: "./SpidermanPS4/SMPS4F.jpg",
         portada: "./SpidermanPS4/SMPS4L.png"
-     },
-
-     {
+    },
+    {
         id: "SMMM",
         titulo: "Marvel's Spider-Man Miles Morales",
         anio: "2020",
@@ -54,8 +52,8 @@ const catalogoJuegos = [
         generos: ["Acción","Superhero", "Sandbox"],
         banner: "./SpidermanMilesMorales/SMMMF.png",
         portada: "./SpidermanMilesMorales/SMMML.png"
-     },
-       {
+    },
+    {
         id: "RYCRA",
         titulo: "Ratchet & Clank: Rift Apart",
         anio: "2021",
@@ -63,17 +61,17 @@ const catalogoJuegos = [
         generos: ["Acción","Aventura", "TPS"],
         banner: "./RatchetClankRiftApart/RCRAF.png",
         portada: "./RatchetClankRiftApart/RCRAL.png"
-     },
-     {
+    },
+    {
         id: "SM2",
         titulo: "Marvel's Spider-Man 2",
         anio: "2023",
-         plataformas: ["PS5","PC"],
+        plataformas: ["PS5","PC"],
         generos: ["Acción","Superhero", "Sandbox"],
         banner: "./Spiderman2/SM2F.png",
         portada: "./Spiderman2/SM2L.png"
-     },
-   {
+    },
+    {
         id: "KZSF",
         titulo: "Killzone: Shadow Fall",
         anio: "2013",
@@ -81,8 +79,8 @@ const catalogoJuegos = [
         generos: ["FPS", "Multiplayer"],
         banner: "./KillzoneShadowFall/KZSFF.jpg",
         portada: "./KillzoneShadowFall/KZSFL.png"
-     },
-     {
+    },
+    {
         id: "KNACK",
         titulo: "Knack",
         anio: "2013",
@@ -90,8 +88,8 @@ const catalogoJuegos = [
         generos: ["Plataformas","Aventura","Acción"],
         banner: "./Knack/KNACKF.jpg",
         portada: "./Knack/KNACKL.png"
-     },
-     {
+    },
+    {
         id: "RESOGUN",
         titulo: "Resogun",
         anio: "2013",
@@ -99,8 +97,8 @@ const catalogoJuegos = [
         generos: ["shoot 'em up ","Arcade","Acción"],
         banner: "./Resogun/RESOGUNF.jpg",
         portada: "./Resogun/RESOGUNL.png"
-     },
-     {
+    },
+    {
         id: "TPR",
         titulo: "The Playroom",
         anio: "2013",
@@ -108,8 +106,8 @@ const catalogoJuegos = [
         generos: ["Casual","Arcade","Party"],
         banner: "./ThePlayroom/TPRF.jpg",
         portada: "./ThePlayroom/TPRL.jpg"
-     },
-       {
+    },
+    {
         id: "ISS",
         titulo: "Infamous: Second Son",
         anio: "2014",
@@ -117,8 +115,8 @@ const catalogoJuegos = [
         generos: ["Acción","Hack and slash","Sandbox"],
         banner: "./InfamousSecondSon/ISSF.jpg",
         portada: "./InfamousSecondSon/ISSL.png"
-     },
-      {
+    },
+    {
         id: "DNAE",
         titulo: "Dead Nation:apocalypse edition",
         anio: "2014",
@@ -126,83 +124,81 @@ const catalogoJuegos = [
         generos: ["Acción","Twin-stick shooter","Looter"],
         banner: "./DeadNationapocalypseedition/DNAEF.png",
         portada: "./DeadNationapocalypseedition/DNAEL.png"
-     },
-     {
+    },
+    {
         id: "MLB14",
         titulo: "MLB 14: The Show",
         plataformas: ["PSVITA","PS3","PS4", "PS5"],
         anio: "2014",
-        
         generos: ["Deportes","Simulación"],
         banner: "./MLB14TheShow/MLB14F.jpg",
         portada: "./MLB14TheShow/MLB14L.jpg"
-     },
-     {
+    },
+    {
         id: "NIOH",
         titulo: "Ni-oh",
         anio: "2017",
-       plataformas: ["PS4","PS5","PC"],
+        plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Hack and slash","Soulslike"],
         banner: "./NIOH/NIOHF.jpg",
         portada: "./NIOH/NIOHL.png"
-     },
-{
-         id: "TRANSISTOR",
+    },
+    {
+        id: "TRANSISTOR",
         titulo: "Transistor",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         anio: "2014",
         generos: ["RPG","Aventura","Acción"],
         banner: "./Transistor/TRANSISTORF.png",
         portada: "./Transistor/TRANSISTORL.png"
-     },
-     {
-         id: "TLOU",
+    },
+    {
+        id: "TLOU",
         titulo: "The Last Of Us",
         anio: "2013",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Survival Horror","Aventura","Acción"],
         banner: "./TheLastOfUs/TLOUF.png",
         portada: "./TheLastOfUs/TLOUL.png"
-     },
-      {
-         id: "UD",
+    },
+    {
+        id: "UD",
         titulo: "Until Dawn",
         anio: "2015",
         plataformas: ["PS4","PS5"],
         generos: ["Survival Horror","Terror","Pelicula interactiva"],
         banner: "./UntilDawn/UDF.png",
         portada: "./UntilDawn/UDL.png"
-     },
-   
-     {
-         id: "HOHO",
+    },
+    {
+        id: "HOHO",
         titulo: "Hohokum",
         anio: "2014",
-         plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
-        generos: ["Casual","Puzzle",],
+        plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
+        generos: ["Casual","Puzzle"],
         banner: "./Hohokum/HOHOF.jpg",
         portada: "./Hohokum/HOHOL.png"
-     },
-{
-         id: "IFL",
+    },
+    {
+        id: "IFL",
         titulo: "Infamous: First Light",
         anio: "2014",
         plataformas: ["PS4","PS5"],
-        generos: ["Acción","Hack and slash","Sandbox",],
+        generos: ["Acción","Hack and slash","Sandbox"],
         banner: "./InfamousFirstLight/IFLF.jpg",
         portada: "./InfamousFirstLight/IFLL.jpg"
-     },
-     {
-         id: "FFXIV",
+    },
+    {
+        id: "FFXIV",
         titulo: "Final Fantasy XIV",
         anio: "2013",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["RPG","MMORPG","Multiplayer"],
         banner: "./FinalFantasyXIV/FFXIVF.png",
         portada: "./FinalFantasyXIV/FFXIVL.png"
-     },
-     {
-         id: "DRIVEC",
+    },
+    {
+        id: "DRIVEC",
         titulo: "Drive Club",
         anio: "2014",
         plataformas: ["PS4","PS5"],
@@ -210,585 +206,583 @@ const catalogoJuegos = [
         banner: "./DriveClub/DriveCF.png",
         portada: "./DriveClub/DriveCL.png"
     },
-      {
-         id: "EGTTR",
+    {
+        id: "EGTTR",
         titulo: "Everybody's Gone to the Rapture",
         anio: "2015",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["Simulación","Aventura",],
+        generos: ["Simulación","Aventura"],
         banner: "./EverybodysGoneToTheRapture/EGTTRF.png",
         portada: "./EverybodysGoneToTheRapture/EGTTRL.png"
-},
-{
-         id: "BB",
+    },
+    {
+        id: "BB",
         titulo: "Bloodborne",
         anio: "2015",
         plataformas: ["PS4","PS5"],
-        generos: ["Soulslike","Acción","RPG",],
+        generos: ["Soulslike","Acción","RPG"],
         banner: "./BloodBorne/BBF.png",
         portada: "./BloodBorne/BBL.png"
-},
-{
-         id: "HD",
+    },
+    {
+        id: "HD",
         titulo: "HellDivers",
         anio: "2015",
         plataformas: ["PSVITA","PS3","PS4","PS5","PC"],
-        generos: ["TPS","Acción","Multiplayer",],
+        generos: ["TPS","Acción","Multiplayer"],
         banner: "./HellDivers/HDF.png",
         portada: "./HellDivers/HDL.png"
-},
-{
-         id: "TO1886",
+    },
+    {
+        id: "TO1886",
         titulo: "Ther Order: 1886",
         anio: "2015",
-         plataformas: ["PS4","PS5"],
-        generos: ["TPS","Acción","Aventura",],
+        plataformas: ["PS4","PS5"],
+        generos: ["TPS","Acción","Aventura"],
         banner: "./TheOrder1886/TO1886F.png",
         portada: "./TheOrder1886/TO1886L.png"
-},
-{
-         id: "D5",
+    },
+    {
+        id: "D5",
         titulo: "Disgaea 5",
         anio: "2015",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         generos: ["TRPG","Combate por turnos"],
         banner: "./Disgaea5/D5F.jpg",
         portada: "./Disgaea5/D5L.png"
-},
-{
-         id: "UDF",
+    },
+    {
+        id: "UDF",
         titulo: "Uncharted: Drake's Fortune",
         anio: "2007",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
         banner: "./UnchartedDrakesFortune/UDFF.png",
         portada: "./UnchartedDrakesFortune/UDFL.png"
-},
-{
-         id: "U2AT",
+    },
+    {
+        id: "U2AT",
         titulo: "Uncharted 2: Among Thieves",
         anio: "2009",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
         banner: "./Uncharted2AmongThieves/U2ATF.png",
         portada: "./Uncharted2AmongThieves/U2ATL.png"
-},
-
-{
-         id: "U3DD",
+    },
+    {
+        id: "U3DD",
         titulo: "Uncharted 3 Drake's Deception",
         anio: "2011",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Aventura","Acción","TPS"],
         banner: "./Uncharted3DrakesDeception/U3DDF.png",
         portada: "./Uncharted3DrakesDeception/U3DDL.png"
-        },
-        {
-         id: "TU",
+    },
+    {
+        id: "TU",
         titulo: "Tearaway Unfolded",
         anio: "2015",
         plataformas: ["PSVITA","PS4","PS5"],
         generos: ["Aventura","Plataformas"],
         banner: "./TearawayUnfolded/TUF.png",
         portada: "./TearawayUnfolded/TUL.png"
-         },
-         {
-         id: "DQH",
+    },
+    {
+        id: "DQH",
         titulo: "Dragon Quest Heroes: The World Tree's Woe and the Blight Below",
         anio: "2015",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Hack and slash","Acción","RPG"],
         banner: "./DragonQuestHeroes/DQHF.jpg",
         portada: "./DragonQuestHeroes/DQHL.png"
-        },
-         {
-         id: "GOW3",
+    },
+    {
+        id: "GOW3",
         titulo: "God of War III",
         anio: "2010",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["Hack and slash","Acción","Aventura"],
         banner: "./GodofWar3/GOW3F.jpg",
         portada: "./GodofWar3/GOW3L.png"
-        },
-         {
-         id: "MLB15",
+    },
+    {
+        id: "MLB15",
         titulo: "MLB 15: The Show",
         anio: "2015",
         plataformas: ["PSVITA","PS3","PS4", "PS5"],
         generos: ["Deportes","Simulación"],
         banner: "./MLBTheShow15/MLB15F.png",
         portada: "./MLBTheShow15/MLB15L.png"
-        },
-        {
-         id: "NMS",
+    },
+    {
+        id: "NMS",
         titulo: "No Man's Sky",
         anio: "2016",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
         generos: ["Sandbox","Crafting","Supervivencia"],
         banner: "./NoMansSky/NMSF.png",
         portada: "./NoMansSky/NMSL.png"
-        },
-         {
-         id: "UDROB",
+    },
+    {
+        id: "UDROB",
         titulo: "Until Dawn: Rush of Blood ",
         anio: "2016",
         plataformas: ["PSVR"],
-        generos: ["VR","Terror",],
+        generos: ["VR","Terror"],
         banner: "./UntilDawnRushofBlood/UDROBF.png",
         portada: "./UntilDawnRushofBlood/UDROBL.png"
-        },
-        {
-         id: "PSVRW",
+    },
+    {
+        id: "PSVRW",
         titulo: "PlayStation VR Worlds",
         anio: "2016",
         plataformas: ["PSVR"],
-        generos: ["VR","FPS",],
+        generos: ["VR","FPS"],
         banner: "./PlayStationVRWorlds/PSVRWF.png",
         portada: "./PlayStationVRWorlds/PSVRWL.png"
-        },
-         {
-         id: "TWIT",
+    },
+    {
+        id: "TWIT",
         titulo: "The Witness",
         anio: "2016",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC","MOBILE"],
-        generos: ["Puzzle","Sandbox",],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC","MOBILE"],
+        generos: ["Puzzle","Sandbox"],
         banner: "./TheWitness/TWITF.jpg",
         portada: "./TheWitness/TWITL.png"
-        },
-         {
-         id: "RIGSMCL",
+    },
+    {
+        id: "RIGSMCL",
         titulo: "RIGS Mechanized Combat League",
         anio: "2016",
         plataformas: ["PSVR"],
         generos: ["VR","Deportes","Acción"],
         banner: "./RIGSMechanizedCombatLeague/RIGSF.png",
         portada: "./RIGSMechanizedCombatLeague/RIGSL.png"
-        },
-        {
-         id: "U4ATE",
+    },
+    {
+        id: "U4ATE",
         titulo: "Uncharted 4: A Thief's End",
         anio: "2016",
-         plataformas: ["PS4","PS5","PC"],
-        generos: ["Acción","Aventura","TPS",],
+        plataformas: ["PS4","PS5","PC"],
+        generos: ["Acción","Aventura","TPS"],
         banner: "./Uncharted4AThiefsEnd/U4ATEF.png",
         portada: "./Uncharted4AThiefsEnd/U4ATEL.jpg"
-        },
-          {
-         id: "WFF",
+    },
+    {
+        id: "WFF",
         titulo: "World of Final Fantasy",
         anio: "2016",
         plataformas: ["PSVITA","PS4","PS5","XBOXSERIES","SWITCH","SWITCH2","PC"],
-        generos: ["Combate por turnos","Colección","JRPG",],
+        generos: ["Combate por turnos","Colección","JRPG"],
         banner: "./WorldOfFinalFantasy/WOFFF.jpg",
         portada: "./WorldOfFinalFantasy/WOFFL.png"
-        },
-          {
-         id: "TLG",
+    },
+    {
+        id: "TLG",
         titulo: "The Last Guardian",
         anio: "2016",
         plataformas: ["PS4","PS5"],
-        generos: ["Aventura","Puzzle","Plataformas",],
+        generos: ["Aventura","Puzzle","Plataformas"],
         banner: "./TheLastGuardian/TLGF.png",
         portada: "./TheLastGuardian/TLGL.png"
-        },
-         {
-         id: "DCVR",
+    },
+    {
+        id: "DCVR",
         titulo: "Driveclub VR",
         anio: "2016",
         plataformas: ["PSVR"],
-        generos: ["Conducción","Simulación","VR",],
+        generos: ["Conducción","Simulación","VR"],
         banner: "./DriveClubVR/DCVRF.png",
         portada: "./DriveClubVR/DCVRL.png"
-        },
-        {
-         id: "ALN",
+    },
+    {
+        id: "ALN",
         titulo: "Alienation",
         anio: "2016",
         plataformas: ["PSVR"],
-        generos: ["Tactico","Twin-stick shooter","Looter",],
+        generos: ["Tactico","Twin-stick shooter","Looter"],
         banner: "./Alienation/ALNF.png",
         portada: "./Alienation/ALNL.jpg"
-        },
-         {
-         id: "TTC",
+    },
+    {
+        id: "TTC",
         titulo: "The Tomorrow Children",
         anio: "2016",
-         plataformas: ["PS4","PS5"],
-        generos: ["Sandbox","Construcción","Supervivencia",],
+        plataformas: ["PS4","PS5"],
+        generos: ["Sandbox","Construcción","Supervivencia"],
         banner: "./TheTomorrowChildren/TTCF.png",
         portada: "./TheTomorrowChildren/TTCL.png"
-        },
-        {
-         id: "SOTB",
+    },
+    {
+        id: "SOTB",
         titulo: "Shadow of the Beast",
         anio: "2016",
         plataformas: ["PS4","PS5"],
-        generos: ["Hack and slash","Acción","Plataformas",],
+        generos: ["Hack and slash","Acción","Plataformas"],
         banner: "./ShadowoftheBeast/SOTBF.png",
         portada: "./ShadowoftheBeast/SOTBL.png"
-        },
-        {
-         id: "TPVR",
+    },
+    {
+        id: "TPVR",
         titulo: "The Playroom VR",
         anio: "2016",
         plataformas: ["PSVR"],
-        generos: ["VR","Party","Multiplayer",],
+        generos: ["VR","Party","Multiplayer"],
         banner: "./ThePlayroomVR/TPRVRF.png",
         portada: "./ThePlayroomVR/TPRVRL.png"
-        },
-         {
-         id: "BOUND",
+    },
+    {
+        id: "BOUND",
         titulo: "Bound",
         anio: "2016",
         plataformas: ["PS4","PSVR","PS5"],
-        generos: ["Aventura","Plataformas",],
+        generos: ["Aventura","Plataformas"],
         banner: "./Bound/BOUNDF.png",
         portada: "./Bound/BOUNDL.png"
-        },
-         {
-         id: "REZI",
+    },
+    {
+        id: "REZI",
         titulo: "Rez Infinite",
         anio: "2016",
         plataformas: ["PS4","PSVR","PS5","XBOXSERIES","PC","VR","MOBILE"],
-        generos: ["Ritmo","Acción",],
+        generos: ["Ritmo","Acción"],
         banner: "./RezInfinite/REZIF.png",
         portada: "./RezInfinite/REZIL.png"
-        },
-        {
-         id: "GRAVR",
+    },
+    {
+        id: "GRAVR",
         titulo: "Gravity Rush",
         anio: "2012",
-         plataformas: ["PSVITA","PS4","PS5"],
-        generos: ["Aventura","Acción","Sandbox",],
+        plataformas: ["PSVITA","PS4","PS5"],
+        generos: ["Aventura","Acción","Sandbox"],
         banner: "./GravityRush/GRAVRF.png",
         portada: "./GravityRush/GRAVRL.jpg"
-        },
-      
-        {
-         id: "MLB16",
+    },
+    {
+        id: "MLB16",
         titulo: "MLB 16: The Show",
         anio: "2016",
         plataformas: ["PS3","PS4", "PS5"],
         generos: ["Deportes","Simulación"],
         banner: "./MLBTheShow16/MLB16F.png",
         portada: "./MLBTheShow16/MLB16L.jpg"
-        },
-        {
-         id: "HARDR",
+    },
+    {
+        id: "HARDR",
         titulo: "Hardware Rivals",
         anio: "2016",
-         plataformas: ["PS4","PS5"],
-        generos: ["Acción","Conducción","Multiplayer",],
+        plataformas: ["PS4","PS5"],
+        generos: ["Acción","Conducción","Multiplayer"],
         banner: "./HardwareRivals/HARDRF.png",
         portada: "./HardwareRivals/HARDRL.png"
-        },
-         {
-         id: "FARP",
+    },
+    {
+        id: "FARP",
         titulo: "Farpoint",
         anio: "2017",
         plataformas: ["PSVR"],
-        generos: ["FPS","VR","Acción",],
+        generos: ["FPS","VR","Acción"],
         banner: "./Farpoint/FARPF.png",
         portada: "./Farpoint/FARPL.png"
-        },
-         {
-         id: "HZD",
+    },
+    {
+        id: "HZD",
         titulo: "Horizon Zero Dawn",
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["Sandbox","Aventura","Acción",],
+        generos: ["Sandbox","Aventura","Acción"],
         banner: "./HorizonZeroDawn/HZDF.jpg",
         portada: "./HorizonZeroDawn/HZDL.png"
-        },
-         {
-         id: "PERSON5",
+    },
+    {
+        id: "PERSON5",
         titulo: "Persona 5",
         anio: "2016",
         plataformas: ["PS3","PS4","PS5"],
-        generos: ["JRPG","Combate por turnos","Acción",],
+        generos: ["JRPG","Combate por turnos","Acción"],
         banner: "./Persona5/PERSON5F.jpg",
         portada: "./Persona5/PERSON5L.png"
-        },
-           {
-         id: "THEINPAT",
+    },
+    {
+        id: "THEINPAT",
         titulo: "The Inpatient",
         anio: "2018",
         plataformas: ["PSVR"],
-        generos: ["Terror","VR",],
+        generos: ["Terror","VR"],
         banner: "./TheInpatient/THEINPATF.png",
         portada: "./TheInpatient/THEINPATL.png"
-        },
-         {
-         id: "MATTER",
+    },
+    {
+        id: "MATTER",
         titulo: "Matterfall",
         anio: "2017",
         plataformas: ["PS4","PS5"],
-        generos: ["Acción","Arcade",],
+        generos: ["Acción","Arcade"],
         banner: "./Matterfall/MATTERF.png",
         portada: "./Matterfall/MATTERL.png"
-        },
-        {
-         id: "UTLL",
+    },
+    {
+        id: "UTLL",
         titulo: "Uncharted:The Lost Legacy",
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Aventura","Acción","TPS"],
         banner: "./UnchartedTheLostLegacy/UTLLF.png",
         portada: "./UnchartedTheLostLegacy/UTLLL.png"
-},
-{
-         id: "NRA",
+    },
+    {
+        id: "NRA",
         titulo: "NieR Automata",
         anio: "2017",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Acción","RPG","Hack and slash"],
         banner: "./NieRAutomata/NRAF.png",
         portada: "./NieRAutomata/NRAL.png"
-},
-{
-         id: "EVERYG",
+    },
+    {
+        id: "EVERYG",
         titulo: "Everybody's Golf",
         anio: "2017",
         plataformas: ["PS4","PS5"],
-        generos: ["Simulación","Deportes",],
+        generos: ["Simulación","Deportes"],
         banner: "./EverybodysGolf/EVERYGF.jpg",
         portada: "./EverybodysGolf/EVERYGL.jpg"
-},
-{
-         id: "CBNST",
+    },
+    {
+        id: "CBNST",
         titulo: "Crash Bandicoot N. Sane Trilogy",
         anio: "2017",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
-        generos: ["Acción","Plataformas",],
+        generos: ["Acción","Plataformas"],
         banner: "./CrashBandicootNSaneTrilogy/CBNSTF.png",
         portada: "./CrashBandicootNSaneTrilogy/CBNSTL.jpg"
-},
-{
-         id: "GTS",
+    },
+    {
+        id: "GTS",
         titulo: "Gran Turismo Sport",
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Simulación","Deportes","Conducción"],
         banner: "./GranTurismoSport/GTSF.png",
         portada: "./GranTurismoSport/GTSL.png"
-},
-{
-         id: "YAKUZA0",
+    },
+    {
+        id: "YAKUZA0",
         titulo: "Yakuza 0",
         anio: "2015",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Acción","Sandbox","Beat 'em up"],
         banner: "./Yakuza0/YAKUZA0F.png",
         portada: "./Yakuza0/YAKUZA0L.png"
-},
-{
-         id: "WOC",
+    },
+    {
+        id: "WOC",
         titulo: "Wipeout Omega Collection",
         anio: "2017",
         plataformas: ["PS4","PSVR","PS5"],
-        generos: ["Conducción","Acción",],
+        generos: ["Conducción","Acción"],
         banner: "./WipeoutOmegaCollection/WOCF.png",
         portada: "./WipeoutOmegaCollection/WOCL.png"
-},
-{
-         id: "STARA",
+    },
+    {
+        id: "STARA",
         titulo: "Starblood Arena",
         anio: "2017",
         plataformas: ["PSVR"],
         generos: ["Conducción","Acción","VR"],
         banner: "./StarbloodArena/STARAF.png",
         portada: "./StarbloodArena/STARAL.png"
-},
-{
-         id: "DRAWNTD",
+    },
+    {
+        id: "DRAWNTD",
         titulo: "Drawn to Death",
         anio: "2017",
         plataformas: ["PS4"],
         generos: ["TPS","Acción","Multiplayer"],
         banner: "./DrawntoDeath/DRAWNTDF.jpg",
         portada: "./DrawntoDeath/DRAWNTDL.jpg"
-},
-{
-         id: "YAKUZAK",
+    },
+    {
+        id: "YAKUZAK",
         titulo: "Yakuza Kiwami",
         anio: "2017",
         plataformas: ["PS3","PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Sandbox","Beat 'em up"],
         banner: "./YakuzaKiwami/YAKUZAKF.jpg",
         portada: "./YakuzaKiwami/YAKUZAKL.png"
-},
-{
-         id: "GRAVR2",
+    },
+    {
+        id: "GRAVR2",
         titulo: "GravityRush2",
         anio: "2017",
         plataformas: ["PS4","PS5"],
-        generos: ["Aventura","Acción","Sandbox",],
+        generos: ["Aventura","Acción","Sandbox"],
         banner: "./GravityRush2/GRAVR2F.jpg",
         portada: "./GravityRush2/GRAVR2L.png"
-},
-{
-         id: "HIDDA",
+    },
+    {
+        id: "HIDDA",
         titulo: "Hidden Agenda",
         anio: "2017",
         plataformas: ["PS4","PS5"],
-        generos: ["Pelicula interactiva","Suspenso","Aventura narrativa",],
-        banner: "./Juegos/HiddenAgenda/HIDDAF.png",
-        portada: "./Juegos/HiddenAgenda/HIDDAL.jpg"
-},
-{
-         id: "HELLSS",
+        generos: ["Pelicula interactiva","Suspenso","Aventura narrativa"],
+        banner: "./HiddenAgenda/HIDDAF.png",
+        portada: "./HiddenAgenda/HIDDAL.jpg"
+    },
+    {
+        id: "HELLSS",
         titulo: "Hellblade: Senua's Sacrifice",
         anio: "2017",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
-        generos: ["Acción","Terror","Puzzle",],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
+        generos: ["Acción","Terror","Puzzle"],
         banner: "./HellbladeSenuasSacrifice/HELLSSF.jpg",
         portada: "./HellbladeSenuasSacrifice/HELLSSL.png"
-},
-{
-         id: "EDITHF",
+    },
+    {
+        id: "EDITHF",
         titulo: "What Remains of Edith Finch",
         anio: "2017",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
-        generos: ["Aventura narrativa","Puzzle",],
-        banner: "./Juegos/WhatRemainsofEdithFinch/EDITHFF.png",
-        portada: "./Juegos/WhatRemainsofEdithFinch/EDITHFL.png"
-},
-{
-         id: "KNACK2",
+        generos: ["Aventura narrativa","Puzzle"],
+        banner: "./WhatRemainsofEdithFinch/EDITHFF.png",
+        portada: "./WhatRemainsofEdithFinch/EDITHFL.png"
+    },
+    {
+        id: "KNACK2",
         titulo: "Knack 2",
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Plataformas","Aventura","Acción"],
         banner: "./Knack2/KNACK2F.png",
         portada: "./Knack2/KNACK2L.png"
-},
-{
-         id: "PYRE",
+    },
+    {
+        id: "PYRE",
         titulo: "Pyre",
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
         generos: ["RPG","Acción","Aventura"],
         banner: "./Pyre/PYREF.jpg",
         portada: "./Pyre/PYREL.png"
-},
-{
-         id: "ABRM",
+    },
+    {
+        id: "ABRM",
         titulo: "Astro Bot Rescue Mission",
         anio: "2018",
-      plataformas: ["PSVR"],
+        plataformas: ["PSVR"],
         generos: ["Plataformas","VR","Aventura"],
         banner: "./AstroBotRescueMission/ABRMF.png",
         portada: "./AstroBotRescueMission/ABRML.png"
-},
-{
-         id: "YAKUZA6",
+    },
+    {
+        id: "YAKUZA6",
         titulo: "Yakuza 6: The Song of Life",
         anio: "2018",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Acción","Sandbox","Beat 'em up"],
         banner: "./Yakuza6TheSongofLife/YAKUZA6F.png",
         portada: "./Yakuza6TheSongofLife/YAKUZA6L.png"
-},
-{
-         id: "MOSS",
+    },
+    {
+        id: "MOSS",
         titulo: "Moss",
         anio: "2018",
         plataformas: ["PSVR","PSVR2","VR"],
         generos: ["Aventura","Puzzle","Plataformas"],
         banner: "./Moss/MOSSF.png",
         portada: "./Moss/MOSSL.png"
-},
-{
-         id: "GOW2018",
+    },
+    {
+        id: "GOW2018",
         titulo: "God of War (2018)",
         anio: "2018",
         plataformas: ["PS4","PS5","PC"], 
         generos: ["Acción","Hack and Slash","Aventura"],
         banner: "./GodofWar2018/GOW2018F.png",
         portada: "./GodofWar2018/GOW2018L.png"
-},
-{
-         id: "YAKUZAK2",
+    },
+    {
+        id: "YAKUZAK2",
         titulo: "Yakuza Kiwami 2",
         anio: "2018",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Sandbox","Beat 'em up"],
         banner: "./YakuzaKiwami2/YAKUZAK2F.png",
         portada: "./YakuzaKiwami2/YAKUZAK2L.png"
-},
-{
-         id: "DERACINE",
+    },
+    {
+        id: "DERACINE",
         titulo: "Déraciné",
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["Puzzle","VR","Aventura narrativa"],
         banner: "./Deracine/DERACINEF.png",
         portada: "./Deracine/DERACINEL.png"
-},
-{
-         id: "FNSLP",
+    },
+    {
+        id: "FNSLP",
         titulo: "Fist of the North Star: Lost Paradise",
         anio: "2018",
-        plataformas: ["PS4","PS5",], 
+        plataformas: ["PS4","PS5"], 
         generos: ["Beat 'em up","Aventura","Acción"],
         banner: "./FistoftheNorthStarLostParadise/FNSLPF.png",
         portada: "./FistoftheNorthStarLostParadise/FNSLPL.png"
-},
-{
-         id: "SOTCR",
+    },
+    {
+        id: "SOTCR",
         titulo: "Shadow of the Colossus (Remake)",
         anio: "2018",
         plataformas: ["PS4","PS5"], 
         generos: ["Acción","Aventura","Puzzle"],
         banner: "./ShadowoftheColossusRemake/SOTCRF.png",
         portada: "./ShadowoftheColossusRemake/SOTCRL.png"
-},
-{
-         id: "BRAVOT",
+    },
+    {
+        id: "BRAVOT",
         titulo: "Bravo Team",
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["VR","FPS","Acción"],
         banner: "./BravoTeam/BRAVOTF.png",
         portada: "./BravoTeam/BRAVOTL.png"
-},
-{
-         id: "NINOK2",
+    },
+    {
+        id: "NINOK2",
         titulo: "Ni no Kuni II: Revenant Kingdom",
         anio: "2018",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         generos: ["JRPG","Construcción","Acción"],
         banner: "./Ninok2/NINOK2F.png",
         portada: "./Ninok2/NINOK2L.png"
-},
-{
-         id: "DETROTBH",
+    },
+    {
+        id: "DETROTBH",
         titulo: "Detroit: Become Human",
         anio: "2018",
         plataformas: ["PS4","PS5","PC"], 
         generos: ["Pelicula interactiva","Toma de decisiones","Acción"],
         banner: "./DetroitBecomeHuman/DETROTBHF.png",
         portada: "./DetroitBecomeHuman/DETROTBHL.png"
-},
-{
-         id: "TETRISE",
+    },
+    {
+        id: "TETRISE",
         titulo: "Tetris Effect",
         anio: "2018",
         plataformas: ["PS4","PSVR","PS5","PSVR2","XBOXONE","XBOXSERIES","PC","VR"],
         generos: ["Puzzle","Ritmo"],
         banner: "./TetrisEffect/TETRISEF.png",
         portada: "./TetrisEffect/TETRISEL.png"
-},
-{
-         id: "FIREWZH",
+    },
+    {
+        id: "FIREWZH",
         titulo: "Firewall: Zero Hour",
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["Acción","VR","FPS"],
         banner: "./FirewallZeroHour/FIREWZHF.png",
         portada: "./FirewallZeroHour/FIREWZHL.png"
-},
-{
+    },
+    {
         id: "MLB18",
         titulo: "MLB 18: The Show",
         anio: "2018",
@@ -796,8 +790,8 @@ const catalogoJuegos = [
         generos: ["Deportes","Simulación"],
         banner: "./MLB18TheShow/MLB18F.jpg",
         portada: "./MLB18TheShow/MLB18L.jpg"
-     },
-     {
+    },
+    {
         id: "FRANTICS",
         titulo: "Frantics",
         anio: "2018",
@@ -805,8 +799,8 @@ const catalogoJuegos = [
         generos: ["Party","Multiplayer"],
         banner: "./Frantics/FRANTICSF.png",
         portada: "./Frantics/FRANTICSL.png"
-     },
-       {
+    },
+    {
         id: "DFFNT",
         titulo: "Dissidia Final Fantasy NT",
         anio: "2018",
@@ -814,8 +808,8 @@ const catalogoJuegos = [
         generos: ["Peleas","Acción"],
         banner: "./DissidiaFinalFantasyNT/DFFNTF.png",
         portada: "./DissidiaFinalFantasyNT/DFFNTL.png"
-     },
-     {
+    },
+    {
         id: "BLOODYT",
         titulo: "Blood & Truth",
         anio: "2019",
@@ -823,17 +817,17 @@ const catalogoJuegos = [
         generos: ["FPS","Acción","VR"],
         banner: "./BloodyTruth/BLOODYTF.png",
         portada: "./BloodyTruth/BLOODYTL.png"
-     },
-      {
+    },
+    {
         id: "JUDGMENT",
         titulo: "Judgment",
         anio: "2019",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Beat 'em up"],
         banner: "./Judgment/JUDGMENTF.png",
         portada: "./Judgment/JUDGMENTL.png"
-     },
-     {
+    },
+    {
         id: "DAYSGONE",
         titulo: "Days Gone",
         anio: "2019",
@@ -841,8 +835,8 @@ const catalogoJuegos = [
         generos: ["Sandbox","Acción","Supervivencia"],
         banner: "./DaysGone/DAYSGONEF.jpg",
         portada: "./DaysGone/DAYSGONEL.png"
-     },
-      {
+    },
+    {
         id: "EVERYGFVR",
         titulo: "Everybody's Golf VR",
         anio: "2019",
@@ -850,80 +844,80 @@ const catalogoJuegos = [
         generos: ["Deportes","Simulación","VR"],
         banner: "./EverybodysGolfVR/EVERYGFVRF.png",
         portada: "./EverybodysGolfVR/EVERYGFVRL.png"
-     },
-      {
+    },
+    {
         id: "CATFB",
         titulo: "Catherine: Full Body",
         anio: "2019",
-       plataformas: ["PS3","PSVITA","PS4","PS5","XBOX360","XBOXONE","XBOXSERIES ","PC"], 
-        generos: ["Puzzle","Terror",],
+        plataformas: ["PS3","PSVITA","PS4","PS5","XBOX360","XBOXONE","XBOXSERIES ","PC"], 
+        generos: ["Puzzle","Terror"],
         banner: "./CatherineFullBody/CATFBF.png",
         portada: "./CatherineFullBody/CATFBL.png"
-     },
-     {
+    },
+    {
         id: "DEATHSTRA",
         titulo: "Death Stranding",
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["Acción","Aventura","Sandbox",],
+        generos: ["Acción","Aventura","Sandbox"],
         banner: "./DeathStranding/DEATHSTRAF.png",
         portada: "./DeathStranding/DEATHSTRAL.png"
-     },
-     {
+    },
+    {
         id: "GHOSTG",
         titulo: "Ghost Giant",
         anio: "2019",
         plataformas: ["PSVR","VR"],
-        generos: ["Puzzle","VR","Aventura narrativa",],
+        generos: ["Puzzle","VR","Aventura narrativa"],
         banner: "./GhostGiant/GHOSTGF.png",
         portada: "./GhostGiant/GHOSTGL.png"
-     }, 
-      {
+    }, 
+    {
         id: "SHEN3",
         titulo: "Shenmue III ",
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["Acción","Aventura","Simulación",],
+        generos: ["Acción","Aventura","Simulación"],
         banner: "./Shenmue3/SHEN3F.jpg",
         portada: "./Shenmue3/SHEN3L.png"
-     },
-     {
+    },
+    {
         id: "MEDIER",
         titulo: "MediEvil (Remake)",
-         plataformas: ["PS4","PS5"],
+        plataformas: ["PS4","PS5"],
         anio: "2019",
-        generos: ["Acción","Hack and slash","Plataformas",],
+        generos: ["Acción","Hack and slash","Plataformas"],
         banner: "./MediEvilRemake/MEDIERF.jpg",
         portada: "./MediEvilRemake/MEDIERL.png"
-     }, 
-       {
+    }, 
+    {
         id: "GOLEM",
         titulo: "Golem",
         anio: "2019",
         plataformas: ["PSVR"],
-        generos: ["Acción","VR","Aventura",],
+        generos: ["Acción","VR","Aventura"],
         banner: "./Golem/GOLEMF.png",
         portada: "./Golem/GOLEML.png"
-     }, 
-      {
+    }, 
+    {
         id: "CONCRG",
         titulo: "Concrete Genie",
         anio: "2019",
         plataformas: ["PS4","PS5","PSVR"],
-        generos: ["Acción","Puzzle",],
+        generos: ["Acción","Puzzle"],
         banner: "./ConcreteGenie/CONCRGF.jpg",
         portada: "./ConcreteGenie/CONCRGL.png"
-     }, 
-      {
+    }, 
+    {
         id: "EDFIR",
         titulo: "Earth Defense Force: Iron Rain",
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["TPS","Acción",],
+        generos: ["TPS","Acción"],
         banner: "./EarthDefenseForceIronRain/EDFIRF.png",
         portada: "./EarthDefenseForceIronRain/EDFIRL.png"
-     }, 
-      {
+    }, 
+    {
         id: "MLB19",
         titulo: "MLB 19: The Show",
         anio: "2019",
@@ -931,530 +925,521 @@ const catalogoJuegos = [
         generos: ["Deportes","Simulación"],
         banner: "./MLB19TheShow/MLB19F.png",
         portada: "./MLB19TheShow/MLB19L.png"
-     },
-      {
+    },
+    {
         id: "TLOU2",
         titulo: "The Last of Us Part II",
         anio: "2020",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Survival Horror","Aventura","Acción"],
-        banner: "./Juegos/TheLastofUsParte2/TLOU2F.png",
-        portada: "./Juegos/TheLastofUsParte2/TLOU2L.png"
-     },
-     {
+        banner: "./TheLastofUsParte2/TLOU2F.png",
+        portada: "./TheLastofUsParte2/TLOU2L.png"
+    },
+    {
         id: "FINALFVIIR",
         titulo: "Final Fantasy VII Remake",
         anio: "2020",
         plataformas: ["PS4","PS5","XBOXSERIES","SWITCH2","PC"],
         generos: ["Acción","RPG","Aventura"],
-        banner: "./Juegos/FinalFantasyVIIRemake/FINALFVIIRF.png",
-        portada: "./Juegos/FinalFantasyVIIRemake/FINALFVIIRL.png"
-     },
-     {
+        banner: "./FinalFantasyVIIRemake/FINALFVIIRF.png",
+        portada: "./FinalFantasyVIIRemake/FINALFVIIRL.png"
+    },
+    {
         id: "MIMV",
         titulo: "Marvel's Iron Man VR",
         anio: "2020",
-      plataformas: ["PSVR"],
+        plataformas: ["PSVR"],
         generos: ["Acción","Superhero","VR"],
-        banner: "./Juegos/MarvelsIronManVR/MIMVF.png",
-        portada: "./Juegos/MarvelsIronManVR/MIMVL.png"
-     },
-      {
-         id: "PERSON5R",
+        banner: "./MarvelsIronManVR/MIMVF.png",
+        portada: "./MarvelsIronManVR/MIMVL.png"
+    },
+    {
+        id: "PERSON5R",
         titulo: "Persona 5 Royale",
         anio: "2020",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
-        generos: ["JRPG","Combate por turnos","Acción",],
-        banner: "./Juegos/Persona5Royale/PERSON5RF.jpg",
-        portada: "./Juegos/Persona5Royale/PERSON5RL.png"
-        },
-        {
-         id: "GHOSTT",
+        generos: ["JRPG","Combate por turnos","Acción"],
+        banner: "./Persona5Royale/PERSON5RF.jpg",
+        portada: "./Persona5Royale/PERSON5RL.png"
+    },
+    {
+        id: "GHOSTT",
         titulo: "Ghost of Tsushima",
         anio: "2020",
         plataformas: ["PS4","PS5"],
         generos: ["Acción","Aventura","Sandbox"],
-        banner: "./Juegos/Ghostofsushima/GHOSTTF.png",
-        portada: "./Juegos/Ghostofsushima/GHOSTTL.png"
-        },
-   {
+        banner: "./Ghostofsushima/GHOSTTF.png",
+        portada: "./Ghostofsushima/GHOSTTL.png"
+    },
+    {
         id: "NIOH2",
         titulo: "Ni-oh 2",
         anio: "2020",
-         plataformas: ["PS4","PS5","PC"],
+        plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Hack and slash","Soulslike"],
-        banner: "./Juegos/NIOH2/NIOH2F.png",
-        portada: "./Juegos/NIOH2/NIOH2L.png"
-     },
-     {
+        banner: "./NIOH2/NIOH2F.png",
+        portada: "./NIOH2/NIOH2L.png"
+    },
+    {
         id: "SACKBOYABA",
         titulo: "Sackboy:(A Big Adventure)",
         anio: "2020",
-         plataformas: ["PS4","PS5","PC"],
-        generos: ["Plataformas","Aventura",],
-        banner: "./Juegos/SackboyABigAdventure/SACKBOYABAF.jpg",
-        portada: "./Juegos/SackboyABigAdventure/SACKBOYABAL.png"
-     },
-         {
+        plataformas: ["PS4","PS5","PC"],
+        generos: ["Plataformas","Aventura"],
+        banner: "./SackboyABigAdventure/SACKBOYABAF.jpg",
+        portada: "./SackboyABigAdventure/SACKBOYABAL.png"
+    },
+    {
         id: "MLB20",
         titulo: "MLB 20: The Show",
         anio: "2020",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB20TheShow/MLB20F.png",
-        portada: "./Juegos/MLB20TheShow/MLB20L.png"
-     },
-     
-         {
+        banner: "./MLB20TheShow/MLB20F.png",
+        portada: "./MLB20TheShow/MLB20L.png"
+    },
+    {
         id: "13SENAR",
         titulo: "13 Sentinels: Aegis Rim",
         anio: "2020",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2"],
         generos: ["Aventura narrativa","Tactico"],
-        banner: "./Juegos/13SentinelsAegisRim/13SENARF.jpg",
-        portada: "./Juegos/13SentinelsAegisRim/13SENARL.png"
-     },
-     
-         {
+        banner: "./13SentinelsAegisRim/13SENARF.jpg",
+        portada: "./13SentinelsAegisRim/13SENARL.png"
+    },
+    {
         id: "DEMONSSR",
         titulo: "Demon's Souls (Remake)",
         anio: "2020",
         plataformas: ["PS5"],
         generos: ["Soulslike","Acción","RPG"],
-        banner: "./Juegos/DemonsSoulsRemake/DEMONSSRF.jpg",
-        portada: "./Juegos/DemonsSoulsRemake/DEMONSSRL.jpg"
-     },
-              {
+        banner: "./DemonsSoulsRemake/DEMONSSRF.jpg",
+        portada: "./DemonsSoulsRemake/DEMONSSRL.jpg"
+    },
+    {
         id: "GODF",
         titulo: "Godfall",
         anio: "2020",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Multiplayer","Acción","Looter"],
-        banner: "./Juegos/Godfall/GODFF.png",
-        portada: "./Juegos/Godfall/GODFL.png"
-     },
-   
+        banner: "./Godfall/GODFF.png",
+        portada: "./Godfall/GODFL.png"
+    },
     {
         id: "DREAMS",
         titulo: "Dreams",
         anio: "2020",
         plataformas: ["PS4","PS5"],
-        generos: ["Sandbox","Aventura",],
-        banner: "./Juegos/Dreams/DREAMSF.jpg",
-        portada: "./Juegos/Dreams/DREAMSL.png"
-     },
-     {
+        generos: ["Sandbox","Aventura"],
+        banner: "./Dreams/DREAMSF.jpg",
+        portada: "./Dreams/DREAMSL.png"
+    },
+    {
         id: "BUGS",
         titulo: "Bugsnax",
         anio: "2020",
-      plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Colección","Aventura","Puzzle"],
-        banner: "./Juegos/Bugsnax/BUGSF.png",
-        portada: "./Juegos/Bugsnax/BUGSL.png"
-     },
-      {
+        banner: "./Bugsnax/BUGSF.png",
+        portada: "./Bugsnax/BUGSL.png"
+    },
+    {
         id: "ASTROP",
         titulo: "Astro's Playroom",
         anio: "2020",
         plataformas: ["PS5"],
         generos: ["Colección","Aventura","Plataformas"],
-        banner: "./Juegos/AstrosPlayroom/ASTROPSF.jpg",
-        portada: "./Juegos/AstrosPlayroom/ASTROPSL.png"
-     },
-      {
+        banner: "./AstrosPlayroom/ASTROPSF.jpg",
+        portada: "./AstrosPlayroom/ASTROPSL.png"
+    },
+    {
         id: "DEATHL",
         titulo: "Deathloop",
         anio: "2021",
         plataformas: ["PS5","XBOXSERIES","PC"],
         generos: ["FPS","Sigilo","Acción"],
-        banner: "./Juegos/Deathloop/DEATHLF.jpg",
-        portada: "./Juegos/Deathloop/DEATHLL.png"
-     },
+        banner: "./Deathloop/DEATHLF.jpg",
+        portada: "./Deathloop/DEATHLL.png"
+    },
     {
         id: "KENABS",
         titulo: "Kena: Bridge of Spirits",
         anio: "2021",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Plataformas","Aventura","Hack and slash"],
-        banner: "./Juegos/KenaBridgeofSpirits/KENABSF.png",
-        portada: "./Juegos/KenaBridgeofSpirits/KENABSL.png"
-     },
-     {
+        banner: "./KenaBridgeofSpirits/KENABSF.png",
+        portada: "./KenaBridgeofSpirits/KENABSL.png"
+    },
+    {
         id: "RETURNAL",
         titulo: "Returnal",
         anio: "2021",
         plataformas: ["PS5","PC"],
         generos: ["Roguelike","Acción","TPS"],
-        banner: "./Juegos/Returnal/RETURNALF.png",
-        portada: "./Juegos/Returnal/RETURNALL.jpg"
-     },
-      {
+        banner: "./Returnal/RETURNALF.png",
+        portada: "./Returnal/RETURNALL.jpg"
+    },
+    {
         id: "SOLARA",
         titulo: "Solar Ash",
         anio: "2021",
-       plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Plataformas","Acción","Aventura"],
-        banner: "./Juegos/SolarAsh/SOLARAF.jpg",
-        portada: "./Juegos/SolarAsh/SOLARAL.png"
-     },
+        banner: "./SolarAsh/SOLARAF.jpg",
+        portada: "./SolarAsh/SOLARAL.png"
+    },
     {
         id: "CHICORY",
         titulo: "Chicory: A Colorful Tale",
         anio: "2021",
-       plataformas:["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"], 
+        plataformas:["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"], 
         generos: ["Puzzle","Aventura"],
-        banner: "./Juegos/ChicoryaColorfulTale/CHICORYF.jpg",
-        portada: "./Juegos/ChicoryaColorfulTale/CHICORYL.png"
-     },
-   {
+        banner: "./ChicoryaColorfulTale/CHICORYF.jpg",
+        portada: "./ChicoryaColorfulTale/CHICORYL.png"
+    },
+    {
         id: "DESTRUCTIONALL",
         titulo: "Destruction AllStars",
         anio: "2021",
-       plataformas:["PS5"], 
+        plataformas:["PS5"], 
         generos: ["Carreras","Multiplayer","Acción"],
-        banner: "./Juegos/DestructionAllStars/DESTRUCTIONALLF.jpg",
-        portada: "./Juegos/DestructionAllStars/DESTRUCTIONALLL.png"
-     },
-   
-       {
-         id: "GHOSTTD",
+        banner: "./DestructionAllStars/DESTRUCTIONALLF.jpg",
+        portada: "./DestructionAllStars/DESTRUCTIONALLL.png"
+    },
+    {
+        id: "GHOSTTD",
         titulo: "Ghost of Tsushima: Director's Cut",
         anio: "2021",
         plataformas: ["PS5","PC"],
         generos: ["Acción","Aventura","Sandbox"],
-        banner: "./Juegos/GhostofsushimaD/GHOSTTDF.jpg",
-        portada: "./Juegos/GhostofsushimaD/GHOSTTDL.jpg"
-        },
-        {
-         id: "FIST",
+        banner: "./GhostofsushimaD/GHOSTTDF.jpg",
+        portada: "./GhostofsushimaD/GHOSTTDL.jpg"
+    },
+    {
+        id: "FIST",
         titulo: "F.I.S.T.: Forged In Shadow Torch",
         anio: "2021",
         plataformas:["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"], 
         generos: ["Metroidvania","Plataformas","Beat 'em up"],
-        banner: "./Juegos/FIST/FISTF.png",
-        portada: "./Juegos/FIST/FISTL.png"
-        },
-     {
+        banner: "./FIST/FISTF.png",
+        portada: "./FIST/FISTL.png"
+    },
+    {
         id: "DEATHSTRAD",
         titulo: "Death Stranding: Director's Cut",
         anio: "2021",
         plataformas: ["PS5","XBOXSERIES ","PC"],
-        generos: ["Acción","Aventura","Sandbox",],
-        banner: "./Juegos/DeathStrandingDirectorsCut/DEATHSTRADF.jpg",
-        portada: "./Juegos/DeathStrandingDirectorsCut/DEATHSTRADL.png"
-     },
-     {
+        generos: ["Acción","Aventura","Sandbox"],
+        banner: "./DeathStrandingDirectorsCut/DEATHSTRADF.jpg",
+        portada: "./DeathStrandingDirectorsCut/DEATHSTRADL.png"
+    },
+    {
         id: "MOSS2",
         titulo: "Moss: Book II",
         anio: "2022",
         plataformas: ["PSVR","PSVR2 ","VR"],
-        generos: ["Puzzle","Aventura","Plataformas",],
-        banner: "./Juegos/MossBook2/MOSS2F.png",
-        portada: "./Juegos/MossBook2/MOSS2L.jpg"
-     },
-      {
-         id: "HFW",
+        generos: ["Puzzle","Aventura","Plataformas"],
+        banner: "./MossBook2/MOSS2F.png",
+        portada: "./MossBook2/MOSS2L.jpg"
+    },
+    {
+        id: "HFW",
         titulo: "Horizon Forbidden West",
         anio: "2022",
         plataformas: ["PS4","PS5","PC"],
-        generos: ["Sandbox","Aventura","Acción",],
-        banner: "./Juegos/HorizonForbiddenWest/HFWF.jpg",
-        portada: "./Juegos/HorizonForbiddenWest/HFWL.png"
-        },
-          {
-         id: "STRAY",
+        generos: ["Sandbox","Aventura","Acción"],
+        banner: "./HorizonForbiddenWest/HFWF.jpg",
+        portada: "./HorizonForbiddenWest/HFWL.png"
+    },
+    {
+        id: "STRAY",
         titulo: "Stray",
         anio: "2022",
-      plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
-        generos: ["Puzzle","Aventura","Plataformas",],
-        banner: "./Juegos/Stray/STRAYF.png",
-        portada: "./Juegos/Stray/STRAYL.jpg"
-        },
-          {
-         id: "SIFU",
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
+        generos: ["Puzzle","Aventura","Plataformas"],
+        banner: "./Stray/STRAYF.png",
+        portada: "./Stray/STRAYL.jpg"
+    },
+    {
+        id: "SIFU",
         titulo: "Sifu",
         anio: "2022",
-      plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
-        generos: ["Beat 'em up","Acción","Roguelike",],
-        banner: "./Juegos/Sifu/SIFUF.png",
-        portada: "./Juegos/Sifu/SIFUL.png"
-        },
-        {
-         id: "GT7",
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC","MOBILE"],
+        generos: ["Beat 'em up","Acción","Roguelike"],
+        banner: "./Sifu/SIFUF.png",
+        portada: "./Sifu/SIFUL.png"
+    },
+    {
+        id: "GT7",
         titulo: "Gran Turismo 7",
         anio: "2022",
         plataformas: ["PS4","PS5","PSVR2","PC"],
-        generos: ["Conducción","Simulación","Deportes",],
-        banner: "./Juegos/GranTurismo7/GT7F.jpg",
-        portada: "./Juegos/GranTurismo7/GT7L.png"
-        },
-        {
-         id: "GHOSTWIRET",
+        generos: ["Conducción","Simulación","Deportes"],
+        banner: "./GranTurismo7/GT7F.jpg",
+        portada: "./GranTurismo7/GT7L.png"
+    },
+    {
+        id: "GHOSTWIRET",
         titulo: "Ghostwire: Tokyo",
         anio: "2022",
-      plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC",],
-        generos: ["Aventura","Acción","Terror",],
-        banner: "./Juegos/GhostwireTokyo/GHOSTWIRETF.jpg",
-        portada: "./Juegos/GhostwireTokyo/GHOSTWIRETL.jpg"
-        },
-        {
-         id: "BABYLONSF",
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
+        generos: ["Aventura","Acción","Terror"],
+        banner: "./GhostwireTokyo/GHOSTWIRETF.jpg",
+        portada: "./GhostwireTokyo/GHOSTWIRETL.jpg"
+    },
+    {
+        id: "BABYLONSF",
         titulo: "Babylon's Fall",
         anio: "2022",
-      plataformas: ["PS4","PS5","PC",],
-        generos: ["Multiplayer","Acción","Looter",],
-        banner: "./Juegos/BabylonsFall/BABYLONSFF.png",
-        portada: "./Juegos/BabylonsFall/BABYLONSFL.png"
-        },
-        {
+        plataformas: ["PS4","PS5","PC"],
+        generos: ["Multiplayer","Acción","Looter"],
+        banner: "./BabylonsFall/BABYLONSFF.png",
+        portada: "./BabylonsFall/BABYLONSFL.png"
+    },
+    {
         id: "MLB21",
         titulo: "MLB 21: The Show",
         anio: "2021",
-        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC",],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB21TheShow/MLB21F.png",
-        portada: "./Juegos/MLB21TheShow/MLB21L.jpg"
-     },
-      {
+        banner: "./MLB21TheShow/MLB21F.png",
+        portada: "./MLB21TheShow/MLB21L.jpg"
+    },
+    {
         id: "MLB22",
         titulo: "MLB 22: The Show",
         anio: "2022",
-        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC",],
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB22TheShow/MLB22F.png",
-        portada: "./Juegos/MLB22TheShow/MLB22L.png"
-     },
-      {
-         id: "TLOUP1",
+        banner: "./MLB22TheShow/MLB22F.png",
+        portada: "./MLB22TheShow/MLB22L.png"
+    },
+    {
+        id: "TLOUP1",
         titulo: "The Last Of Us Part I",
         anio: "2022",
         plataformas: ["PS5","PC"],
         generos: ["Survival Horror","Aventura","Acción"],
-        banner: "./Juegos/TheLastOfUsPart1/TLOUP1F.jpg",
-        portada: "./Juegos/TheLastOfUsPart1/TLOUP1L.png"
-     },
-      {
-         id: "TCHIA",
+        banner: "./TheLastOfUsPart1/TLOUP1F.jpg",
+        portada: "./TheLastOfUsPart1/TLOUP1L.png"
+    },
+    {
+        id: "TCHIA",
         titulo: "Tchia",
         anio: "2024",
-        plataformas: ["PS4","PS5","XBOXSERIES","SWITCH","SWITCH2","PC",],
+        plataformas: ["PS4","PS5","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Aventura","Sandbox","Puzzle"],
-        banner: "./Juegos/Tchia/TCHIAF.png",
-        portada: "./Juegos/Tchia/TCHIAL.jpg"
-     },
-     {
-         id: "VALKYRIEE",
+        banner: "./Tchia/TCHIAF.png",
+        portada: "./Tchia/TCHIAL.jpg"
+    },
+    {
+        id: "VALKYRIEE",
         titulo: "Valkyrie Elysium",
         anio: "2022",
-        plataformas: ["PS4","PS5","PC",],
+        plataformas: ["PS4","PS5","PC"],
         generos: ["Hack and Slash","RPG","Acción"],
-        banner: "./Juegos/ValkyrieElysium/VALKYRIEEF.png",
-        portada: "./Juegos/ValkyrieElysium/VALKYRIEEL.png",
-     },
-     {
-         id: "HCOTM",
-         titulo: "Horizon Call of the Mountain",
-         anio: "2023",
-         plataformas: ["PSVR2"],
-         generos: ["Aventura","VR","Acción"],
-         banner: "./Juegos/HorizonCallOfTheMountain/HCOTMF.png",
-         portada: "./Juegos/HorizonCallOfTheMountain/HCOTML.jpg"
-      },
-      {
-         id: "FCXVI",
-         titulo: "Final Fantasy XVI",
-         anio: "2023",
-         plataformas: ["PS5","PC"],
-         generos: ["RPG","Hack and slash","Acción"],
-         banner: "./Juegos/FinalFantasyXVI/FCXVIF.png",
-         portada: "./Juegos/FinalFantasyXVI/FCXVIL.png"
-      },
-       {
-         id: "FORSPOKEN",
-         titulo: "Forspoken",
-         anio: "2023",
-         plataformas: ["PS5","PC"],
-         generos: ["RPG","Parkour","Sandbox"],
-         banner: "./Juegos/Forspoken/FORSPOKENF.png",
-         portada: "./Juegos/Forspoken/FORSPOKENL.jpg"
-      },
-      {
-         id: "SYNAPSE",
-         titulo: "Synapse",
-         anio: "2023",
-         plataformas: ["PSVR2"],
-         generos: ["FPS","Roguelike","VR"],
-         banner: "./Juegos/Synapse/SYNAPSEF.jpg",
-         portada: "./Juegos/Synapse/SYNAPSEL.jpg"
-      },
-       {
-         id: "HUMANITY",
-         titulo: "Humanity",
-         anio: "2023",
-         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC",],
-         generos: ["Puzzle","Estrategia","Plataformas"],
-         banner: "./Juegos/Humanity/HUMANITYF.png",
-         portada: "./Juegos/Humanity/HUMANITYL.png"
-      },
-      {
-         id: "SALTTF",
-         titulo: "Season: A Letter to the Future",
-         anio: "2023",
-         plataformas: ["PS4","PS5","PC",],
-         generos: ["Aventura narrativa","Puzzle"],
-         banner: "./Juegos/SeasonALettertotheFuture/SALTTFF.jpg",
-         portada: "./Juegos/SeasonALettertotheFuture/SALTTFL.jpg"
-      },
-      {
-         id: "TDPSVRF",
-         titulo: "The Dark Pictures: Switchback VR",
-         anio: "2023",
-         plataformas: ["PSVR2"],
-         generos: ["Terror","VR","Shooter"],
-         banner: "./Juegos/TheDarkPicturesSwitchbackVR/TDPSVRF.png",
-         portada: "./Juegos/TheDarkPicturesSwitchbackVR/TDPSVRL.png"
-      },
-       {
-         id: "ETERNIGHTS",
-         titulo: "Eternights",
-         anio: "2023",
-         plataformas: ["PS4","PS5","PC",],
-         generos: ["Hack and slash","Acción"],
-         banner: "./Juegos/ETERNIGHTS/ETERNIGHTSF.png",
-         portada: "./Juegos/ETERNIGHTS/ETERNIGHTSL.png"
-      },
-      {
-         id: "FFVIIREBIRTH",
-         titulo: "Final Fantasy VII Rebirth",
-         anio: "2024",
-         plataformas: ["PS5","XBOXSERIES","SWITCH2","PC",],
-         generos: ["Acción","RPG","Aventura"],
-         banner: "./Juegos/FinalFantasyVIIR/FFVIIREBIRTHF.png",
-         portada: "./Juegos/FinalFantasyVIIR/FFVIIREBIRTHL.png"
-      },
-      {
-         id: "ASTROBOT",
-         titulo: "Astro Bot",
-         anio: "2024",
-         plataformas: ["PS5"],
-         generos: ["Plataformas","Acción","Aventura"],
-         banner: "./Juegos/Astrobot/ASTROBOTF.png",
-         portada: "./Juegos/Astrobot/ASTROBOTL.png"
-      },
-      {
-         id: "STELLARBLADE",
-         titulo: "Stellar Blade",
-         anio: "2024",
-         plataformas: ["PS5","PC"],
-         generos: ["Hack and slash","Acción","Aventura"],
-         banner: "./Juegos/StellarBlade/STELLARBLF.png",
-         portada: "./Juegos/StellarBlade/STELLARBLL.png"
-      },
-      {
-         id: "ROTR",
-         titulo: "Rise of the Ronin",
-         anio: "2024",
-         plataformas: ["PS5","PC"],
-         generos: ["RPG","Acción","Sandbox"],
-         banner: "./Juegos/RiseoftheRonin/ROTRF.png",
-         portada: "./Juegos/RiseoftheRonin/ROTRL.png"
-      
-      },
-      {
+        banner: "./ValkyrieElysium/VALKYRIEEF.png",
+        portada: "./ValkyrieElysium/VALKYRIEEL.png"
+    },
+    {
+        id: "HCOTM",
+        titulo: "Horizon Call of the Mountain",
+        anio: "2023",
+        plataformas: ["PSVR2"],
+        generos: ["Aventura","VR","Acción"],
+        banner: "./HorizonCallOfTheMountain/HCOTMF.png",
+        portada: "./HorizonCallOfTheMountain/HCOTML.jpg"
+    },
+    {
+        id: "FCXVI",
+        titulo: "Final Fantasy XVI",
+        anio: "2023",
+        plataformas: ["PS5","PC"],
+        generos: ["RPG","Hack and slash","Acción"],
+        banner: "./FinalFantasyXVI/FCXVIF.png",
+        portada: "./FinalFantasyXVI/FCXVIL.png"
+    },
+    {
+        id: "FORSPOKEN",
+        titulo: "Forspoken",
+        anio: "2023",
+        plataformas: ["PS5","PC"],
+        generos: ["RPG","Parkour","Sandbox"],
+        banner: "./Forspoken/FORSPOKENF.png",
+        portada: "./Forspoken/FORSPOKENL.jpg"
+    },
+    {
+        id: "SYNAPSE",
+        titulo: "Synapse",
+        anio: "2023",
+        plataformas: ["PSVR2"],
+        generos: ["FPS","Roguelike","VR"],
+        banner: "./Synapse/SYNAPSEF.jpg",
+        portada: "./Synapse/SYNAPSEL.jpg"
+    },
+    {
+        id: "HUMANITY",
+        titulo: "Humanity",
+        anio: "2023",
+        plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
+        generos: ["Puzzle","Estrategia","Plataformas"],
+        banner: "./Humanity/HUMANITYF.png",
+        portada: "./Humanity/HUMANITYL.png"
+    },
+    {
+        id: "SALTTF",
+        titulo: "Season: A Letter to the Future",
+        anio: "2023",
+        plataformas: ["PS4","PS5","PC"],
+        generos: ["Aventura narrativa","Puzzle"],
+        banner: "./SeasonALettertotheFuture/SALTTFF.jpg",
+        portada: "./SeasonALettertotheFuture/SALTTFL.jpg"
+    },
+    {
+        id: "TDPSVRF",
+        titulo: "The Dark Pictures: Switchback VR",
+        anio: "2023",
+        plataformas: ["PSVR2"],
+        generos: ["Terror","VR","Shooter"],
+        banner: "./TheDarkPicturesSwitchbackVR/TDPSVRF.png",
+        portada: "./TheDarkPicturesSwitchbackVR/TDPSVRL.png"
+    },
+    {
+        id: "ETERNIGHTS",
+        titulo: "Eternights",
+        anio: "2023",
+        plataformas: ["PS4","PS5","PC"],
+        generos: ["Hack and slash","Acción"],
+        banner: "./ETERNIGHTS/ETERNIGHTSF.png",
+        portada: "./ETERNIGHTS/ETERNIGHTSL.png"
+    },
+    {
+        id: "FFVIIREBIRTH",
+        titulo: "Final Fantasy VII Rebirth",
+        anio: "2024",
+        plataformas: ["PS5","XBOXSERIES","SWITCH2","PC"],
+        generos: ["Acción","RPG","Aventura"],
+        banner: "./FinalFantasyVIIR/FFVIIREBIRTHF.png",
+        portada: "./FinalFantasyVIIR/FFVIIREBIRTHL.png"
+    },
+    {
+        id: "ASTROBOT",
+        titulo: "Astro Bot",
+        anio: "2024",
+        plataformas: ["PS5"],
+        generos: ["Plataformas","Acción","Aventura"],
+        banner: "./Astrobot/ASTROBOTF.png",
+        portada: "./Astrobot/ASTROBOTL.png"
+    },
+    {
+        id: "STELLARBLADE",
+        titulo: "Stellar Blade",
+        anio: "2024",
+        plataformas: ["PS5","PC"],
+        generos: ["Hack and slash","Acción","Aventura"],
+        banner: "./StellarBlade/STELLARBLF.png",
+        portada: "./StellarBlade/STELLARBLL.png"
+    },
+    {
+        id: "ROTR",
+        titulo: "Rise of the Ronin",
+        anio: "2024",
+        plataformas: ["PS5","PC"],
+        generos: ["RPG","Acción","Sandbox"],
+        banner: "./RiseoftheRonin/ROTRF.png",
+        portada: "./RiseoftheRonin/ROTRL.png"
+    },
+    {
         id: "TLOU2R",
         titulo: "The Last of Us Part II Remastered",
         anio: "2024",
         plataformas: ["PS5","PC"],
         generos: ["Survival Horror","Aventura","Acción"],
-        banner: "./Juegos/TheLastofUsParte2R/TLOU2RF.jpg",
-        portada: "./Juegos/TheLastofUsParte2R/TLOU2RL.jpg"
-     },
-     {
+        banner: "./TheLastofUsParte2R/TLOU2RF.jpg",
+        portada: "./TheLastofUsParte2R/TLOU2RL.jpg"
+    },
+    {
         id: "SH2R",
         titulo: "Silent Hill 2 (Remake)",
         anio: "2024",
         plataformas: ["PS5","XBOXSERIES","PC"],
         generos: ["Survival Horror","Terror","Puzzle"],
-        banner: "./Juegos/SilentHill2R/SH2RF.jpg",
-        portada: "./Juegos/SilentHill2R/SH2RL.jpg"
-     },
-     {
+        banner: "./SilentHill2R/SH2RF.jpg",
+        portada: "./SilentHill2R/SH2RL.jpg"
+    },
+    {
         id: "BLACKMYTHW",
         titulo: "Black Myth: Wukong",
         anio: "2024",
         plataformas: ["PS5","XBOXSERIES","PC"],
         generos: ["Hack and slash","Acción","RPG"],
-        banner: "./Juegos/BlackMythWukong/BLACKMYTHWF.png",
-        portada: "./Juegos/BlackMythWukong/BLACKMYTHWL.png"
-     },
-     {
+        banner: "./BlackMythWukong/BLACKMYTHWF.png",
+        portada: "./BlackMythWukong/BLACKMYTHWL.png"
+    },
+    {
         id: "GRANBLUEFR",
         titulo: "Granblue Fantasy: Relink",
         anio: "2024",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Multiplayer","Acción","RPG"],
-        banner: "./Juegos/GranblueFantasyRelink/GRANBLUEFRF.png",
-        portada: "./Juegos/GranblueFantasyRelink/GRANBLUEFRL.png"
-     },
-      {
+        banner: "./GranblueFantasyRelink/GRANBLUEFRF.png",
+        portada: "./GranblueFantasyRelink/GRANBLUEFRL.png"
+    },
+    {
         id: "PACIFICDRIVE",
         titulo: "Pacific Drive",
         anio: "2024",
         plataformas: ["PS5","PC"],
         generos: ["Supervivencia","Conducción","Roguelike"],
-        banner: "./Juegos/PacificDrive/PACIFICDRF.png",
-        portada: "./Juegos/PacificDrive/PACIFICDRL.jpg"
-     },
-      {
+        banner: "./PacificDrive/PACIFICDRF.png",
+        portada: "./PacificDrive/PACIFICDRL.jpg"
+    },
+    {
         id: "HELLDIVERS2",
         titulo: "Helldivers 2",
         anio: "2024",
         plataformas: ["PS5","XBOXSERIES","PC"],
         generos: ["TPS","Acción","Multiplayer"],
-        banner: "./Juegos/Helldivers2/HELLDIVERS2F.png",
-        portada: "./Juegos/Helldivers2/HELLDIVERS2L.jpg"
-     },
-      {
+        banner: "./Helldivers2/HELLDIVERS2F.png",
+        portada: "./Helldivers2/HELLDIVERS2L.jpg"
+    },
+    {
         id: "FOAMSTARS",
         titulo: "Foamstars",
         anio: "2024",
         plataformas: ["PS4","PS5"],
         generos: ["TPS","Party","Multiplayer"],
-        banner: "./Juegos/Foamstars/FOAMSTARSF.png",
-        portada: "./Juegos/Foamstars/FOAMSTARSL.png"
-     },
-     {
+        banner: "./Foamstars/FOAMSTARSF.png",
+        portada: "./Foamstars/FOAMSTARSL.png"
+    },
+    {
         id: "CONCORD",
         titulo: "Concord",
         anio: "2024",
         plataformas: ["PS5","PC"],
         generos: ["FPS","Acción","Multiplayer"],
-        banner: "./Juegos/Concord/CONCORDF.png",
-        portada: "./Juegos/Concord/CONCORDL.png"
-     },
-      {
+        banner: "./Concord/CONCORDF.png",
+        portada: "./Concord/CONCORDL.png"
+    },
+    {
         id: "METROA",
         titulo: "Metro Awakening",
         anio: "2025",
         plataformas: ["PSVR2","VR"],
         generos: ["FPS","Survival horror","Sigilo"],
-        banner: "./Juegos/MetroAwakening/METROAF.jpg",
-        portada: "./Juegos/MetroAwakening/METROAL.png"
-     },
-     {
+        banner: "./MetroAwakening/METROAF.jpg",
+        portada: "./MetroAwakening/METROAL.png"
+    },
+    {
         id: "MONSTERHW",
         titulo: "Monster Hunter Wilds",
         anio: "2025",
-      plataformas: ["PS5","XBOXSERIES","PC"],
+        plataformas: ["PS5","XBOXSERIES","PC"],
         generos: ["Acción","RPG","Multiplayer"],
-        banner: "./Juegos/MonsterHunterWilds/MONSTERHWF.png",
-        portada: "./Juegos/MonsterHunterWilds/MONSTERHWL.png"
-     },
-       
-      ];
-
-       
-        
+        banner: "./MonsterHunterWilds/MONSTERHWF.png",
+        portada: "./MonsterHunterWilds/MONSTERHWL.png"
+    }
+];
    
      
 
