@@ -11,109 +11,6 @@
     <style>
         body { margin: 0; padding: 0; background-color: #0d0d0d; color: white; font-family: 'Inter', 'Arial', sans-serif; overflow-x: hidden; }
 
-        .topbar-detalle {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 950;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 24px;
-            background: linear-gradient(to bottom, rgba(13, 13, 13, 0.92), rgba(13, 13, 13, 0.35));
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            pointer-events: none;
-        }
-        .topbar-detalle > * { pointer-events: auto; }
-        .topbar-brand-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            background-color: rgba(20, 20, 20, 0.85);
-            border: 1px solid #2b2b2b;
-            padding: 7px 14px;
-            border-radius: 12px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-        .topbar-brand-link:hover { border-color: #E50914; transform: translateY(-1px); }
-        .topbar-brand-link img { height: 24px; width: auto; display: block; }
-
-        .sv-drawer-detalle {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            width: 280px;
-            max-width: 85vw;
-            background-color: #0f0f0f;
-            border-right: 1px solid #222;
-            padding: 28px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            box-sizing: border-box;
-            z-index: 1100;
-            overflow-y: auto;
-            transform: translateX(-100%);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .sv-drawer-detalle.sv-open {
-            transform: translateX(0);
-            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.85);
-        }
-        .drawer-header-detalle {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .btn-menu-drawer {
-            background-color: #990000;
-            color: white;
-            text-align: center;
-            padding: 12px 14px;
-            border-radius: 16px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            transition: all 0.25s ease;
-            display: block;
-            border: none;
-            cursor: pointer;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .btn-menu-drawer:hover {
-            background-color: #E50914;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(229, 9, 20, 0.4);
-        }
-        .btn-logout-drawer {
-            background-color: #000000;
-            color: #E50914;
-            text-align: center;
-            padding: 12px;
-            border-radius: 16px;
-            font-weight: bold;
-            font-size: 14px;
-            margin-top: auto;
-            border: 1px solid #E50914;
-            transition: all 0.25s ease;
-            display: block;
-            cursor: pointer;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .btn-logout-drawer:hover { background-color: #E50914; color: white; }
-
         .banner {
             width: 100%;
             height: 350px;
@@ -618,18 +515,7 @@
             vertical-align: middle;
         }
 
-        @media screen and (max-width: 900px) {
-            .sv-offcanvas-toggle { display: inline-flex; }
-            .sv-offcanvas-close { display: inline-flex; }
-        }
-
         @media screen and (max-width: 768px) {
-            .topbar-detalle {
-                padding: 10px 14px;
-            }
-            .topbar-brand-link span {
-                display: none;
-            }
             .banner {
                 width: 100%;
                 height: 210px;
@@ -778,43 +664,6 @@
     </style>
 </head>
 <body>
-    <div id="sv-offcanvas-backdrop" class="sv-offcanvas-backdrop" aria-hidden="true"></div>
-
-    <aside id="sv-drawer" class="sv-drawer sv-drawer-detalle" aria-label="Menú de navegación">
-        <div class="drawer-header-detalle">
-            <a href="./dashboard.html" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; font-weight: 800; font-size: 15px;">
-                <img src="./LogoSV.png" alt="ScoreVault" style="height: 28px;">
-                <span>ScoreVault</span>
-            </a>
-            <button type="button" id="sv-offcanvas-close" class="sv-offcanvas-close" aria-label="Cerrar menú">×</button>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <a href="./dashboard.html" class="btn-menu-drawer">Menú Principal</a>
-            <a href="./catalogo.html" class="btn-menu-drawer">Catálogo</a>
-            <a href="./guardados.html" class="btn-menu-drawer">Mi Lista</a>
-            <a href="./comunidad.html" class="btn-menu-drawer">Comunidad</a>
-            <a href="./misresenas.html" class="btn-menu-drawer">Mis Reseñas</a>
-            <a href="./miperfil.html" class="btn-menu-drawer">Mi Perfil</a>
-        </div>
-
-        <button type="button" id="btn-logout-drawer" class="btn-logout-drawer">Cerrar Sesión</button>
-    </aside>
-
-    <header class="topbar-detalle">
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <button type="button" id="sv-offcanvas-toggle" class="sv-offcanvas-toggle" aria-controls="sv-drawer" aria-expanded="false">
-                <span aria-hidden="true">☰</span>
-                <span>Menú</span>
-            </button>
-            <a href="./dashboard.html" class="topbar-brand-link">
-                <img src="./LogoSV.png" alt="ScoreVault">
-                <span>ScoreVault</span>
-            </a>
-        </div>
-        <a href="./catalogo.html" class="topbar-brand-link" style="font-size: 12.5px;">← Catálogo</a>
-    </header>
-
     <div id="game-banner" class="banner"></div>
 
     <main class="main-container">
@@ -907,45 +756,6 @@
 
     <script src="./datos.js"></script>
     <script>
-        function configurarOffcanvas() {
-            const drawer = document.getElementById('sv-drawer');
-            const backdrop = document.getElementById('sv-offcanvas-backdrop');
-            const btnToggle = document.getElementById('sv-offcanvas-toggle');
-            const btnClose = document.getElementById('sv-offcanvas-close');
-            if (!drawer || !backdrop || !btnToggle) return;
-
-            function abrir() {
-                drawer.classList.add('sv-open');
-                backdrop.classList.add('show');
-                document.body.classList.add('sv-offcanvas-lock');
-                btnToggle.setAttribute('aria-expanded', 'true');
-            }
-
-            function cerrar() {
-                drawer.classList.remove('sv-open');
-                backdrop.classList.remove('show');
-                document.body.classList.remove('sv-offcanvas-lock');
-                btnToggle.setAttribute('aria-expanded', 'false');
-            }
-
-            btnToggle.addEventListener('click', () => {
-                if (drawer.classList.contains('sv-open')) cerrar();
-                else abrir();
-            });
-
-            if (btnClose) btnClose.addEventListener('click', cerrar);
-            backdrop.addEventListener('click', cerrar);
-            drawer.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', cerrar));
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && drawer.classList.contains('sv-open')) cerrar();
-            });
-
-            window.addEventListener('resize', () => {
-                if (window.innerWidth > 900 && drawer.classList.contains('sv-open')) cerrar();
-            });
-        }
-
         function configurarTooltipsMovil() {
             const wraps = document.querySelectorAll('.rank-tooltip-wrap');
             wraps.forEach(wrap => {
@@ -1434,16 +1244,7 @@
         }
 
         window.onload = async () => {
-            configurarOffcanvas();
             configurarTooltipsMovil();
-
-            const btnLogoutDrawer = document.getElementById('btn-logout-drawer');
-            if (btnLogoutDrawer) {
-                btnLogoutDrawer.addEventListener('click', () => {
-                    localStorage.clear();
-                    window.location.href = "login.html";
-                });
-            }
 
             if (!usuarioActual) return;
 
