@@ -488,8 +488,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PSVR"],
         generos: ["FPS","VR","Acción",],
-        banner: "./Juegos/Farpoint/FARPF.png",
-        portada: "./Juegos/Farpoint/FARPL.png"
+        banner: "./Farpoint/FARPF.png",
+        portada: "./Farpoint/FARPL.png"
         },
          {
          id: "HZD",
@@ -497,8 +497,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Sandbox","Aventura","Acción",],
-        banner: "./Juegos/HorizonZeroDawn/HZDF.jpg",
-        portada: "./Juegos/HorizonZeroDawn/HZDL.png"
+        banner: "./HorizonZeroDawn/HZDF.jpg",
+        portada: "./HorizonZeroDawn/HZDL.png"
         },
          {
          id: "PERSON5",
@@ -506,8 +506,8 @@ const catalogoJuegos = [
         anio: "2016",
         plataformas: ["PS3","PS4","PS5"],
         generos: ["JRPG","Combate por turnos","Acción",],
-        banner: "./Juegos/Persona5/PERSON5F.jpg",
-        portada: "./Juegos/Persona5/PERSON5L.png"
+        banner: "./Persona5/PERSON5F.jpg",
+        portada: "./Persona5/PERSON5L.png"
         },
            {
          id: "THEINPAT",
@@ -515,8 +515,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["Terror","VR",],
-        banner: "./Juegos/TheInpatient/THEINPATF.png",
-        portada: "./Juegos/TheInpatient/THEINPATL.png"
+        banner: "./TheInpatient/THEINPATF.png",
+        portada: "./TheInpatient/THEINPATL.png"
         },
          {
          id: "MATTER",
@@ -524,8 +524,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Acción","Arcade",],
-        banner: "./Juegos/Matterfall/MATTERF.png",
-        portada: "./Juegos/Matterfall/MATTERL.png"
+        banner: "./Matterfall/MATTERF.png",
+        portada: "./Matterfall/MATTERL.png"
         },
         {
          id: "UTLL",
@@ -533,8 +533,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Aventura","Acción","TPS"],
-        banner: "./Juegos/UnchartedTheLostLegacy/UTLLF.png",
-        portada: "./Juegos/UnchartedTheLostLegacy/UTLLL.png"
+        banner: "./UnchartedTheLostLegacy/UTLLF.png",
+        portada: "./UnchartedTheLostLegacy/UTLLL.png"
 },
 {
          id: "NRA",
@@ -542,8 +542,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Acción","RPG","Hack and slash"],
-        banner: "./Juegos/NieRAutomata/NRAF.png",
-        portada: "./Juegos/NieRAutomata/NRAL.png"
+        banner: "./NieRAutomata/NRAF.png",
+        portada: "./NieRAutomata/NRAL.png"
 },
 {
          id: "EVERYG",
@@ -551,8 +551,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Simulación","Deportes",],
-        banner: "./Juegos/EverybodysGolf/EVERYGF.jpg",
-        portada: "./Juegos/EverybodysGolf/EVERYGL.jpg"
+        banner: "./EverybodysGolf/EVERYGF.jpg",
+        portada: "./EverybodysGolf/EVERYGL.jpg"
 },
 {
          id: "CBNST",
@@ -560,8 +560,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Acción","Plataformas",],
-        banner: "./Juegos/CrashBandicootNSaneTrilogy/CBNSTF.png",
-        portada: "./Juegos/CrashBandicootNSaneTrilogy/CBNSTL.jpg"
+        banner: "./CrashBandicootNSaneTrilogy/CBNSTF.png",
+        portada: "./CrashBandicootNSaneTrilogy/CBNSTL.jpg"
 },
 {
          id: "GTS",
@@ -569,8 +569,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Simulación","Deportes","Conducción"],
-        banner: "./Juegos/GranTurismoSport/GTSF.png",
-        portada: "./Juegos/GranTurismoSport/GTSL.png"
+        banner: "./GranTurismoSport/GTSF.png",
+        portada: "./GranTurismoSport/GTSL.png"
 },
 {
          id: "YAKUZA0",
@@ -578,8 +578,8 @@ const catalogoJuegos = [
         anio: "2015",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Acción","Sandbox","Beat 'em up"],
-        banner: "./Juegos/Yakuza0/YAKUZA0F.png",
-        portada: "./Juegos/Yakuza0/YAKUZA0L.png"
+        banner: "./Yakuza0/YAKUZA0F.png",
+        portada: "./Yakuza0/YAKUZA0L.png"
 },
 {
          id: "WOC",
@@ -587,8 +587,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PSVR","PS5"],
         generos: ["Conducción","Acción",],
-        banner: "./Juegos/WipeoutOmegaCollection/WOCF.png",
-        portada: "./Juegos/WipeoutOmegaCollection/WOCL.png"
+        banner: "./WipeoutOmegaCollection/WOCF.png",
+        portada: "./WipeoutOmegaCollection/WOCL.png"
 },
 {
          id: "STARA",
@@ -596,8 +596,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PSVR"],
         generos: ["Conducción","Acción","VR"],
-        banner: "./Juegos/StarbloodArena/STARAF.png",
-        portada: "./Juegos/StarbloodArena/STARAL.png"
+        banner: "./StarbloodArena/STARAF.png",
+        portada: "./StarbloodArena/STARAL.png"
 },
 {
          id: "DRAWNTD",
@@ -605,8 +605,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4"],
         generos: ["TPS","Acción","Multiplayer"],
-        banner: "./Juegos/DrawntoDeath/DRAWNTDF.jpg",
-        portada: "./Juegos/DrawntoDeath/DRAWNTDL.jpg"
+        banner: "./DrawntoDeath/DRAWNTDF.jpg",
+        portada: "./DrawntoDeath/DRAWNTDL.jpg"
 },
 {
          id: "YAKUZAK",
@@ -614,8 +614,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS3","PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Sandbox","Beat 'em up"],
-        banner: "./Juegos/YakuzaKiwami/YAKUZAKF.jpg",
-        portada: "./Juegos/YakuzaKiwami/YAKUZAKL.png"
+        banner: "./YakuzaKiwami/YAKUZAKF.jpg",
+        portada: "./YakuzaKiwami/YAKUZAKL.png"
 },
 {
          id: "GRAVR2",
@@ -623,8 +623,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Aventura","Acción","Sandbox",],
-        banner: "./Juegos/GravityRush2/GRAVR2F.jpg",
-        portada: "./Juegos/GravityRush2/GRAVR2L.png"
+        banner: "./GravityRush2/GRAVR2F.jpg",
+        portada: "./GravityRush2/GRAVR2L.png"
 },
 {
          id: "HIDDA",
