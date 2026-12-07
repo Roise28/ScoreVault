@@ -44,7 +44,7 @@
             flex-direction: column;
             height: fit-content;
         }
-
+        
         .game-card:hover {
             transform: translateY(-8px);
             border-color: #555;
@@ -72,7 +72,6 @@
 
         .game-info { padding: 16px 18px; background-color: #111; }
         .game-info h3 { margin: 0; color: white; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
-        .game-year-sub { display: block; color: #888; font-size: 12px; font-weight: 600; margin-top: 4px; }
 
         .topbar-dashboard { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; gap: 16px; flex-wrap: wrap; max-width: 1000px; margin-left: auto; margin-right: auto; }
         .topbar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -143,8 +142,8 @@
                 padding: 16px 14px 32px 14px;
             }
             .topbar-dashboard {
-                margin-bottom: 12px;
-                gap: 8px;
+                margin-bottom: 14px;
+                gap: 10px;
                 flex-direction: column;
                 align-items: stretch;
             }
@@ -152,7 +151,7 @@
                 width: 100%;
                 flex-direction: column;
                 align-items: stretch;
-                gap: 8px;
+                gap: 10px;
             }
             .topbar-header-row {
                 width: 100%;
@@ -163,59 +162,37 @@
                 height: 32px;
             }
             .topbar-section-label {
-                font-size: 11.5px;
-                letter-spacing: 1.6px;
-                color: #999;
+                font-size: 12px;
+                letter-spacing: 1.5px;
+                color: #888;
             }
 
             .destacados-grid {
-                display: flex;
-                flex-direction: row;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                padding: 2px 2px 8px 2px;
             }
-            .destacados-grid::-webkit-scrollbar {
-                display: none;
-            }
-            .destacados-grid .game-card,
             .destacados-grid .game-card:nth-child(3) {
-                flex: 0 0 46%;
-                max-width: 46%;
-                width: 46%;
-                grid-column: auto;
-                justify-self: auto;
-                scroll-snap-align: start;
-                border-radius: 12px;
-                border-color: #262626;
+                grid-column: 1 / -1;
+                max-width: 56%;
+                width: 100%;
+                justify-self: center;
+            }
+            .game-card {
+                border-radius: 10px;
             }
             .game-card:hover {
                 transform: none;
-                border-color: #E50914;
             }
             .game-info {
-                padding: 10px 11px 12px 11px;
-                background-color: #121212;
+                padding: 10px 12px;
             }
             .game-info h3 {
                 font-size: 13px;
                 line-height: 1.25;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-            .game-year-sub {
-                font-size: 11px;
-                color: #E50914;
-                margin-top: 3px;
             }
 
             .dash-callout-card {
-                margin-top: 16px;
+                margin-top: 18px;
                 padding: 14px 16px;
                 gap: 10px;
                 flex-direction: column;
@@ -285,7 +262,7 @@
                             <span aria-hidden="true">☰</span>
                             <span>Menú</span>
                         </button>
-                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo">
+                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo" decoding="async">
                     </div>
                     <p class="topbar-section-label">Juegos Destacados</p>
                 </div>
@@ -330,6 +307,7 @@
     <script src="./curiosidades.js"></script>
 
     <script>
+        // Edita aquí los IDs de los 3 juegos destacados en el orden que quieras mostrar:
         const IDS_JUEGOS_DESTACADOS = ['GTA6', 'RESIDENTEVIL9', 'wolverine'];
 
         function configurarOffcanvas() {
@@ -505,11 +483,10 @@
                     const tarjeta = `
                         <a href="./detalle.html?id=${juego.id}" class="game-card">
                             <div class="game-image">
-                                <img src="${juego.portada || juego.banner || './LogoSV.png'}" alt="${juego.titulo}" onerror="this.src='./LogoSV.png';">
+                                <img src="${juego.portada || juego.banner || './LogoSV.png'}" alt="${juego.titulo}" decoding="async" onerror="this.src='./LogoSV.png';">
                             </div>
                             <div class="game-info">
-                                <h3>${juego.titulo}</h3>
-                                <span class="game-year-sub">${juego.anio || 'N/A'}</span>
+                                <h3>${juego.titulo} (${juego.anio || 'N/A'})</h3>
                             </div>
                         </a>
                     `;
