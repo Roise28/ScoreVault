@@ -641,8 +641,8 @@ const catalogoJuegos = [
         anio: "2017",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","SWITCH","SWITCH2","PC"],
         generos: ["Acción","Terror","Puzzle",],
-        banner: "./Juegos/HellbladeSenuasSacrifice/HELLSSF.jpg",
-        portada: "./Juegos/HellbladeSenuasSacrifice/HELLSSL.png"
+        banner: "./HellbladeSenuasSacrifice/HELLSSF.jpg",
+        portada: "./HellbladeSenuasSacrifice/HELLSSL.png"
 },
 {
          id: "EDITHF",
@@ -659,8 +659,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5"],
         generos: ["Plataformas","Aventura","Acción"],
-        banner: "./Juegos/Knack2/KNACK2F.png",
-        portada: "./Juegos/Knack2/KNACK2L.png"
+        banner: "./Knack2/KNACK2F.png",
+        portada: "./Knack2/KNACK2L.png"
 },
 {
          id: "PYRE",
@@ -668,8 +668,8 @@ const catalogoJuegos = [
         anio: "2017",
         plataformas: ["PS4","PS5","PC"],
         generos: ["RPG","Acción","Aventura"],
-        banner: "./Juegos/Pyre/PYREF.jpg",
-        portada: "./Juegos/Pyre/PYREL.png"
+        banner: "./Pyre/PYREF.jpg",
+        portada: "./Pyre/PYREL.png"
 },
 {
          id: "ABRM",
@@ -677,8 +677,8 @@ const catalogoJuegos = [
         anio: "2018",
       plataformas: ["PSVR"],
         generos: ["Plataformas","VR","Aventura"],
-        banner: "./Juegos/AstroBotRescueMission/ABRMF.png",
-        portada: "./Juegos/AstroBotRescueMission/ABRML.png"
+        banner: "./AstroBotRescueMission/ABRMF.png",
+        portada: "./AstroBotRescueMission/ABRML.png"
 },
 {
          id: "YAKUZA6",
@@ -686,8 +686,8 @@ const catalogoJuegos = [
         anio: "2018",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"],
         generos: ["Acción","Sandbox","Beat 'em up"],
-        banner: "./Juegos/Yakuza6TheSongofLife/YAKUZA6F.png",
-        portada: "./Juegos/Yakuza6TheSongofLife/YAKUZA6L.png"
+        banner: "./Yakuza6TheSongofLife/YAKUZA6F.png",
+        portada: "./Yakuza6TheSongofLife/YAKUZA6L.png"
 },
 {
          id: "MOSS",
@@ -695,8 +695,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PSVR","PSVR2","VR"],
         generos: ["Aventura","Puzzle","Plataformas"],
-        banner: "./Juegos/Moss/MOSSF.png",
-        portada: "./Juegos/Moss/MOSSL.png"
+        banner: "./Moss/MOSSF.png",
+        portada: "./Moss/MOSSL.png"
 },
 {
          id: "GOW2018",
@@ -704,8 +704,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","PC"], 
         generos: ["Acción","Hack and Slash","Aventura"],
-        banner: "./Juegos/GodofWar2018/GOW2018F.png",
-        portada: "./Juegos/GodofWar2018/GOW2018L.png"
+        banner: "./GodofWar2018/GOW2018F.png",
+        portada: "./GodofWar2018/GOW2018L.png"
 },
 {
          id: "YAKUZAK2",
@@ -713,8 +713,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Sandbox","Beat 'em up"],
-        banner: "./Juegos/YakuzaKiwami2/YAKUZAK2F.png",
-        portada: "./Juegos/YakuzaKiwami2/YAKUZAK2L.png"
+        banner: "./YakuzaKiwami2/YAKUZAK2F.png",
+        portada: "./YakuzaKiwami2/YAKUZAK2L.png"
 },
 {
          id: "DERACINE",
@@ -722,8 +722,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["Puzzle","VR","Aventura narrativa"],
-        banner: "./Juegos/Deracine/DERACINEF.png",
-        portada: "./Juegos/Deracine/DERACINEL.png"
+        banner: "./Deracine/DERACINEF.png",
+        portada: "./Deracine/DERACINEL.png"
 },
 {
          id: "FNSLP",
@@ -731,8 +731,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5",], 
         generos: ["Beat 'em up","Aventura","Acción"],
-        banner: "./Juegos/FistoftheNorthStarLostParadise/FNSLPF.png",
-        portada: "./Juegos/FistoftheNorthStarLostParadise/FNSLPL.png"
+        banner: "./FistoftheNorthStarLostParadise/FNSLPF.png",
+        portada: "./FistoftheNorthStarLostParadise/FNSLPL.png"
 },
 {
          id: "SOTCR",
@@ -740,8 +740,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5"], 
         generos: ["Acción","Aventura","Puzzle"],
-        banner: "./Juegos/ShadowoftheColossusRemake/SOTCRF.png",
-        portada: "./Juegos/ShadowoftheColossusRemake/SOTCRL.png"
+        banner: "./ShadowoftheColossusRemake/SOTCRF.png",
+        portada: "./ShadowoftheColossusRemake/SOTCRL.png"
 },
 {
          id: "BRAVOT",
@@ -749,8 +749,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["VR","FPS","Acción"],
-        banner: "./Juegos/BravoTeam/BRAVOTF.png",
-        portada: "./Juegos/BravoTeam/BRAVOTL.png"
+        banner: "./BravoTeam/BRAVOTF.png",
+        portada: "./BravoTeam/BRAVOTL.png"
 },
 {
          id: "NINOK2",
@@ -758,8 +758,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         generos: ["JRPG","Construcción","Acción"],
-        banner: "./Juegos/Ninok2/NINOK2F.png",
-        portada: "./Juegos/Ninok2/NINOK2L.png"
+        banner: "./Ninok2/NINOK2F.png",
+        portada: "./Ninok2/NINOK2L.png"
 },
 {
          id: "DETROTBH",
@@ -767,8 +767,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","PC"], 
         generos: ["Pelicula interactiva","Toma de decisiones","Acción"],
-        banner: "./Juegos/DetroitBecomeHuman/DETROTBHF.png",
-        portada: "./Juegos/DetroitBecomeHuman/DETROTBHL.png"
+        banner: "./DetroitBecomeHuman/DETROTBHF.png",
+        portada: "./DetroitBecomeHuman/DETROTBHL.png"
 },
 {
          id: "TETRISE",
@@ -776,8 +776,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PSVR","PS5","PSVR2","XBOXONE","XBOXSERIES","PC","VR"],
         generos: ["Puzzle","Ritmo"],
-        banner: "./Juegos/TetrisEffect/TETRISEF.png",
-        portada: "./Juegos/TetrisEffect/TETRISEL.png"
+        banner: "./TetrisEffect/TETRISEF.png",
+        portada: "./TetrisEffect/TETRISEL.png"
 },
 {
          id: "FIREWZH",
@@ -785,8 +785,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PSVR"],
         generos: ["Acción","VR","FPS"],
-        banner: "./Juegos/FirewallZeroHour/FIREWZHF.png",
-        portada: "./Juegos/FirewallZeroHour/FIREWZHL.png"
+        banner: "./FirewallZeroHour/FIREWZHF.png",
+        portada: "./FirewallZeroHour/FIREWZHL.png"
 },
 {
         id: "MLB18",
@@ -794,8 +794,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB18TheShow/MLB18F.jpg",
-        portada: "./Juegos/MLB18TheShow/MLB18L.jpg"
+        banner: "./MLB18TheShow/MLB18F.jpg",
+        portada: "./MLB18TheShow/MLB18L.jpg"
      },
      {
         id: "FRANTICS",
@@ -803,8 +803,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5"],
         generos: ["Party","Multiplayer"],
-        banner: "./Juegos/Frantics/FRANTICSF.png",
-        portada: "./Juegos/Frantics/FRANTICSL.png"
+        banner: "./Frantics/FRANTICSF.png",
+        portada: "./Frantics/FRANTICSL.png"
      },
        {
         id: "DFFNT",
@@ -812,8 +812,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Peleas","Acción"],
-        banner: "./Juegos/DissidiaFinalFantasyNT/DFFNTF.png",
-        portada: "./Juegos/DissidiaFinalFantasyNT/DFFNTL.png"
+        banner: "./DissidiaFinalFantasyNT/DFFNTF.png",
+        portada: "./DissidiaFinalFantasyNT/DFFNTL.png"
      },
      {
         id: "BLOODYT",
@@ -821,8 +821,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PSVR"],
         generos: ["FPS","Acción","VR"],
-        banner: "./Juegos/BloodyTruth/BLOODYTF.png",
-        portada: "./Juegos/BloodyTruth/BLOODYTL.png"
+        banner: "./BloodyTruth/BLOODYTF.png",
+        portada: "./BloodyTruth/BLOODYTL.png"
      },
       {
         id: "JUDGMENT",
@@ -830,8 +830,8 @@ const catalogoJuegos = [
         anio: "2019",
          plataformas: ["PS4","PS5","XBOXONE","XBOXSERIES","PC"], 
         generos: ["Acción","Beat 'em up"],
-        banner: "./Juegos/Judgment/JUDGMENTF.png",
-        portada: "./Juegos/Judgment/JUDGMENTL.png"
+        banner: "./Judgment/JUDGMENTF.png",
+        portada: "./Judgment/JUDGMENTL.png"
      },
      {
         id: "DAYSGONE",
@@ -839,8 +839,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Sandbox","Acción","Supervivencia"],
-        banner: "./Juegos/DaysGone/DAYSGONEF.jpg",
-        portada: "./Juegos/DaysGone/DAYSGONEL.png"
+        banner: "./DaysGone/DAYSGONEF.jpg",
+        portada: "./DaysGone/DAYSGONEL.png"
      },
       {
         id: "EVERYGFVR",
@@ -848,8 +848,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PSVR"],
         generos: ["Deportes","Simulación","VR"],
-        banner: "./Juegos/EverybodysGolfVR/EVERYGFVRF.png",
-        portada: "./Juegos/EverybodysGolfVR/EVERYGFVRL.png"
+        banner: "./EverybodysGolfVR/EVERYGFVRF.png",
+        portada: "./EverybodysGolfVR/EVERYGFVRL.png"
      },
       {
         id: "CATFB",
@@ -857,8 +857,8 @@ const catalogoJuegos = [
         anio: "2019",
        plataformas: ["PS3","PSVITA","PS4","PS5","XBOX360","XBOXONE","XBOXSERIES ","PC"], 
         generos: ["Puzzle","Terror",],
-        banner: "./Juegos/CatherineFullBody/CATFBF.png",
-        portada: "./Juegos/CatherineFullBody/CATFBL.png"
+        banner: "./CatherineFullBody/CATFBF.png",
+        portada: "./CatherineFullBody/CATFBL.png"
      },
      {
         id: "DEATHSTRA",
@@ -866,8 +866,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Aventura","Sandbox",],
-        banner: "./Juegos/DeathStranding/DEATHSTRAF.png",
-        portada: "./Juegos/DeathStranding/DEATHSTRAL.png"
+        banner: "./DeathStranding/DEATHSTRAF.png",
+        portada: "./DeathStranding/DEATHSTRAL.png"
      },
      {
         id: "GHOSTG",
@@ -875,8 +875,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PSVR","VR"],
         generos: ["Puzzle","VR","Aventura narrativa",],
-        banner: "./Juegos/GhostGiant/GHOSTGF.png",
-        portada: "./Juegos/GhostGiant/GHOSTGL.png"
+        banner: "./GhostGiant/GHOSTGF.png",
+        portada: "./GhostGiant/GHOSTGL.png"
      }, 
       {
         id: "SHEN3",
@@ -884,8 +884,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Acción","Aventura","Simulación",],
-        banner: "./Juegos/Shenmue3/SHEN3F.jpg",
-        portada: "./Juegos/Shenmue3/SHEN3L.png"
+        banner: "./Shenmue3/SHEN3F.jpg",
+        portada: "./Shenmue3/SHEN3L.png"
      },
      {
         id: "MEDIER",
@@ -893,8 +893,8 @@ const catalogoJuegos = [
          plataformas: ["PS4","PS5"],
         anio: "2019",
         generos: ["Acción","Hack and slash","Plataformas",],
-        banner: "./Juegos/MediEvilRemake/MEDIERF.jpg",
-        portada: "./Juegos/MediEvilRemake/MEDIERL.png"
+        banner: "./MediEvilRemake/MEDIERF.jpg",
+        portada: "./MediEvilRemake/MEDIERL.png"
      }, 
        {
         id: "GOLEM",
@@ -902,8 +902,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PSVR"],
         generos: ["Acción","VR","Aventura",],
-        banner: "./Juegos/Golem/GOLEMF.png",
-        portada: "./Juegos/Golem/GOLEML.png"
+        banner: "./Golem/GOLEMF.png",
+        portada: "./Golem/GOLEML.png"
      }, 
       {
         id: "CONCRG",
@@ -911,8 +911,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5","PSVR"],
         generos: ["Acción","Puzzle",],
-        banner: "./Juegos/ConcreteGenie/CONCRGF.jpg",
-        portada: "./Juegos/ConcreteGenie/CONCRGL.png"
+        banner: "./ConcreteGenie/CONCRGF.jpg",
+        portada: "./ConcreteGenie/CONCRGL.png"
      }, 
       {
         id: "EDFIR",
@@ -920,8 +920,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5","PC"],
         generos: ["TPS","Acción",],
-        banner: "./Juegos/EarthDefenseForceIronRain/EDFIRF.png",
-        portada: "./Juegos/EarthDefenseForceIronRain/EDFIRL.png"
+        banner: "./EarthDefenseForceIronRain/EDFIRF.png",
+        portada: "./EarthDefenseForceIronRain/EDFIRL.png"
      }, 
       {
         id: "MLB19",
@@ -929,8 +929,8 @@ const catalogoJuegos = [
         anio: "2019",
         plataformas: ["PS4","PS5"],
         generos: ["Deportes","Simulación"],
-        banner: "./Juegos/MLB19TheShow/MLB19F.png",
-        portada: "./Juegos/MLB19TheShow/MLB19L.png"
+        banner: "./MLB19TheShow/MLB19F.png",
+        portada: "./MLB19TheShow/MLB19L.png"
      },
       {
         id: "TLOU2",
