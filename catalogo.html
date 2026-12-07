@@ -349,7 +349,7 @@
                             <span aria-hidden="true">☰</span>
                             <span>Menú</span>
                         </button>
-                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo">
+                        <img src="./LogoSV.png" alt="ScoreVault" class="topbar-logo" decoding="async">
                     </div>
                     <div>
                         <div class="topbar-title-group">
@@ -455,7 +455,7 @@
     <div class="modal-overlay" id="quick-view-modal">
         <div class="modal-content-qv">
             <span class="close-btn-qv" id="close-qv">×</span>
-            <img id="qv-img" class="qv-cover" src="" alt="Portada">
+            <img id="qv-img" class="qv-cover" src="" alt="Portada" decoding="async">
             <div class="qv-info">
                 <h2 id="qv-title" class="qv-title">Título</h2>
                 <span id="qv-year" style="color: #666; font-size: 16px; margin-bottom: 10px; display: block;">(Año)</span>
@@ -733,7 +733,7 @@
                 tarjeta.innerHTML = `
                     <div class="game-image">
                         ${badgeHTML}
-                        <img src="${juego.portada || juego.banner || './LogoSV.png'}" alt="${juego.titulo}" onerror="this.src='./LogoSV.png';">
+                        <img src="${juego.portada || juego.banner || './LogoSV.png'}" alt="${juego.titulo}" loading="lazy" decoding="async" onerror="this.src='./LogoSV.png';">
                         <button class="btn-quick-view" data-id="${juego.id}">Vista Rápida</button>
                     </div>
                     <div class="game-info">
