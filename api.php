@@ -5,16 +5,23 @@ ob_start();
 // Iniciar el manejo de sesiones en el servidor
 session_start();
 
-// Configuración de cabeceras CORS y JSON
+// Configuración de cabeceras CORS, seguridad y JSON
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type");
+header("X-Content-Type-Options: nosniff");
+header("X-Frame-Options: SAMEORIGIN");
+header("Referrer-Policy: strict-origin-when-cross-origin");
 header("Content-Type: application/json; charset=UTF-8");
 
 // Manejo de peticiones OPTIONS (preflight)
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit;
+}
+
+function limpiarTextoPlano(string $valor): string {
+    return trim(strip_tags($valor));
 }
 
 function normalizarUrlImagen(string $valor, bool $permitirVacio = true): ?string {
@@ -175,7 +182,7 @@ switch ($accion) {
 
     // --- ACCIÓN: REGISTRO DE USUARIOS ---
     case 'registro':
-        $nombre = trim($datos['nombre'] ?? '');
+        $nombre = limpiarTextoPlano($datos['nombre'] ?? '');
         $email = filter_var(trim($datos['email'] ?? ''), FILTER_SANITIZE_EMAIL);
         $fecha_nacimiento = $datos['fecha_nacimiento'] ?? '';
         $password = $datos['password'] ?? '';
@@ -298,7 +305,7 @@ switch ($accion) {
 
     // --- ACCIÓN: OBTENER PERFIL DEL USUARIO ---
     case 'obtener_perfil':
-        $usuario = trim($_GET['usuario'] ?? '');
+        $usuario = limpiarTextoPlano($_GET['usuario'] ?? '');
         $usuario_id = $_GET['id'] ?? '';
 
         try {
@@ -333,8 +340,8 @@ switch ($accion) {
 
     // --- ACCIÓN: GUARDAR PERFIL DEL USUARIO ---
     case 'guardar_perfil':
-        $usuario_actual = trim($datos['usuario_actual'] ?? '');
-        $nuevo_nombre = trim($datos['nuevo_nombre'] ?? '');
+        $usuario_actual = limpiarTextoPlano($datos['usuario_actual'] ?? '');
+        $nuevo_nombre = limpiarTextoPlano($datos['nuevo_nombre'] ?? '');
         $avatar = $datos['avatar'] ?? null;
         $generos = json_encode($datos['generos'] ?? []);
         $top4 = json_encode($datos['top4'] ?? []);
@@ -429,15 +436,15 @@ switch ($accion) {
 
     // --- ACCIÓN: AGREGAR JUEGO (SOLO ADMIN) ---
     case 'agregar_juego':
-        $usuario_nombre = trim($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
-        $codigo_id = strtoupper(trim($datos['codigo_id'] ?? $datos['id'] ?? ''));
-        $titulo = trim($datos['titulo'] ?? '');
-        $anio = trim((string)($datos['anio'] ?? ''));
+        $usuario_nombre = limpiarTextoPlano($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
+        $codigo_id = strtoupper(limpiarTextoPlano($datos['codigo_id'] ?? $datos['id'] ?? ''));
+        $titulo = limpiarTextoPlano($datos['titulo'] ?? '');
+        $anio = limpiarTextoPlano((string)($datos['anio'] ?? ''));
         $plataformas = $datos['plataformas'] ?? [];
         $generos = $datos['generos'] ?? [];
         $banner = normalizarUrlImagen((string)($datos['banner'] ?? ''));
         $portada = normalizarUrlImagen((string)($datos['portada'] ?? ''));
-        $descripcion = trim($datos['descripcion'] ?? '');
+        $descripcion = limpiarTextoPlano($datos['descripcion'] ?? '');
 
         if ($banner === null || $portada === null) {
             http_response_code(400);
@@ -459,10 +466,15 @@ switch ($accion) {
         }
 
         if (is_string($plataformas)) {
-            $plataformas = array_values(array_filter(array_map('trim', explode(',', $plataformas))));
+            $plataformas = array_values(array_filter(array_map('limpiarTextoPlano', explode(',', $plataformas))));
+        } elseif (is_array($plataformas)) {
+            $plataformas = array_values(array_filter(array_map(fn($p) => limpiarTextoPlano((string)$p), $plataformas)));
         }
+
         if (is_string($generos)) {
-            $generos = array_values(array_filter(array_map('trim', explode(',', $generos))));
+            $generos = array_values(array_filter(array_map('limpiarTextoPlano', explode(',', $generos))));
+        } elseif (is_array($generos)) {
+            $generos = array_values(array_filter(array_map(fn($g) => limpiarTextoPlano((string)$g), $generos)));
         }
 
         try {
@@ -513,16 +525,16 @@ switch ($accion) {
 
     // --- ACCIÓN: EDITAR JUEGO (SOLO ADMIN) ---
     case 'editar_juego':
-        $usuario_nombre = trim($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
+        $usuario_nombre = limpiarTextoPlano($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
         $db_id = intval($datos['db_id'] ?? 0);
-        $codigo_id = strtoupper(trim($datos['codigo_id'] ?? $datos['id'] ?? ''));
-        $titulo = trim($datos['titulo'] ?? '');
-        $anio = trim((string)($datos['anio'] ?? ''));
+        $codigo_id = strtoupper(limpiarTextoPlano($datos['codigo_id'] ?? $datos['id'] ?? ''));
+        $titulo = limpiarTextoPlano($datos['titulo'] ?? '');
+        $anio = limpiarTextoPlano((string)($datos['anio'] ?? ''));
         $plataformas = $datos['plataformas'] ?? [];
         $generos = $datos['generos'] ?? [];
         $banner = normalizarUrlImagen((string)($datos['banner'] ?? ''));
         $portada = normalizarUrlImagen((string)($datos['portada'] ?? ''));
-        $descripcion = trim($datos['descripcion'] ?? '');
+        $descripcion = limpiarTextoPlano($datos['descripcion'] ?? '');
 
         if ($banner === null || $portada === null) {
             http_response_code(400);
@@ -539,10 +551,15 @@ switch ($accion) {
         }
 
         if (is_string($plataformas)) {
-            $plataformas = array_values(array_filter(array_map('trim', explode(',', $plataformas))));
+            $plataformas = array_values(array_filter(array_map('limpiarTextoPlano', explode(',', $plataformas))));
+        } elseif (is_array($plataformas)) {
+            $plataformas = array_values(array_filter(array_map(fn($p) => limpiarTextoPlano((string)$p), $plataformas)));
         }
+
         if (is_string($generos)) {
-            $generos = array_values(array_filter(array_map('trim', explode(',', $generos))));
+            $generos = array_values(array_filter(array_map('limpiarTextoPlano', explode(',', $generos))));
+        } elseif (is_array($generos)) {
+            $generos = array_values(array_filter(array_map(fn($g) => limpiarTextoPlano((string)$g), $generos)));
         }
 
         try {
@@ -618,9 +635,9 @@ switch ($accion) {
 
     // --- ACCIÓN: ELIMINAR JUEGO (SOLO ADMIN) ---
     case 'eliminar_juego':
-        $usuario_nombre = trim($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
+        $usuario_nombre = limpiarTextoPlano($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
         $db_id = intval($datos['db_id'] ?? 0);
-        $codigo_id = strtoupper(trim($datos['codigo_id'] ?? $datos['id'] ?? ''));
+        $codigo_id = strtoupper(limpiarTextoPlano($datos['codigo_id'] ?? $datos['id'] ?? ''));
 
         if (empty($usuario_nombre) || ($db_id <= 0 && empty($codigo_id))) {
             echo json_encode(["status" => "error", "message" => "Datos incompletos para eliminar el juego."]);
@@ -706,7 +723,7 @@ switch ($accion) {
 
     case 'guardar_resena':
         $juego_id = $datos['juego_id'] ?? '';
-        $usuario = $datos['usuario'] ?? '';
+        $usuario = limpiarTextoPlano($datos['usuario'] ?? '');
         $calificacion = $datos['calificacion'] ?? 0;
         $comentario = $datos['comentario'] ?? '';
 
@@ -745,7 +762,7 @@ switch ($accion) {
 
     case 'eliminar_resena':
         $juego_id = $datos['juego_id'] ?? '';
-        $usuario = $datos['usuario'] ?? '';
+        $usuario = limpiarTextoPlano($datos['usuario'] ?? '');
 
         try {
             $stmt = $pdo->prepare("DELETE FROM resenas WHERE juego_id = ? AND usuario = ?");
@@ -758,7 +775,7 @@ switch ($accion) {
 
     // --- ACCIÓN: LISTA DE DESEOS (WISHLIST) ---
     case 'wishlist':
-        $usuario = $_GET['usuario'] ?? '';
+        $usuario = limpiarTextoPlano($_GET['usuario'] ?? '');
         try {
             $stmt = $pdo->prepare("SELECT juego_id FROM wishlist WHERE usuario = ?");
             $stmt->execute([$usuario]);
@@ -770,7 +787,7 @@ switch ($accion) {
         break;
 
     case 'guardar_wishlist':
-        $usuario = $datos['usuario'] ?? '';
+        $usuario = limpiarTextoPlano($datos['usuario'] ?? '');
         $juego_id = $datos['juego_id'] ?? '';
         try {
             $stmt = $pdo->prepare("INSERT IGNORE INTO wishlist (usuario, juego_id) VALUES (?, ?)");
@@ -782,7 +799,7 @@ switch ($accion) {
         break;
 
     case 'quitar_wishlist':
-        $usuario = $datos['usuario'] ?? '';
+        $usuario = limpiarTextoPlano($datos['usuario'] ?? '');
         $juego_id = $datos['juego_id'] ?? '';
         try {
             $stmt = $pdo->prepare("DELETE FROM wishlist WHERE usuario = ? AND juego_id = ?");
