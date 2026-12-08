@@ -11,7 +11,7 @@
         aside { width: 280px; min-width: 280px; background-color: #0f0f0f; border-right: 1px solid #222; padding: 40px 20px; display: flex; flex-direction: column; gap: 15px; box-sizing: border-box; }
         .btn-menu { background-color: #990000; color: white; text-align: center; padding: 14px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; letter-spacing: 1px; transition: all 0.3s ease; display: block; }
         .btn-menu:hover { background-color: #E50914; transform: translateY(-2px); }
-        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; cursor: pointer; }
+        .btn-logout { background-color: #000000; color: #E50914; text-align: center; padding: 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-top: auto; border: 1px solid #E50914; cursor: pointer; }
         .btn-logout:hover { background-color: #E50914; color: white; }
 
         main { flex-grow: 1; padding: 40px 60px; box-sizing: border-box; }
@@ -57,15 +57,12 @@
         .chip-btn.active { background-color: #E50914; border-color: #E50914; color: white; box-shadow: 0 0 10px rgba(229, 9, 20, 0.35); }
 
         .upload-card {
-            background-color: #0d0d0d; border: 1px dashed #3a3a3a; border-radius: 10px;
+            background-color: #0d0d0d; border: 1px solid #2c2c2c; border-radius: 10px;
             padding: 12px; display: flex; flex-direction: column; gap: 10px;
         }
-        .btn-file {
-            background-color: #1b1b1b; border: 1px solid #444; color: #eee;
-            padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: bold;
-            cursor: pointer; text-align: center; transition: 0.2s;
+        .helper-url-note {
+            font-size: 11.5px; color: #9ca3af; line-height: 1.35;
         }
-        .btn-file:hover { border-color: #E50914; background-color: #241213; }
         .preview-portada { width: 100%; aspect-ratio: 3/4; max-height: 170px; object-fit: contain; border-radius: 8px; background: #050505; display: none; }
         .preview-banner { width: 100%; height: 95px; object-fit: cover; border-radius: 8px; background: #050505; display: none; }
 
@@ -263,22 +260,20 @@
 
                         <div class="form-row-2">
                             <div class="form-group">
-                                <label>Portada (Archivo o URL)</label>
+                                <label for="portada">Portada (URL HTTPS)</label>
                                 <div class="upload-card">
-                                    <button type="button" id="btn-pick-portada" class="btn-file">📁 Subir Portada</button>
-                                    <input type="file" id="file-portada" accept="image/png,image/jpeg,image/jpg,image/webp" style="display:none;">
-                                    <input type="text" id="portada" class="form-input" placeholder="O pega ruta/URL...">
-                                    <img id="preview-portada" class="preview-portada" alt="Vista previa portada">
+                                    <input type="text" id="portada" class="form-input" placeholder="https://ejemplo.com/portada.jpg">
+                                    <span class="helper-url-note">Usa una URL HTTPS directa para que no se borre al reiniciar el servidor.</span>
+                                    <img id="preview-portada" class="preview-portada" alt="Vista previa portada" loading="lazy" decoding="async">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label>Banner (Archivo o URL)</label>
+                                <label for="banner">Banner (URL HTTPS)</label>
                                 <div class="upload-card">
-                                    <button type="button" id="btn-pick-banner" class="btn-file">🖼️ Subir Banner</button>
-                                    <input type="file" id="file-banner" accept="image/png,image/jpeg,image/jpg,image/webp" style="display:none;">
-                                    <input type="text" id="banner" class="form-input" placeholder="O pega ruta/URL...">
-                                    <img id="preview-banner" class="preview-banner" alt="Vista previa banner">
+                                    <input type="text" id="banner" class="form-input" placeholder="https://ejemplo.com/banner.jpg">
+                                    <span class="helper-url-note">Usa una URL HTTPS directa o una ruta ya incluida en el repositorio.</span>
+                                    <img id="preview-banner" class="preview-banner" alt="Vista previa banner" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </div>
@@ -490,8 +485,6 @@
             const STORAGE_PLATS = 'scorevault_custom_plataformas';
 
             let idEditadoManual = false;
-            let portadaBase64 = '';
-            let bannerBase64 = '';
             let juegoEnEdicion = null;
             let juegosCargadosBD = [];
 
@@ -633,11 +626,9 @@
             const btnCancelarEdicion = document.getElementById('btn-cancelar-edicion');
             const btnGuardar = document.getElementById('btn-guardar-juego');
 
-            const filePortada = document.getElementById('file-portada');
             const inputPortada = document.getElementById('portada');
             const previewPortada = document.getElementById('preview-portada');
 
-            const fileBanner = document.getElementById('file-banner');
             const inputBanner = document.getElementById('banner');
             const previewBanner = document.getElementById('preview-banner');
 
@@ -645,8 +636,6 @@
                 formJuego.reset();
                 juegoEnEdicion = null;
                 idEditadoManual = false;
-                portadaBase64 = '';
-                bannerBase64 = '';
                 previewPortada.style.display = 'none';
                 previewPortada.src = '';
                 previewBanner.style.display = 'none';
@@ -675,47 +664,7 @@
                 }
             });
 
-            function leerArchivoComoBase64(archivo, maxAncho, maxAlto, calidad, callback) {
-                const lector = new FileReader();
-                lector.onload = (ev) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let w = img.width;
-                        let h = img.height;
-                        const escala = Math.min(maxAncho / w, maxAlto / h, 1);
-                        w = Math.round(w * escala);
-                        h = Math.round(h * escala);
-
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.imageSmoothingEnabled = true;
-                        ctx.imageSmoothingQuality = 'high';
-                        ctx.drawImage(img, 0, 0, w, h);
-
-                        const esPng = archivo.type === 'image/png';
-                        const formato = esPng ? 'image/png' : 'image/jpeg';
-                        callback(esPng ? canvas.toDataURL(formato) : canvas.toDataURL(formato, calidad));
-                    };
-                    img.src = ev.target.result;
-                };
-                lector.readAsDataURL(archivo);
-            }
-
-            document.getElementById('btn-pick-portada').addEventListener('click', () => filePortada.click());
-            filePortada.addEventListener('change', (e) => {
-                const f = e.target.files[0];
-                if (!f) return;
-                leerArchivoComoBase64(f, 800, 1200, 0.92, (b64) => {
-                    portadaBase64 = b64;
-                    previewPortada.src = b64;
-                    previewPortada.style.display = 'block';
-                    inputPortada.value = f.name;
-                });
-            });
             inputPortada.addEventListener('input', () => {
-                portadaBase64 = '';
                 const val = inputPortada.value.trim();
                 if (val) {
                     previewPortada.src = val;
@@ -725,19 +674,7 @@
                 }
             });
 
-            document.getElementById('btn-pick-banner').addEventListener('click', () => fileBanner.click());
-            fileBanner.addEventListener('change', (e) => {
-                const f = e.target.files[0];
-                if (!f) return;
-                leerArchivoComoBase64(f, 1920, 1080, 0.95, (b64) => {
-                    bannerBase64 = b64;
-                    previewBanner.src = b64;
-                    previewBanner.style.display = 'block';
-                    inputBanner.value = f.name;
-                });
-            });
             inputBanner.addEventListener('input', () => {
-                bannerBase64 = '';
                 const val = inputBanner.value.trim();
                 if (val) {
                     previewBanner.src = val;
@@ -747,30 +684,9 @@
                 }
             });
 
-            async function subirImagenSiEsArchivo(base64, tipo, fallbackRuta) {
-                if (!base64) return fallbackRuta;
-                const res = await fetch('./api.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        accion: 'subir_imagen_juego',
-                        usuario: usuario,
-                        tipo: tipo,
-                        imagen: base64
-                    })
-                });
-                const data = await res.json();
-                if (data.status === 'success' && data.ruta) {
-                    return data.ruta;
-                }
-                throw new Error(data.message || `Error al subir ${tipo}`);
-            }
-
             function iniciarEdicionJuego(juego) {
                 juegoEnEdicion = juego;
                 idEditadoManual = true;
-                portadaBase64 = '';
-                bannerBase64 = '';
                 alerta.style.display = 'none';
 
                 inputTitulo.value = juego.titulo || '';
@@ -841,7 +757,7 @@
 
                         cont.innerHTML += `
                             <div class="juego-item ${isEditing ? 'editing' : ''}" data-db-id="${j.db_id}">
-                                <img src="${j.portada || j.banner || './LogoSV.png'}" alt="${j.titulo}" onerror="this.src='./LogoSV.png';">
+                                <img src="${j.portada || j.banner || './LogoSV.png'}" alt="${j.titulo}" loading="lazy" decoding="async" onerror="this.src='./LogoSV.png';">
                                 <div style="flex-grow: 1; min-width: 0;">
                                     <div style="font-weight: bold; font-size: 14px;">${j.titulo} <span style="color:#777; font-weight:normal;">(${j.anio || 'N/A'}) • ${j.id}</span></div>
                                     <div style="color:#aaa; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${gensTexto || 'Sin género'}</div>
@@ -915,11 +831,8 @@
                     const generosArr = Array.from(document.querySelectorAll('#chips-generos .chip-btn.active'))
                         .map(el => el.getAttribute('data-val'));
 
-                    const fallbackPortada = inputPortada.value.trim() || (editando ? (juegoEnEdicion.portada || '') : '');
-                    const fallbackBanner = inputBanner.value.trim() || (editando ? (juegoEnEdicion.banner || '') : '');
-
-                    const rutaPortadaFinal = await subirImagenSiEsArchivo(portadaBase64, 'portada', fallbackPortada);
-                    const rutaBannerFinal = await subirImagenSiEsArchivo(bannerBase64, 'banner', fallbackBanner);
+                    const rutaPortadaFinal = inputPortada.value.trim() || (editando ? (juegoEnEdicion.portada || '') : '');
+                    const rutaBannerFinal = inputBanner.value.trim() || (editando ? (juegoEnEdicion.banner || '') : '');
 
                     const payload = {
                         accion: editando ? 'editar_juego' : 'agregar_juego',
