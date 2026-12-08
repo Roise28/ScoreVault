@@ -752,8 +752,8 @@ const catalogoJuegos = [
         anio: "2018",
         plataformas: ["PS4","PS5","SWITCH","SWITCH2","PC"],
         generos: ["JRPG","Construcción","Acción"],
-        banner: "./Ninok2/NINOK2F.png",
-        portada: "./Ninok2/NINOK2L.png"
+        banner: "./NINOK2/NINOK2F.png",
+        portada: "./NINOK2/NINOK2L.png"
     },
     {
         id: "DETROTBH",
