@@ -492,7 +492,10 @@ a {
         width: min(280px, 84vw) !important;
         min-width: 0 !important;
         height: 100vh;
+        max-height: 100dvh;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 28px !important;
         z-index: 1100 !important;
         background-color: #111111 !important;
         box-shadow: 12px 0 36px rgba(0, 0, 0, 0.85);
@@ -502,6 +505,12 @@ a {
 
     aside.sv-drawer.sv-open {
         transform: translateX(0);
+    }
+
+    aside.sv-drawer #btn-logout-action {
+        margin-top: 16px !important;
+        margin-bottom: 12px !important;
+        flex-shrink: 0;
     }
 
     main {
