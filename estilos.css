@@ -51,6 +51,16 @@ a {
 
 .logo { height: 60px; }
 
+.sv-header-logo {
+    height: 22px;
+    width: auto;
+    max-width: 54px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
 .nav-links {
     display: flex;
     gap: 20px;
@@ -518,3 +528,6 @@ a {
         width: 100%;
     }
 }
+```[cite: 8, 9, 10]
+
+Recuerda colocar `<img src="./LogoRecortadoSV.png" alt="ScoreVault" class="sv-header-logo">` en el HTML de tu barra donde hoy aparece el ícono del planeta y tener `LogoRecortadoSV.png` en la misma carpeta del proyecto[cite: 8, 9]. ¿En qué archivo HTML está esa barra superior para dejarlo listo ahí también?
