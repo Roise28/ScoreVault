@@ -301,6 +301,25 @@
     </div>
 
     <script>
+        function escaparHTML(valor) {
+            return String(valor ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function esUrlSegura(url) {
+            const limpia = String(url ?? '').trim();
+            if (!limpia) return false;
+            if (/^(https?:\/\/)/i.test(limpia)) return true;
+            if (/^(\.\/|\/)?[a-zA-Z0-9._\/\-]+\.(png|jpe?g|webp|gif|avif)$/i.test(limpia) && !limpia.includes('..')) {
+                return true;
+            }
+            return false;
+        }
+
         function configurarOffcanvas() {
             const drawer = document.getElementById('sv-drawer');
             const backdrop = document.getElementById('sv-offcanvas-backdrop');
@@ -410,7 +429,7 @@
             if (!btn) return;
             btn.disabled = cargando;
             if (cargando) {
-                btn.innerHTML = `<span class="sv-spinner" aria-hidden="true"></span><span>${textoNormal}</span>`;
+                btn.innerHTML = `<span class="sv-spinner" aria-hidden="true"></span><span>${escaparHTML(textoNormal)}</span>`;
             } else {
                 btn.textContent = textoNormal;
             }
@@ -418,7 +437,7 @@
 
         function crearBadgePlataforma(plat) {
             let estiloFondo = "#1a1a1a", estiloBorde = "#333333", estiloTexto = "#cccccc";
-            const plataformaLimpia = plat.trim().toUpperCase();
+            const plataformaLimpia = String(plat ?? '').trim().toUpperCase();
 
             if (plataformaLimpia.includes("PS5") || plataformaLimpia.includes("PSVR2")) {
                 estiloFondo = "#ffffff"; estiloBorde = "#00439c"; estiloTexto = "#00439c";
@@ -472,7 +491,7 @@
                 estiloFondo = "#161616"; estiloBorde = "#555555"; estiloTexto = "#e5e5e5";
             }
 
-            return `<span style="background-color: ${estiloFondo}; color: ${estiloTexto}; border: 1.5px solid ${estiloBorde}; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;">${plat}</span>`;
+            return `<span style="background-color: ${estiloFondo}; color: ${estiloTexto}; border: 1.5px solid ${estiloBorde}; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;">${escaparHTML(plat)}</span>`;
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -490,7 +509,7 @@
 
             function mostrarAlerta(texto, tipo = 'error') {
                 alerta.className = `alerta ${tipo}`;
-                alerta.innerText = texto;
+                alerta.textContent = texto;
                 alerta.style.display = 'block';
                 mostrarToast(texto);
             }
@@ -575,7 +594,7 @@
                     chip = document.createElement('span');
                     chip.className = 'chip-btn';
                     chip.setAttribute('data-val', limpio);
-                    chip.innerText = limpio;
+                    chip.textContent = limpio;
                     contenedor.appendChild(chip);
                     if (claveStorage) guardarEnStorage(claveStorage, limpio);
                 }
@@ -642,7 +661,7 @@
                 previewBanner.src = '';
                 document.querySelectorAll('.chip-btn.active').forEach(c => c.classList.remove('active'));
                 document.querySelectorAll('.juego-item.editing').forEach(el => el.classList.remove('editing'));
-                formTituloModo.innerText = 'Agregar Juego';
+                formTituloModo.textContent = 'Agregar Juego';
                 setEstadoBotonGuardar(btnGuardar, false, 'Guardar en Catálogo');
                 btnCancelarEdicion.style.display = 'none';
             }
@@ -666,21 +685,23 @@
 
             inputPortada.addEventListener('input', () => {
                 const val = inputPortada.value.trim();
-                if (val) {
+                if (esUrlSegura(val)) {
                     previewPortada.src = val;
                     previewPortada.style.display = 'block';
                 } else {
                     previewPortada.style.display = 'none';
+                    previewPortada.src = '';
                 }
             });
 
             inputBanner.addEventListener('input', () => {
                 const val = inputBanner.value.trim();
-                if (val) {
+                if (esUrlSegura(val)) {
                     previewBanner.src = val;
                     previewBanner.style.display = 'block';
                 } else {
                     previewBanner.style.display = 'none';
+                    previewBanner.src = '';
                 }
             });
 
@@ -695,26 +716,28 @@
                 inputDescripcion.value = juego.descripcion || '';
 
                 inputPortada.value = juego.portada || '';
-                if (juego.portada) {
+                if (esUrlSegura(juego.portada)) {
                     previewPortada.src = juego.portada;
                     previewPortada.style.display = 'block';
                 } else {
                     previewPortada.style.display = 'none';
+                    previewPortada.src = '';
                 }
 
                 inputBanner.value = juego.banner || '';
-                if (juego.banner) {
+                if (esUrlSegura(juego.banner)) {
                     previewBanner.src = juego.banner;
                     previewBanner.style.display = 'block';
                 } else {
                     previewBanner.style.display = 'none';
+                    previewBanner.src = '';
                 }
 
                 document.querySelectorAll('.chip-btn.active').forEach(c => c.classList.remove('active'));
                 (juego.plataformas || []).forEach(p => asegurarChip(chipsPlataformasBox, p, true, STORAGE_PLATS));
                 (juego.generos || []).forEach(g => asegurarChip(chipsGenerosBox, g, true, STORAGE_GENEROS));
 
-                formTituloModo.innerText = `Editando: ${juego.titulo}`;
+                formTituloModo.textContent = `Editando: ${juego.titulo}`;
                 setEstadoBotonGuardar(btnGuardar, false, 'Guardar Cambios');
                 btnCancelarEdicion.style.display = 'inline-block';
 
@@ -754,18 +777,19 @@
                             ? j.plataformas.map(p => crearBadgePlataforma(p)).join('')
                             : '';
                         const isEditing = juegoEnEdicion && String(juegoEnEdicion.db_id) === String(j.db_id);
+                        const imgCandidata = esUrlSegura(j.portada) ? j.portada : (esUrlSegura(j.banner) ? j.banner : './LogoSV.png');
 
                         cont.innerHTML += `
-                            <div class="juego-item ${isEditing ? 'editing' : ''}" data-db-id="${j.db_id}">
-                                <img src="${j.portada || j.banner || './LogoSV.png'}" alt="${j.titulo}" loading="lazy" decoding="async" onerror="this.src='./LogoSV.png';">
+                            <div class="juego-item ${isEditing ? 'editing' : ''}" data-db-id="${escaparHTML(j.db_id)}">
+                                <img src="${escaparHTML(imgCandidata)}" alt="${escaparHTML(j.titulo)}" loading="lazy" decoding="async" onerror="this.src='./LogoSV.png';">
                                 <div style="flex-grow: 1; min-width: 0;">
-                                    <div style="font-weight: bold; font-size: 14px;">${j.titulo} <span style="color:#777; font-weight:normal;">(${j.anio || 'N/A'}) • ${j.id}</span></div>
-                                    <div style="color:#aaa; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${gensTexto || 'Sin género'}</div>
+                                    <div style="font-weight: bold; font-size: 14px;">${escaparHTML(j.titulo)} <span style="color:#777; font-weight:normal;">(${escaparHTML(j.anio || 'N/A')}) • ${escaparHTML(j.id)}</span></div>
+                                    <div style="color:#aaa; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escaparHTML(gensTexto || 'Sin género')}</div>
                                     <div class="item-badges">${badgesHtml}</div>
                                 </div>
                                 <div class="item-actions">
-                                    <button type="button" class="btn-item-edit" data-db-id="${j.db_id}">Editar</button>
-                                    <button type="button" class="btn-item-del" data-db-id="${j.db_id}" title="Eliminar juego">✕</button>
+                                    <button type="button" class="btn-item-edit" data-db-id="${escaparHTML(j.db_id)}">Editar</button>
+                                    <button type="button" class="btn-item-del" data-db-id="${escaparHTML(j.db_id)}" title="Eliminar juego">✕</button>
                                 </div>
                             </div>
                         `;
