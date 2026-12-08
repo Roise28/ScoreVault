@@ -1310,8 +1310,8 @@ const catalogoJuegos = [
         anio: "2023",
         plataformas: ["PS4","PS5","PC"],
         generos: ["Hack and slash","Acción"],
-        banner: "./ETERNIGHTS/ETERNIGHTSF.png",
-        portada: "./ETERNIGHTS/ETERNIGHTSL.png"
+        banner: "./Eternights/ETERNIGHTSF.png",
+        portada: "./Eternights/ETERNIGHTSL.png"
     },
     {
         id: "FFVIIREBIRTH",
