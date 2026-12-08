@@ -17,6 +17,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
+function normalizarUrlImagen(string $valor, bool $permitirVacio = true): ?string {
+    $limpio = trim($valor);
+    if ($limpio === '') {
+        return $permitirVacio ? '' : null;
+    }
+
+    // Bloquear esquemas peligrosos o rutas locales efímeras de uploads en Render
+    if (preg_match('/^(javascript|data|vbscript|file):/i', $limpio)) {
+        return null;
+    }
+
+    // Si es URL completa, exigir http o https válido
+    if (preg_match('/^https?:\/\//i', $limpio)) {
+        return filter_var($limpio, FILTER_VALIDATE_URL) ? $limpio : null;
+    }
+
+    // Si es ruta relativa local (ej. ./MARVELLOGO.png), evitar ./uploads/ si el disco es efímero
+    if (str_starts_with($limpio, './') || str_starts_with($limpio, '/')) {
+        if (str_contains($limpio, 'uploads/')) {
+            return null;
+        }
+        return preg_match('/^[a-zA-Z0-9._\/\-]+$/', $limpio) ? $limpio : null;
+    }
+
+    return null;
+}
+
 function textoNormalizadoParaModeracion(string $texto): string {
     $texto = mb_strtolower($texto, 'UTF-8');
     $reemplazos = [
@@ -390,61 +417,13 @@ switch ($accion) {
         }
         break;
 
-    // --- ACCIÓN: SUBIR IMAGEN DE PORTADA O BANNER (SOLO ADMIN) ---
+    // --- ACCIÓN: SUBIR IMAGEN DE PORTADA O BANNER (DESHABILITADA EN DISCO EFÍMERO) ---
     case 'subir_imagen_juego':
-        $usuario_nombre = trim($datos['usuario'] ?? ($_SESSION['usuario_nombre'] ?? ''));
-        $imagen_base64 = $datos['imagen'] ?? '';
-        $tipo = preg_replace('/[^a-zA-Z0-9_-]/', '', $datos['tipo'] ?? 'portada');
-
-        if (empty($usuario_nombre) || empty($imagen_base64)) {
-            echo json_encode(["status" => "error", "message" => "Faltan datos para subir la imagen."]);
-            exit;
-        }
-
-        try {
-            $stmtRol = $pdo->prepare("SELECT rol FROM usuarios WHERE nombre = ?");
-            $stmtRol->execute([$usuario_nombre]);
-            $u = $stmtRol->fetch();
-
-            if (!$u || ($u['rol'] ?? 'usuario') !== 'admin') {
-                http_response_code(403);
-                echo json_encode(["status" => "error", "message" => "Acceso denegado: solo el administrador puede subir imágenes."]);
-                exit;
-            }
-
-            $ext = 'jpg';
-            if (preg_match('/^data:image\/(png|jpeg|jpg|webp);base64,/i', $imagen_base64, $matches)) {
-                $ext = strtolower($matches[1]);
-                if ($ext === 'jpeg') $ext = 'jpg';
-                $imagen_base64 = substr($imagen_base64, strpos($imagen_base64, ',') + 1);
-            }
-
-            $binario = base64_decode($imagen_base64);
-            if ($binario === false || strlen($binario) === 0) {
-                echo json_encode(["status" => "error", "message" => "Archivo de imagen no válido."]);
-                exit;
-            }
-
-            $carpeta = __DIR__ . '/uploads/juegos';
-            if (!is_dir($carpeta)) {
-                mkdir($carpeta, 0777, true);
-            }
-
-            $nombreArchivo = $tipo . '_' . time() . '_' . mt_rand(1000, 9999) . '.' . $ext;
-            $rutaFisica = $carpeta . '/' . $nombreArchivo;
-
-            if (file_put_contents($rutaFisica, $binario) === false) {
-                echo json_encode(["status" => "error", "message" => "No se pudo guardar el archivo en el servidor."]);
-                exit;
-            }
-
-            echo json_encode([
-                "status" => "success",
-                "ruta" => "./uploads/juegos/" . $nombreArchivo
-            ]);
-        } catch (Exception $e) {
-            echo json_encode(["status" => "error", "message" => "Error al subir imagen: " . $e->getMessage()]);
-        }
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => "La subida de archivos a disco local no es persistente en este servidor. Usa una URL HTTPS válida para portada y banner."
+        ]);
         break;
 
     // --- ACCIÓN: AGREGAR JUEGO (SOLO ADMIN) ---
@@ -455,9 +434,18 @@ switch ($accion) {
         $anio = trim((string)($datos['anio'] ?? ''));
         $plataformas = $datos['plataformas'] ?? [];
         $generos = $datos['generos'] ?? [];
-        $banner = trim($datos['banner'] ?? '');
-        $portada = trim($datos['portada'] ?? '');
+        $banner = normalizarUrlImagen((string)($datos['banner'] ?? ''));
+        $portada = normalizarUrlImagen((string)($datos['portada'] ?? ''));
         $descripcion = trim($datos['descripcion'] ?? '');
+
+        if ($banner === null || $portada === null) {
+            http_response_code(400);
+            echo json_encode([
+                "status" => "error",
+                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos."
+            ]);
+            exit;
+        }
 
         if (empty($usuario_nombre) || empty($titulo)) {
             echo json_encode(["status" => "error", "message" => "El título del juego es obligatorio."]);
@@ -531,9 +519,18 @@ switch ($accion) {
         $anio = trim((string)($datos['anio'] ?? ''));
         $plataformas = $datos['plataformas'] ?? [];
         $generos = $datos['generos'] ?? [];
-        $banner = trim($datos['banner'] ?? '');
-        $portada = trim($datos['portada'] ?? '');
+        $banner = normalizarUrlImagen((string)($datos['banner'] ?? ''));
+        $portada = normalizarUrlImagen((string)($datos['portada'] ?? ''));
         $descripcion = trim($datos['descripcion'] ?? '');
+
+        if ($banner === null || $portada === null) {
+            http_response_code(400);
+            echo json_encode([
+                "status" => "error",
+                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos."
+            ]);
+            exit;
+        }
 
         if (empty($usuario_nombre) || empty($titulo) || ($db_id <= 0 && empty($codigo_id))) {
             echo json_encode(["status" => "error", "message" => "Faltan datos obligatorios para actualizar el juego."]);
