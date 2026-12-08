@@ -388,30 +388,6 @@
             flex-shrink: 0;
             flex-wrap: wrap;
         }
-        .btn-report-review {
-            background-color: #181012;
-            color: #f87171;
-            border: 1px solid #522026;
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 11.5px;
-            font-weight: 700;
-            cursor: pointer;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-        }
-        .btn-report-review:hover:not(:disabled) {
-            background-color: #991b1b;
-            border-color: #ef4444;
-            color: #ffffff;
-        }
-        .btn-report-review:disabled {
-            opacity: 0.65;
-            cursor: default;
-            background-color: #151515;
-            border-color: #333;
-            color: #888;
-        }
         .btn-delete-review-card {
             background-color: #2a0d10;
             color: #fca5a5;
@@ -1068,23 +1044,6 @@
             return `color: ${color} !important; font-weight: 900; font-style: italic; text-shadow: none;`;
         }
 
-        function obtenerResenasReportadasLocal() {
-            try {
-                const raw = JSON.parse(localStorage.getItem('scorevault_reportes_resenas') || '[]');
-                return Array.isArray(raw) ? raw : [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function guardarResenaReportadaLocal(clave) {
-            const lista = obtenerResenasReportadasLocal();
-            if (!lista.includes(clave)) {
-                lista.push(clave);
-                localStorage.setItem('scorevault_reportes_resenas', JSON.stringify(lista));
-            }
-        }
-
         function cargarOpinionesComunidad() {
             const idConsulta = juegoActual ? juegoActual.id : juegoId;
             fetch(`./api.php?accion=resenas&juego_id=${encodeURIComponent(idConsulta)}`)
@@ -1105,9 +1064,8 @@
 
                     let sumaTotalComunidad = 0;
                     let votosValidos = 0;
-                    const reportadasLocal = obtenerResenasReportadasLocal();
 
-                    resenas.forEach((r, idx) => {
+                    resenas.forEach((r) => {
                         let textoOpinion = "";
                         let rangoFinalStr = "N/A";
                         let promedioUsuario = parseFloat(r.calificacion);
@@ -1143,12 +1101,7 @@
                         }
 
                         const estiloMate = obtenerEstiloMate(rangoFinalStr);
-                        const claveReporte = `${idConsulta}_${r.id || idx}_${r.usuario || ''}`;
                         const esPropia = r.usuario === usuarioActual;
-                        const yaReportada = reportadasLocal.includes(claveReporte) || esPropia;
-                        const textoBotonReporte = esPropia
-                            ? "Tu reseña"
-                            : (yaReportada ? "Reportada" : "🚩 Reportar");
                         const puedeBorrar = esAdminActual || esPropia;
 
                         contenedorComunidad.innerHTML += `
@@ -1160,15 +1113,8 @@
                                     </div>
                                     <p style="margin: 0; color: #bbb; font-size: 14px; font-style: italic; line-height: 1.45; overflow-wrap: anywhere;">"${textoOpinion}"</p>
                                 </div>
-                                <div class="review-card-actions">
-                                    <button
-                                        type="button"
-                                        class="btn-report-review"
-                                        data-clave-reporte="${claveReporte}"
-                                        data-autor="${r.usuario}"
-                                        ${yaReportada ? 'disabled' : ''}
-                                    >${textoBotonReporte}</button>
-                                    ${puedeBorrar ? `
+                                ${puedeBorrar ? `
+                                    <div class="review-card-actions">
                                         <button
                                             type="button"
                                             class="btn-delete-review-card"
@@ -1176,21 +1122,10 @@
                                             data-resena-id="${r.id || 0}"
                                             data-es-propia="${esPropia ? '1' : '0'}"
                                         >🗑️ Borrar</button>
-                                    ` : ''}
-                                </div>
+                                    </div>
+                                ` : ''}
                             </div>
                         `;
-                    });
-
-                    contenedorComunidad.querySelectorAll('.btn-report-review:not(:disabled)').forEach(btn => {
-                        btn.addEventListener('click', () => {
-                            const autor = btn.getAttribute('data-autor') || 'usuario';
-                            const clave = btn.getAttribute('data-clave-reporte') || '';
-                            guardarResenaReportadaLocal(clave);
-                            btn.disabled = true;
-                            btn.textContent = "Reportada";
-                            mostrarToast(`Reseña de ${autor} reportada para revisión.`, "info");
-                        });
                     });
 
                     contenedorComunidad.querySelectorAll('.btn-delete-review-card').forEach(btn => {
@@ -1413,4 +1348,3 @@
     </script>
 </body>
 </html>
-
