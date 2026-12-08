@@ -23,22 +23,23 @@ function normalizarUrlImagen(string $valor, bool $permitirVacio = true): ?string
         return $permitirVacio ? '' : null;
     }
 
-    // Bloquear esquemas peligrosos o rutas locales efímeras de uploads en Render
     if (preg_match('/^(javascript|data|vbscript|file):/i', $limpio)) {
         return null;
     }
 
-    // Si es URL completa, exigir http o https válido
     if (preg_match('/^https?:\/\//i', $limpio)) {
         return filter_var($limpio, FILTER_VALIDATE_URL) ? $limpio : null;
     }
 
-    // Si es ruta relativa local (ej. ./MARVELLOGO.png), evitar ./uploads/ si el disco es efímero
-    if (str_starts_with($limpio, './') || str_starts_with($limpio, '/')) {
-        if (str_contains($limpio, 'uploads/')) {
-            return null;
+    if (str_contains($limpio, 'uploads/') || str_contains($limpio, '..')) {
+        return null;
+    }
+
+    if (preg_match('/^(\.\/|\/)?[a-zA-Z0-9._\/\-]+\.(png|jpe?g|webp|gif|avif)$/i', $limpio)) {
+        if (str_starts_with($limpio, './') || str_starts_with($limpio, '/')) {
+            return $limpio;
         }
-        return preg_match('/^[a-zA-Z0-9._\/\-]+$/', $limpio) ? $limpio : null;
+        return './' . $limpio;
     }
 
     return null;
@@ -442,7 +443,7 @@ switch ($accion) {
             http_response_code(400);
             echo json_encode([
                 "status" => "error",
-                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos."
+                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos o rutas de archivos existentes."
             ]);
             exit;
         }
@@ -527,7 +528,7 @@ switch ($accion) {
             http_response_code(400);
             echo json_encode([
                 "status" => "error",
-                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos."
+                "message" => "La URL de portada o banner no es válida o apunta a una ruta temporal no persistente. Usa enlaces https:// directos o rutas de archivos existentes."
             ]);
             exit;
         }
